@@ -231,6 +231,7 @@ Adi_Portfolio/
 ├── index.html                 Home (generated)
 ├── FitandFine.html ...        Six case studies (generated)
 ├── 404.html, thanks.html      Not-found page and the form's reply without JavaScript
+├── _redirects                 Sends old résumé links to the current résumé (Netlify)
 ├── assets/
 │   ├── css/style.css          Tokens, bench, sections, case studies
 │   ├── js/city-geo.js         Los Angeles built from numbers
