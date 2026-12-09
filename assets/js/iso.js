@@ -54,10 +54,12 @@ export function kit(scale = 1) {
   // Flat shadow: the footprint pushed away from the light, along the table.
   const shadow = (x, y, w, d, len) => poly([[x, y, 0], [x + w, y, 0], [x + w + len, y - len * .35, 0], [x + w + len, y + d - len * .35, 0], [x + w, y + d, 0], [x, y + d, 0]], 'shadow');
 
+  const disc = (x, y, r, c) => { const [cx, cy] = at(x, y); return `<ellipse class="${c}" cx="${n(cx)}" cy="${n(cy)}" rx="${n(r * scale)}" ry="${n(r * FLAT * scale)}"/>`; };
+
   const led = (x, y, z, r, color) => {
     const [cx, cy] = at(x, y, z).map(n), R = r * scale;
     return `<g class="led ${color}"><circle class="halo" cx="${cx}" cy="${cy}" r="${n(R * 4.2)}"/><circle class="halo" cx="${cx}" cy="${cy}" r="${n(R * 2.4)}"/><circle class="bulb" cx="${cx}" cy="${cy}" r="${n(R)}"/></g>`;
   };
 
-  return { at, pt, poly, line, box, cyl, on, shadow, led, bounds, scale };
+  return { at, pt, poly, line, box, cyl, on, shadow, disc, led, bounds, scale };
 }

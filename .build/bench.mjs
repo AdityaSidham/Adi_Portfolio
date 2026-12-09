@@ -3,6 +3,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { kit, UX, UY } from '../assets/js/iso.js';
+import { SCALE, figure as figureParts, drawer, fingers, arm as armParts, tile, rod } from '../assets/js/models.js';
 
 const OUT = new URL('./out/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -12,7 +13,7 @@ const txt = (x, y, size, s, c = 'ink', extra = '') => `<text class="${c}" x="${x
 
 /* ---------- SafeSense: the cardboard house from the CIIA booth ---------- */
 function house() {
-  const k = kit(.66), { box, poly, on, cyl, line, shadow, led } = k, H = 17, o = [];
+  const k = kit(SCALE.house), { box, poly, on, cyl, line, shadow, led } = k, H = 17, o = [];
   // turf
   o.push(shadow(-15, -5, 69, 43, 2));
   o.push(box(-15, -5, 0, 69, 43, .9, 'turf'));
@@ -48,9 +49,12 @@ function house() {
   // LCD, LED and buzzer along the top of the front wall
   o.push(box(2.6, 22.4, z + H, 12, 1.6, 5.4, 'pcb'));
   o.push(on('front', 3.4, 24, z + H + 4.7, r(0, 0, 10.4, 3.9, 'dark', .2) + r(.6, .6, 9.2, 2.7, 'lcd-glass') + txt(1.1, 2.55, 1.9, 'All clear', 'lcd-text')));
-  o.push(led(16, 23.4, z + H + .9, .75, 'amber'));
+  o.push(led(16, 23.4, z + H + .9, .75, 'amber on'));
   o.push(cyl(18.6, 22.4, z + H, 2, 2.4, 'black'));
   o.push(`<g class="buzz">${line([[21.6, 22.4, z + H + 2.6], [23, 22.4, z + H + 4]], 'ring')}${line([[18.6, 22.4, z + H + 4.6], [18.6, 22.4, z + H + 6.8]], 'ring')}${line([[15.6, 22.4, z + H + 2.9], [14.6, 22.4, z + H + 3.8]], 'ring none')}</g>`);
+  // the two messages that leave the house: a text and a Wi-Fi alert
+  o.push(`<g class="sig sms">${on('front', 22, 12, z + H + 9, r(0, 0, 8, 5, 'sig-bg', 1) + '<path class="sig-bg" d="M1.4 4.6V6.8L4 4.8Z"/>' + r(1.4, 1.5, 5.2, .7, 'sig-ink') + r(1.4, 2.9, 3.4, .7, 'sig-ink'))}</g>`);
+  o.push(`<g class="sig wifi">${on('front', 37, 12, z + H + 8, '<path class="sig-arc" d="M-3.6 -2.2Q0 -5.4 3.6 -2.2M-2 -.6Q0 -2.4 2 -.6"/>' + dot(0, 1.1, .75, 'sig-bg'))}</g>`);
   // plastic trees on the left
   const leaf = (x, y, zz, len, a, c) => {
     const [cx, cy] = k.at(x, y, zz), L = len * k.scale;
@@ -79,7 +83,7 @@ function house() {
 
 /* ---------- FitandFine: phone, stand and a can of soup ---------- */
 function phone() {
-  const k = kit(1.12), { box, poly, on, shadow, at } = k, o = [];
+  const k = kit(SCALE.phone), { box, poly, on, shadow, at } = k, o = [];
   o.push(shadow(-1.5, 0, 13, 6, 3));
   // light from the screen, only visible with the lights off
   o.push(poly([[0, 6, 0], [10, 6, 0], [14, 17, 0], [-4, 17, 0]], 'spill cool'), poly([[0, 6, 0], [10, 6, 0], [12, 11.5, 0], [-2, 11.5, 0]], 'spill cool'));
@@ -113,40 +117,119 @@ function phone() {
   return { k, body: o.join(''), foot: [-2, 0, 25, 9] };
 }
 
-/* ---------- the table ---------- */
-const TABLE = { w: 152, d: 62 }; // cm, wide layout
-function bench({ w, d }) {
-  const k = kit(1), { poly, box } = k, o = [];
-  o.push(box(3, 3, -60, w - 6, d - 6, 57, 'panel'));
-  for (const x of [w * .25, w * .5, w * .75]) o.push(k.line([[x, d - 3, -3], [x, d - 3, -60]], 'seam'));
-  o.push(poly([[3, d - 3, -3], [w - 3, d - 3, -3], [w - 3, d - 3, -7], [3, d - 3, -7]], 'shadow'));
-  o.push(box(0, 0, -3, w, d, 3, 'laminate'));
-  return { k, body: o.join('') };
+/* ---------- FitForm: an artist's mannequin with a rep counter ---------- */
+function figure() {
+  const k = kit(SCALE.figure), o = [];
+  o.push(k.disc(2.6, -.6, 5.6, 'shadow'));
+  o.push(k.cyl(.6, 0, 0, 5.2, 1.1, 'ply'));
+  o.push(`<g data-part="figure">${figureParts(k)}</g>`);
+  o.push(k.shadow(8, 1, 9, 3, 2.4), k.box(8, 1, 0, 9, 3, 7.4, 'black'));
+  o.push(k.on('front', 8, 4, 7.4, r(.7, .7, 7.6, 6, 'lcd-glass', .4) + txt(1.5, 2.6, 1.7, 'Reps', 'lcd-text') + txt(1.4, 6, 3.6, '0', 'lcd-text b reps')));
+  k.at(0, 0, 33);
+  return { k, body: o.join(''), foot: [-4.6, -4, 21.6, 9] };
+}
+
+/* ---------- Chat-DB: a small monitor and a card cabinet ---------- */
+function terminal() {
+  const k = kit(SCALE.terminal), { box, on, shadow } = k, o = [];
+  o.push(shadow(0, 0, 17, 10, 4), shadow(20, 1, 9, 9, 4));
+  o.push(box(3.5, 1.5, 0, 10, 8, 1.4, 'crt'), box(0, 0, 1.4, 17, 11, 13.6, 'crt'));
+  const bars = [60, 51.5, 47.4, 36.5, 26.2];
+  o.push(on('front', 0, 11, 15, r(1, 1, 15, 10.4, 'dk-f', 1) + r(1.7, 1.7, 13.6, 9, 'crt-glass', .7)
+    + bars.map((b, i) => r(3 + i * 2.3, +(9.6 - b / 9).toFixed(2), 1.5, +(b / 9).toFixed(2), 'bar5')).join('') + r(2.6, 9.6, 11.8, .25, 'bar5-axis')
+    + dot(14.6, 12.6, .4, 'turf-f') + r(1.4, 12.3, 4, .5, 'crt-line', .2)));
+  o.push(box(20, 1, 0, 9, 9, 12, 'ply'));
+  for (const z of [.7, 4.6]) o.push(box(20.4, 10, z, 8.2, .6, 3.1, 'ply'), on('front', 24.5, 10.6, z + 1.55, r(-1.9, -1, 3.8, 1.1, 'card') + dot(0, .85, .42, 'steel')));
+  o.push(`<g data-part="drawer">${drawer(k, 0)}</g>`);
+  return { k, body: o.join(''), foot: [0, 0, 29, 12], tag: [25, 13.5] };
+}
+
+/* ---------- Face and Hand: a wooden hand and five LEDs ---------- */
+function hand() {
+  const k = kit(SCALE.hand), o = [], hx = 9, hy = 0;
+  o.push(`<ellipse class="shadow" cx="${((hx + 2.4) * UX[0] * k.scale).toFixed(1)}" cy="${((hx + 2) * UX[1] * k.scale).toFixed(1)}" rx="6.6" ry="3"/>`);
+  o.push(k.cyl(hx, hy, 0, 4, 1.2, 'ply'), rod(k, [hx, hy, 1.4], [hx, hy, 5], 1.5, 'wood'));
+  o.push(`<g data-part="fingers">${fingers(k, 2, hx, hy)}</g>`);
+  o.push(k.shadow(0, 6, 20, 7, 1.6), k.box(0, 6, 0, 20, 7, 1.3, 'bread'));
+  o.push(k.on('top', 0, 6, 1.3, r(.8, 3.25, 18.4, .5, 'bread-line') + r(.8, .7, 18.4, .25, 'rail-r') + r(.8, 6, 18.4, .25, 'rail-b')));
+  ['amber', 'green', 'amber', 'green', 'amber'].forEach((c, i) => {
+    const x = 2.6 + i * 3.7, [cx, cy] = k.at(x, 9, 4.6);
+    o.push(k.line([[x - .35, 9, 1.3], [x - .35, 9, 3]], 'leg'), k.line([[x + .35, 9, 1.3], [x + .35, 9, 3]], 'leg'));
+    const X = cx.toFixed(1), w = .95 * k.scale;
+    o.push(`<g class="led ${c}${i < 2 ? ' on' : ''}"><circle class="halo" cx="${X}" cy="${cy.toFixed(1)}" r="${(w * 3.4).toFixed(1)}"/><circle class="halo" cx="${X}" cy="${cy.toFixed(1)}" r="${(w * 2.1).toFixed(1)}"/><path class="bulb" d="M${(cx - w).toFixed(2)} ${(cy + w * 1.7).toFixed(2)}V${cy.toFixed(2)}a${w.toFixed(2)} ${w.toFixed(2)} 0 0 1 ${(2 * w).toFixed(2)} 0v${(w * 1.7).toFixed(2)}z"/></g>`);
+  });
+  k.at(hx, hy, 24);
+  return { k, body: o.join(''), foot: [0, -3, 20, 16] };
+}
+
+/* ---------- Robotic arm: black brackets, steel pulleys, and the tilt tile ---------- */
+function arm() {
+  const k = kit(SCALE.arm), o = [];
+  o.push(k.shadow(-5, -5, 10, 10, 4));
+  o.push(k.box(-5.5, -5.5, 0, 11, 11, .7, 'black'), k.box(-3.2, -3.2, .7, 6.4, 6.4, 4.1, 'black'));
+  o.push(k.on('front', -3.2, 3.2, 4.8, [1, 5.4].map(x => dot(x, 1, .35, 'steel') + dot(x, 3.1, .35, 'steel')).join('')));
+  o.push(`<g data-part="arm">${armParts(k)}</g>`);
+  o.push(k.shadow(-16.5, 5.5, 7, 7, 1.6), k.box(-15.5, 6.5, 0, 5, 5, 1, 'black'));
+  o.push(`<g data-part="tile">${tile(k)}</g>`);
+  return { k, body: o.join(''), foot: [-17, -5.5, 30, 18] };
+}
+
+/* ---------- the tables ---------- */
+function slab({ w, d }, skirt, crop) {
+  const k = kit(1), o = [];
+  if (skirt) {
+    o.push(k.box(3, 3, -60, w - 6, d - 6, 57, 'panel'));
+    for (const x of [w * .25, w * .5, w * .75]) o.push(k.line([[x, d - 3, -3], [x, d - 3, -60]], 'seam'));
+    o.push(k.poly([[3, d - 3, -3], [w - 3, d - 3, -3], [w - 3, d - 3, -7], [3, d - 3, -7]], 'shadow'));
+  }
+  o.push(k.box(0, 0, -3, w, d, 3, 'laminate'));
+  const b = [...k.bounds]; // x0 y0 x1 y1
+  if (skirt) b[3] = w * UX[1] + d * UY[1] + crop * .848;
+  return { body: o.join(''), b: [b[0], b[1], b[2] - b[0], b[3] - b[1]] };
 }
 
 /* ---------- write ---------- */
-// centre of each model's footprint on the wide table
-const PLACES = { house: [36, 41], phone: [88, 42] };
-const svg = ({ k, body }, cls, pad = 3) => {
-  const [x0, y0, x1, y1] = k.bounds, b = [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2].map(v => +v.toFixed(1));
-  return { b, s: `<svg class="${cls}" viewBox="${b.join(' ')}" aria-hidden="true" focusable="false">${body}</svg>` };
+const MODELS = { phone, figure, terminal, house, hand, arm };
+const WIDE = { w: 160, d: 62 }, SHELF = { w: 78, d: 34 }, ROW = 53, TOP = 22; // TOP: headroom above the first phone-layout shelf
+// centre of each model's footprint: on the wide table, and on [shelf, x, y] for phones
+const AT = {
+  terminal: [[40, 9], [1, 24, 15]], house: [[33, 43], [0, 48, 17]], figure: [[70, 20], [0, 14, 13]],
+  phone: [[100, 46], [1, 58, 17]], arm: [[117, 12], [2, 26, 16]], hand: [[143, 43], [2, 58, 16]],
 };
-const CROP = 13; // cm of table front left showing below the top
-const table = bench(TABLE), T = svg(table, 'bench-table', 0);
-const cropY = TABLE.w * UX[1] + TABLE.d * UY[1] + CROP * .848;
-T.b[3] = +(cropY - T.b[1]).toFixed(1);
-T.s = T.s.replace(/viewBox="[^"]+"/, `viewBox="${T.b.join(' ')}"`);
-writeFileSync(new URL('bench-wide.svg', OUT), T.s);
-const places = { ratio: +(T.b[2] / T.b[3]).toFixed(4) };
-let total = 0;
-for (const [name, make] of Object.entries({ house, phone })) {
-  const m = make(), v = svg(m, `model-art ${name}`), s = m.k.scale, [fx, fy, fw, fd] = m.foot, [cx, cy] = PLACES[name];
-  const ox = cx - (fx + fw / 2) * s, oy = cy - (fy + fd / 2) * s; // model origin on the table
-  const X = ox * UX[0] + oy * UY[0] + v.b[0], Y = ox * UX[1] + oy * UY[1] + v.b[1], pc = (a, b) => +(a / b * 100).toFixed(2);
-  places[name] = { x: pc(X - T.b[0], T.b[2]), y: pc(Y - T.b[1], T.b[3]), w: pc(v.b[2], T.b[2]) };
-  writeFileSync(new URL(`${name}.svg`, OUT), v.s);
-  const nodes = (v.s.match(/<(?!\/)/g) || []).length; total += nodes;
-  console.log(name, nodes, 'nodes', gzipSync(v.s).length, 'bytes gz', JSON.stringify(places[name]));
+const LAYER = { terminal: 1, arm: 1, figure: 2, house: 3, phone: 4, hand: 4 };
+const fix = (a, d = 1) => a.map(v => +v.toFixed(d)), pc = (a, b) => +(a / b * 100).toFixed(2);
+
+const wide = slab(WIDE, true, 13), shelf = slab(SHELF, false);
+const tallBox = [shelf.b[0], -TOP, shelf.b[2], TOP + ROW * 2 + shelf.b[3]];
+const out = (name, s) => { writeFileSync(new URL(`${name}.svg`, OUT), s); return gzipSync(s).length; };
+out('bench-wide', `<svg class="bench-table wide" viewBox="${fix(wide.b).join(' ')}" aria-hidden="true" focusable="false">${wide.body}</svg>`);
+out('bench-tall', `<svg class="bench-table tall" viewBox="${fix(tallBox).join(' ')}" aria-hidden="true" focusable="false">${[0, 1, 2].map(i => `<g transform="translate(0 ${i * ROW})">${shelf.body}</g>`).join('')}</svg>`);
+const places = { wide: +(wide.b[2] / wide.b[3]).toFixed(4), tall: +(tallBox[2] / tallBox[3]).toFixed(4), models: {} };
+// trays for the hardware section, and the stage for the FitForm demo
+const TRAY = { w: 62, d: 36 };
+const tray = (name, make, up) => {
+  const base = slab(TRAY, false), { k, body, foot: [fx, fy, fw, fd] } = make(), s = k.scale * up;
+  const ox = TRAY.w / 2 - (fx + fw / 2) * s, oy = TRAY.d / 2 - (fy + fd / 2) * s, X = ox * UX[0] + oy * UY[0], Y = ox * UX[1] + oy * UY[1];
+  const b = [base.b[0], -22, base.b[2], base.b[3] + 22];
+  out(`tray-${name}`, `<svg class="art ${name}" viewBox="${fix(b).join(' ')}" aria-hidden="true" focusable="false">${base.body}<g transform="translate(${fix([X, Y], 2).join(' ')}) scale(${up})">${body}</g></svg>`);
+};
+tray('house', house, 1.16); tray('hand', hand, 1.5); tray('arm', arm, 1.4);
+{
+  const k = kit(SCALE.figure);
+  out('figure-demo', `<svg class="art figure" viewBox="-12 -32 27 37" aria-hidden="true" focusable="false">${k.disc(2.8, -.6, 6.2, 'shadow')}${k.cyl(.6, 0, 0, 5.8, 1.1, 'ply')}<g data-part="figure">${figureParts(k)}</g><circle class="handle" r="1.75"/></svg>`);
+}
+let nodes = 0, bytes = 0;
+for (const [name, make] of Object.entries(MODELS)) {
+  const { k, body, foot: [fx, fy, fw, fd], tag = [fx + fw / 2, fy + fd] } = make(), s = k.scale, [x0, y0, x1, y1] = k.bounds;
+  const b = [x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6], svg = `<svg class="art ${name}" viewBox="${fix(b).join(' ')}" aria-hidden="true" focusable="false">${body}</svg>`;
+  const spot = ([cx, cy], box, dy = 0) => {
+    const ox = cx - (fx + fw / 2) * s, oy = cy - (fy + fd / 2) * s;
+    return [pc(ox * UX[0] + oy * UY[0] + b[0] - box[0], box[2]), pc(ox * UX[1] + oy * UY[1] + b[1] + dy - box[1], box[3]), pc(b[2], box[2])];
+  };
+  const [w, [row, tx, ty]] = AT[name], lx = (tag[0] * UX[0] + tag[1] * UY[0]) * s, ly = (tag[0] * UX[1] + tag[1] * UY[1]) * s;
+  places.models[name] = { wide: spot(w, wide.b), tall: spot([tx, ty], tallBox, row * ROW), label: [pc(lx - b[0], b[2]), pc(ly - b[1], b[3])], layer: LAYER[name] };
+  const gz = out(name, svg), n = (svg.match(/<(?!\/)/g) || []).length; nodes += n; bytes += gz;
+  console.log(name.padEnd(9), String(n).padStart(4), 'nodes', gz, 'bytes gz');
 }
 writeFileSync(new URL('places.json', OUT), JSON.stringify(places, null, 1));
-console.log('bench', JSON.stringify(T.b), 'ratio', places.ratio, 'total nodes', total);
+console.log('total', nodes, 'nodes', bytes, 'bytes gz');

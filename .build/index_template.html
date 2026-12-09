@@ -1,526 +1,167 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aditya Sidham | Applied AI, iOS and backend engineer</title>
-  <meta name="description" content="Aditya Sidham builds AI that sees: a patent-pending form coach, an AI nutrition app, and a database you can ask in plain English. Applied AI, iOS and backend engineer in Los Angeles.">
-  <meta name="theme-color" content="#0D1424">
+  <meta name="description" content="Aditya Sidham is an applied AI, iOS and backend engineer in Los Angeles. Try small working models of six projects, from a nutrition app to a servo arm.">
   <link rel="canonical" href="{{SITE}}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aditya Sidham">
-  <meta property="og:title" content="Aditya Sidham | I build AI that sees">
-  <meta property="og:description" content="Applied AI, iOS and backend engineer in Los Angeles. A patent-pending form coach, an AI nutrition app, a database you can ask in plain English.">
+  <meta property="og:title" content="Aditya Sidham | I build things you can try">
+  <meta property="og:description" content="Applied AI, iOS and backend engineer in Los Angeles. Six projects, six small working models.">
   <meta property="og:url" content="{{SITE}}">
   <meta property="og:image" content="{{SITE}}assets/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aditya Sidham, applied AI, iOS and backend engineer. Night over Los Angeles.">
+  <meta property="og:image:alt" content="Aditya Sidham, applied AI, iOS and backend engineer.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{SITE}}assets/img/og/og-home.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Sidham","url":"{{SITE}}","jobTitle":"Applied AI, iOS and backend engineer","email":"mailto:sidham@usc.edu","address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Southern California"},{"@type":"CollegeOrUniversity","name":"DY Patil Ramrao Adik Institute of Technology"}],"sameAs":["https://www.linkedin.com/in/adityasidham/","https://github.com/adityasidham","https://www.strava.com/athletes/186930143"]}</script>
-
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero/hero-poster.jpg" media="(orientation: landscape)">
-  <link rel="preload" as="image" href="assets/img/hero/hero-poster-p.jpg" media="(orientation: portrait)">
-  <link rel="stylesheet" href="assets/css/style.css?v={{V}}">
-  <script>
-    document.documentElement.className = 'js';
-    // Hero geometry, measured from the Runway stills (.build/design-package.md, .build/hero_layers.py)
-    window.HERO_V = '{{V}}';
-    window.HERO_P_CROP = 0.5;
-    window.HERO_LAYERS = {{HERO_LAYERS}};
-    window.HERO_KEYFRAMES = [[0,0],[.135,.1],[.255,2],[.40,2.12],[.465,3],[.61,3.12],[.675,4],[.815,4.12],[.885,5],[1,5]];
-    window.HERO_LENS = [{type:'haze', z0:.5, z1:.96}, {type:'sheen', z0:2.42, z1:3.0}, {type:'bloom', z0:3.6, z1:4.06}];
-  </script>
+  <script type="application/ld+json">{{LD}}</script>
+{{HEAD}}
+  <link rel="modulepreload" href="assets/js/iso.js">
+  <link rel="modulepreload" href="assets/js/models.js">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-
-{{SPRITE}}
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#main" aria-label="Aditya Sidham, back to the top"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    {{MOBILE_LINKS}}
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-
-  <!-- ===== Hero: the zoom ===== -->
-  <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-stage">
-      <div class="hero-poster" aria-hidden="true"></div>
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="band band--rise" data-a="0" data-b="0.14">
-        <h1 class="band-h" data-split="words">I'm Aditya Sidham. I build AI that sees.</h1>
-        <p class="band-p">Applied AI, iOS and backend engineer in Los Angeles. M.S. Applied Data Science at USC.</p>
-      </div>
-      <div class="band band--grid" data-a="0.25" data-b="0.41" data-spread="0.5">
-        <p class="band-h" data-split="chars">I build the whole thing, not one layer of it.</p>
-        <p class="band-p">A patent-pending form coach. An AI nutrition app. A database you can ask in plain English.</p>
-      </div>
-      <div class="band band--blur" data-a="0.46" data-b="0.62">
-        <p class="band-h" data-split="soft">One person. The whole stack.</p>
-        <p class="band-p">SwiftUI on the phone, FastAPI and Postgres behind it, Gemini reading the labels and the logs. I built every layer of FitandFine myself.</p>
-      </div>
-      <div class="band band--scatter" data-a="0.67" data-b="0.82" data-ramp="0.03">
-        <p class="band-h" data-split="chars">Find the points that matter.</p>
-        <p class="band-p">A pose model keeps 33 points from a noisy frame. I treat messy problems the same way: find what matters, then build on it.</p>
-      </div>
-      <div class="band band--settle" data-a="0.88" data-b="1" data-ramp="0.06">
-        <p class="band-h" data-split="words">Let's build something that holds up.</p>
-        <p class="band-p">Open to full-time roles in AI, iOS and backend, and to early-stage teams building something real.</p>
-        <div class="band-cta">
-          <a class="btn" href="#contact">Start a conversation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn--ghost" href="#work">See the work</a>
+{{HEADER}}
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title">I'm Aditya Sidham.<br> I build things you can try.</h1>
+        <div class="hero-side">
+          <p>Applied AI, iOS and backend engineer in Los Angeles. On this table are small working models of six projects I built between 2018 and 2026. Touch one.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Start a conversation</a><a class="btn quiet" href="#work">See the work</a></div>
         </div>
       </div>
-
-      <div class="hero-static">
-        <h1 class="band-h">I'm Aditya Sidham. I build AI that sees.</h1>
-        <p class="band-p">Applied AI, iOS and backend engineer in Los Angeles. I build whole products: a patent-pending form coach, an AI nutrition app, a database you can ask in plain English.</p>
-        <div class="band-cta">
-          <a class="btn" href="#contact">Start a conversation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn--ghost" href="#work">See the work</a>
-        </div>
+      <div class="bench-area"><div class="bench" style="{{RATIOS}}">
+        {{TABLES}}
+        {{MODELS}}
       </div>
-
-      <div class="hero-hud" aria-hidden="true">
-        <svg class="hero-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/></svg>
-        <span class="hero-readout chip">zoom <b>1.0×</b></span>
-      </div>
-      <a class="hero-skip" href="#work">Skip to the work <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <div class="placard" aria-live="polite"><p>Pick a model and it will show you what it does.</p></div></div>
     </div>
   </section>
 
-  <!-- ===== Work ===== -->
-  <section class="section work" id="work" aria-labelledby="work-title">
+  <section class="band band-surface" id="work" aria-labelledby="work-title">
     <div class="wrap">
-      <header class="work-head">
-        <h2 class="h2" id="work-title" data-reveal>Selected work.</h2>
-        <p class="lede" data-reveal style="--d:90ms">Each one started as a practical question. Can a camera coach your form? Can someone query a database without knowing SQL? Can a nutrition app adjust to what you actually eat? I build the whole loop, then fix what breaks when real people use it.</p>
-      </header>
+      <h2 id="work-title">Start with these three</h2>
 
-      <article class="flagship" aria-labelledby="ff-title" data-reveal>
-        <div class="flagship-stage">
-          <div class="phone">
-            <div class="phone-screen" id="ff-stage" role="tabpanel" aria-labelledby="ff-tab-dashboard">
-              <img src="assets/img/web/fitandfine-dashboard.jpg" alt="FitandFine dashboard: calorie ring at 0 of 2000 kcal, protein, carb and fat bars, and a weekly streak row" width="440" height="1022" data-screen="dashboard" class="is-live" loading="lazy">
-              <img src="assets/img/web/fitandfine-foodlog.jpg" alt="FitandFine food log grouped into breakfast, lunch, dinner and snack with per-item macro chips" width="440" height="1022" data-screen="foodlog" loading="lazy">
-              <img src="assets/img/web/fitandfine-coach.jpg" alt="FitCoach answering a protein question using the user's own logged data" width="440" height="1022" data-screen="coach" loading="lazy">
-              <img src="assets/img/web/fitandfine-analytics.jpg" alt="FitandFine analytics: 30-day averages, calorie trend bars against goal, and a macro split chart" width="440" height="1022" data-screen="analytics" loading="lazy">
-            </div>
-          </div>
-          <span class="lock lock--phone" aria-hidden="true"><span class="chip">ios_app</span></span>
+      <article class="work work-a">
+        <div class="work-copy">
+          <h3>FitandFine reads the label so you don't have to type it</h3>
+          <p>I designed and built all of it: the SwiftUI app, the FastAPI backend and the AI features that read labels, review your week and suggest meals. When a label photo is hard to read, the app says so and asks you to check it.</p>
+          <dl class="facts"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>When</dt><dd>April 2026 to now</dd></div><div><dt>Built with</dt><dd>SwiftUI, FastAPI, PostgreSQL, Gemini</dd></div></dl>
+          <p class="links"><a href="FitandFine.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitandFine">View the code</a></p>
         </div>
-
-        <div class="flagship-copy">
-          <p class="tag">Flagship, 2026, solo build</p>
-          <h3 class="h3" id="ff-title">FitandFine</h3>
-          <p class="flagship-lede">A nutrition app that learns from what you actually do. I built all of it: the SwiftUI app, the FastAPI backend, and four AI features built on Gemini: label reading, diet analysis, meal suggestions and progress checks.</p>
-
-          <div class="screen-tabs" role="tablist" aria-label="FitandFine screens">
-            <button type="button" role="tab" id="ff-tab-dashboard" aria-selected="true" aria-controls="ff-stage" data-target="dashboard" class="is-active"><b>Dashboard</b><span>Calories, macros, streak</span></button>
-            <button type="button" role="tab" id="ff-tab-foodlog" aria-selected="false" aria-controls="ff-stage" data-target="foodlog"><b>Food log</b><span>Barcode, OCR, by meal</span></button>
-            <button type="button" role="tab" id="ff-tab-coach" aria-selected="false" aria-controls="ff-stage" data-target="coach"><b>FitCoach</b><span>Answers from your own logs</span></button>
-            <button type="button" role="tab" id="ff-tab-analytics" aria-selected="false" aria-controls="ff-stage" data-target="analytics"><b>Analytics</b><span>Trend and macro split</span></button>
-          </div>
-
-          <dl class="stats">
-            <div><dt>Barcode to food card</dt><dd>&lt;500<small>ms</small></dd></div>
-            <div><dt>USDA foods indexed</dt><dd>50k<small>+</small></dd></div>
-            <div><dt>Label OCR field accuracy</dt><dd>85<small>%+</small></dd></div>
-            <div><dt>Gemini features</dt><dd>4</dd></div>
-          </dl>
-
-          <p class="hard-part"><b>The hard part:</b> label photos are often blurry or badly lit. Every scan comes back with a confidence score, and when it's low the app asks you to check the numbers.</p>
-
-          <div class="flagship-foot">
-            <a class="btn" href="FitandFine.html">Read the case study <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>HealthKit</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li><li>Gemini API</li><li>AWS</li></ul>
-          </div>
-        </div>
+        {{DEMO_LABEL}}
       </article>
 
-      <div class="duo">
-        <a class="card" href="FitForm.html" data-reveal>
-          <div class="card-media">
-            <img src="assets/img/web/fitform-cover.jpg" alt="FitForm counting dumbbell reps with a pose skeleton overlaid on the webcam feed" width="638" height="508" loading="lazy">
-            <span class="chip card-chip">patent_app 202421099595</span>
-          </div>
-          <div class="card-body">
-            <h3 class="h3">FitForm</h3>
-            <p>A camera that counts a rep only when the form is right. It tracks 33 body landmarks at 25 FPS on a laptop CPU, corrects you on screen mid-set, and led to a published patent application.</p>
-            <p class="card-meta">Computer vision, 2024</p>
-            <ul class="stack"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>TensorFlow</li></ul>
-          </div>
-        </a>
-        <a class="card" href="ChatDB.html" data-reveal style="--d:90ms">
-          <div class="card-media card-media--art">
-            <img src="assets/img/web/chatdb-cover.svg?v={{V}}" alt="Chat-DB turning an English question into a MySQL query" width="800" height="600" loading="lazy">
-            <span class="chip card-chip">query_time −60%</span>
-          </div>
-          <div class="card-body">
-            <h3 class="h3">Chat-DB</h3>
-            <p>Ask a database a question in plain English and see the query it wrote next to the answer. Query writing got about 60% faster, and answers were 92% correct on a 150-question test suite.</p>
-            <p class="card-meta">Team lead of four, USC, 2025</p>
-            <ul class="stack"><li>Python</li><li>Streamlit</li><li>Gemini API</li><li>MySQL</li><li>MongoDB</li></ul>
-          </div>
-        </a>
-      </div>
+      <article class="work work-b">
+        <div class="work-copy">
+          <h3>FitForm counts a rep only when you finish it</h3>
+          <p>A webcam tracks 33 points on your body and measures the angle at each joint. Swing through half a curl and the number doesn't move. It ran at 25 frames per second on a laptop CPU, and it's the subject of a published patent application.</p>
+          <dl class="facts"><div><dt>Role</dt><dd>Builder and patent co-applicant</dd></div><div><dt>When</dt><dd>2024</dd></div><div><dt>Built with</dt><dd>Python, MediaPipe, OpenCV</dd></div></dl>
+          <p class="links"><a href="FitForm.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitformAPP">View the code</a> <a href="FitForm.html#try">Try it with your camera</a></p>
+        </div>
+        {{DEMO_REPS}}
+      </article>
 
-      <div class="earlier">
-        <h3 class="h3 earlier-title" data-reveal>Where it started</h3>
-        <ul class="rows">
-          <li data-reveal>
-            <a class="row" href="FireandSmokeDetectionPage.html">
-              <img src="assets/img/web/fire-smoke-cover.jpg" alt="" width="1400" height="1176" loading="lazy">
-              <span class="row-name">SafeSense</span>
-              <span class="row-desc">A fire alarm that reaches you when nobody is home. Local alarm plus GSM and Wi-Fi alerts. I led the team of four to the CIIA finals.</span>
-              <span class="row-year">2023</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="row" href="FaceandHanddetection.html">
-              <img src="assets/img/web/face-hand-cover.jpg" alt="" width="638" height="508" loading="lazy">
-              <span class="row-name">Face &amp; Hand Recognition</span>
-              <span class="row-desc">Count raised fingers on camera and light the matching LEDs through an Arduino. My first loop from seeing to doing.</span>
-              <span class="row-year">2021</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="row" href="RoboticArm.html">
-              <img src="assets/img/web/robotic-arm-cover.jpg" alt="" width="500" height="500" loading="lazy">
-              <span class="row-name">Gesture-Controlled Robotic Arm</span>
-              <span class="row-desc">A servo arm that mirrors your hand through a gyroscope. SP Robotics Maker of the Month.</span>
-              <span class="row-year">2018</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <article class="work work-c">
+        <div class="work-copy">
+          <div><h3>Chat-DB turns a question into a query</h3>
+          <p>I led a team of four at USC that built a tool for people who know what they want to ask but not how to write SQL. It works with MySQL and MongoDB, and shows you the query next to the answer.</p></div>
+          <div><dl class="facts"><div><dt>Role</dt><dd>Team lead of four</dd></div><div><dt>When</dt><dd>March to May 2025</dd></div><div><dt>Built with</dt><dd>Python, Streamlit, Gemini, MySQL, MongoDB</dd></div></dl>
+          <p class="links"><a href="ChatDB.html">Read the case study</a> <a href="https://github.com/AdityaSidham/Chat-DB">View the code</a></p></div>
+        </div>
+        {{DEMO_QUERY}}
+      </article>
     </div>
   </section>
 
-  <!-- ===== About + the scan ===== -->
-  <section class="section about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="about-side">
-        <figure class="scan" data-scan>
-          <div class="scan-frame">
-            <img src="assets/img/web/aditya-la.jpg" alt="Aditya Sidham standing on a trail above Los Angeles, the city and the San Gabriel mountains behind him" width="1104" height="1380" loading="lazy">
-            {{POSE}}
-            <span class="scan-box" aria-hidden="true"><span class="chip">aditya<span class="chip-more">, engineer, runner</span></span></span>
-          </div>
-          <figcaption class="scan-bar">
-            <button class="scan-btn" type="button" aria-describedby="scan-help">
-              <svg class="scan-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="fill" cx="18" cy="18" r="15"/></svg>
-              <span class="scan-label">Hold to scan</span>
-            </button>
-            <span class="scan-status" aria-live="polite"></span>
-            <span id="scan-help" class="sr-only">Press and hold to reveal a pose overlay on this photo. With a keyboard, hold Space or Enter.</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="about-copy">
-        <h2 class="h2" id="about-title" data-reveal>I learn by getting close to the problem.</h2>
-        <ul class="facts" data-facts data-reveal style="--d:60ms">
-          <li><span>Now</span><span>M.S. Applied Data Science, USC, finishing December 2026</span></li>
-          <li><span>Before</span><span>B.Tech Computer Engineering, Data Science specialization, DY Patil RAIT</span></li>
-          <li><span>Based in</span><span>Los Angeles, California</span></li>
-          <li><span>From</span><span>Mumbai, India</span></li>
-          <li><span>I build with</span><span>AI, iOS, backend systems, data, computer vision, hardware</span></li>
-          <li><span>Off screen</span><span>Strength training, calisthenics, running, long walks that turn into project ideas</span></li>
-        </ul>
-        <div class="prose" data-reveal style="--d:120ms">
-          <p>I've never been satisfied knowing only the part of a system assigned to me. If I'm using a tool, a sensor or a model, I want to know what it's doing, where it fails and how it fits into everything around it. That instinct has taken me through Arduino circuits, computer vision, enterprise backends, native iOS and multi-agent AI.</p>
-          <p>I started in physical computing, debugging with a multimeter as often as a terminal. Computer engineering gave me the software foundations. At TCS and LTM my code sat inside larger operational workflows, so correctness and reliability mattered. At USC I've gone deeper into machine learning, data mining and language systems.</p>
-          <p>FitandFine brings those threads together. I own the interface, the backend, the data model, the OCR pipeline and the AI layer at once, which forces me to think about the user and the architecture at the same time. That's the work I want to keep doing.</p>
-        </div>
-
-        <div class="principles">
-          <div class="principle" data-reveal><h3>I build to understand</h3><p>Documentation is a starting point. A working prototype tells me what the real problem is, so I get something running early and improve it with evidence.</p></div>
-          <div class="principle" data-reveal style="--d:70ms"><h3>I think in complete systems</h3><p>A model only helps if the data reaches it reliably and the result makes sense to a person. I care about the whole path from input to interface.</p></div>
-          <div class="principle" data-reveal style="--d:140ms"><h3>I like the unglamorous parts</h3><p>Caching, validation, error states, background jobs and offline behavior decide whether a demo becomes something people can depend on.</p></div>
-          <div class="principle" data-reveal style="--d:210ms"><h3>I ask questions early</h3><p>Owning a problem doesn't mean going quiet. I check assumptions, share progress and raise risks before they get expensive.</p></div>
-        </div>
-
-        <div class="skills">
-          <div class="skill-row" data-reveal><h3>Applied AI and LLMs</h3><ul class="stack"><li>Claude API</li><li>Gemini API</li><li>Multi-agent orchestration</li><li>RAG</li><li>MCP</li><li>LLM evaluation</li><li>Claude Code</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Vision and ML</h3><ul class="stack"><li>OpenCV</li><li>MediaPipe</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Pandas and NumPy</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Languages</h3><ul class="stack"><li>Python</li><li>Swift</li><li>Java</li><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>SQL</li><li>Bash</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Apps and frontend</h3><ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>HealthKit</li><li>AVFoundation</li><li>React</li><li>Streamlit</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Backend</h3><ul class="stack"><li>FastAPI</li><li>Spring Boot</li><li>ASP.NET</li><li>REST and microservices</li><li>Celery</li><li>SQLAlchemy</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Data</h3><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>Redis</li><li>Apache Spark</li><li>ETL pipelines</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Cloud and DevOps</h3><ul class="stack"><li>AWS EC2</li><li>AWS S3</li><li>AWS Lambda</li><li>API Gateway</li><li>CloudWatch</li><li>Docker</li><li>Linux</li><li>Git</li><li>CI/CD</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Testing</h3><ul class="stack"><li>Unit and integration tests</li><li>pytest</li><li>Code reviews</li><li>Design patterns</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Hardware</h3><ul class="stack"><li>Arduino</li><li>Raspberry Pi</li><li>ESP8266</li><li>MQTT</li><li>Servo systems</li><li>Sensor integration</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Training ===== -->
-  <section class="training" id="training" aria-labelledby="tr-title">
-    <div class="training-media" aria-hidden="true">
-      <img src="assets/img/web/training-stairs.jpg" alt="" width="1920" height="1072" loading="lazy">
-    </div>
-    <div class="wrap training-grid">
-      <div class="training-copy" data-reveal>
-        <h2 class="h2" id="tr-title">Goals you have to earn, one session at a time.</h2>
-        <p>Training made me patient with slow progress and honest about feedback. You can't talk your way around a missed workout or a weak system. You put in the work, measure what happened, and adjust. It's the same loop I run on code.</p>
-        <ul class="pr-row">
-          <li><span class="pr-num">5K</span><span class="pr-lbl">Tempo</span></li>
-          <li><span class="pr-num">10K</span><span class="pr-lbl">Threshold</span></li>
-          <li><span class="pr-num">21.1K</span><span class="pr-lbl">Half marathon</span></li>
-          <li><span class="pr-num">30K</span><span class="pr-lbl">Long run</span></li>
-        </ul>
-        <a class="strava-link" href="https://www.strava.com/athletes/186930143" target="_blank" rel="noopener">
-          <img src="assets/img/web/logos/strava.svg" alt="Strava" width="432" height="91" loading="lazy">
-          <span>Follow the training log</span>
-          <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-        </a>
-      </div>
-      <figure class="train-embed" data-reveal style="--d:120ms">
-        <figcaption class="chip">latest_activity</figcaption>
-        <div class="embed-shell">
-          <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="20535783831" data-style="standard" data-from-embed="false" data-token="TU9Vz1-xBWii8xB62qCuWLX9Pn0pjeDvGRZipuWORAI"></div>
-          <noscript><p class="embed-fallback">Turn on JavaScript to see the activity, or <a href="https://www.strava.com/athletes/186930143" target="_blank" rel="noopener">open it on Strava</a>.</p></noscript>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== Experience: the trail ===== -->
-  <section class="section experience" id="experience" aria-labelledby="exp-title">
+  <section class="band" aria-labelledby="hardware-title">
     <div class="wrap">
-      <header class="exp-head">
-        <h2 class="h2" id="exp-title" data-reveal>Where I've done the work.</h2>
-        <p class="lede" data-reveal style="--d:90ms">Large delivery teams and small hands-on projects. Different places, same expectation: understand the system, make the change carefully, leave it working better than before.</p>
-      </header>
+      <h2 id="hardware-title">Before that, I built hardware</h2>
+      <div class="trays">
+        <article>
+          {{DEMO_HOUSE}}
+          <h3><a href="FireandSmokeDetectionPage.html">SafeSense</a> <span>2023</span></h3>
+          <p>A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition.</p>
+        </article>
+        <article>
+          {{DEMO_HAND}}
+          <h3><a href="FaceandHanddetection.html">Face and Hand Recognition</a> <span>2021</span></h3>
+          <p>A webcam counts your raised fingers and an Arduino lights the same number of LEDs.</p>
+        </article>
+        <article>
+          {{DEMO_ARM}}
+          <h3><a href="RoboticArm.html">Gesture-Controlled Robotic Arm</a> <span>2018</span></h3>
+          <p>A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <ol class="trail" data-trail>
-        <svg class="trail-line" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 10 100"><path d="M5 0 V100" pathLength="1"/></svg>
-
-        <li class="stop is-now" data-reveal>
-          <p class="stop-when">Jan 2025 – Dec 2026 <span class="now-pill">Now</span></p>
-          <div class="stop-body">
-            <h3 class="h3">M.S. in Applied Data Science</h3>
-            <p class="stop-org">University of Southern California, Los Angeles. GPA 3.52.</p>
-            <ul>
-              <li>Coursework in natural language processing, machine learning for data science and data mining.</li>
-              <li>Led the four-person Chat-DB team. Building FitandFine alongside the degree.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/usc.svg" style="--h:22px" alt="University of Southern California" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Sep 2024 – Dec 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">Software Engineer</h3>
-            <p class="stop-org">LTM, formerly LTIMindtree, Mumbai.</p>
-            <ul>
-              <li>Built C# and ASP.NET backend integrations for Otis's enterprise application, across service management, dispatch, inventory and reporting.</li>
-              <li>Rebuilt the SQL Server procedures behind IoT fault-event ingestion and work-order creation, cutting backend issue resolution time by 20%.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/ltm.svg" style="--h:20.2px" alt="LTM" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Jan 2024 – May 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">Software Development Intern</h3>
-            <p class="stop-org">Tata Consultancy Services, Navi Mumbai.</p>
-            <ul>
-              <li>Built a full-stack module for CPMS, the Central Plan Scheme Monitoring project, in Java, Spring Boot, JSP, Servlets and SQL.</li>
-              <li>Automated repeated admin workflows, cutting manual data entry time by 35%, shipped in two-week sprints.</li>
-            </ul>
-          </div>
-          <img class="stop-logo stop-logo--raster" src="assets/img/web/logos/tcs.png" style="--h:23.3px" alt="Tata Consultancy Services" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Jun 2020 – Jun 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">B.Tech in Computer Engineering, Data Science specialization</h3>
-            <p class="stop-org">DY Patil Ramrao Adik Institute of Technology, Navi Mumbai. GPA 3.68.</p>
-            <ul>
-              <li>Projects across computer vision, IoT and robotics. Led the four-person SafeSense team to the CIIA finals.</li>
-              <li>Built FitForm, which later became a published patent application with me as a co-applicant.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/dypatil.svg" style="--h:24.1px" alt="D Y Patil University, Navi Mumbai" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">May 2023 – Jun 2023</p>
-          <div class="stop-body">
-            <h3 class="h3">IoT Intern</h3>
-            <p class="stop-org">Aces Invensys Technologies, Navi Mumbai.</p>
-            <ul>
-              <li>Built a Python and MQTT pipeline that turned live IoT beacon signals into location estimates.</li>
-              <li>Tracked beacons to within about ±10 cm in testing, working through noisy sensor data and calibration.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/aces-invensys.svg" style="--h:22px" alt="Aces Invensys Technologies" loading="lazy">
-        </li>
+  <section class="band band-surface" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <h2 id="experience-title">Where I've worked</h2>
+      <ol class="jobs">
+        <li><p class="when">Sep to Dec 2024</p><div><h3>Software Engineer</h3><p class="where">LTM (formerly LTIMindtree), Mumbai</p><p>Built C# and ASP.NET integrations for Otis's enterprise application. Rebuilt the SQL Server procedures behind IoT fault events and work orders, which cut backend issue resolution time by 20%.</p></div></li>
+        <li><p class="when">Jan to May 2024</p><div><h3>Software Development Intern</h3><p class="where">Tata Consultancy Services, Navi Mumbai</p><p>Built a full-stack module for a government scheme-monitoring project in Java and Spring Boot. Automated repeated admin work, which cut manual data entry time by 35%.</p></div></li>
+        <li><p class="when">May to Jun 2023</p><div><h3>IoT Intern</h3><p class="where">Aces Invensys Technologies, Navi Mumbai</p><p>Built a Python and MQTT pipeline that located beacons to within about 10 cm in testing.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ===== Highlights ===== -->
-  <section class="section highlights" id="highlights" aria-labelledby="hl-title">
-    <div class="wrap">
-      <header class="hl-head">
-        <h2 class="h2" id="hl-title" data-reveal>Landmarks so far.</h2>
-        <p class="lede" data-reveal style="--d:90ms">A published patent application, a solo-built AI product, a national finals and a maker award, plus two programs that taught me to tie technical choices to business context.</p>
-      </header>
-      <div class="hl-grid">
-        <article class="hl" data-reveal>
-          <p class="hl-year">Jan 2025</p>
-          <h3 class="h3">Patent application: FitForm</h3>
-          <p>Co-applicant on Indian patent application 202421099595, "AI Powered Exercise Tracking and Form Correction System", published 17 January 2025.</p>
-          <a class="link" href="FitForm.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:60ms">
-          <p class="hl-year">2026</p>
-          <h3 class="h3">FitandFine, solo-built</h3>
-          <p>Label OCR to structured macros at over 85% field accuracy, weekly diet analysis, meal suggestions and a calorie target that adjusts to real data.</p>
-          <a class="link" href="FitandFine.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:120ms">
-          <p class="hl-year">2023</p>
-          <h3 class="h3">CIIA finalist</h3>
-          <p>Led a team of four that built SafeSense, selected as a Creative Ideas &amp; Innovations in Action finalist.</p>
-          <a class="link" href="FireandSmokeDetectionPage.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal>
-          <p class="hl-year">Sep 2018</p>
-          <h3 class="h3">SP Robotics Maker of the Month</h3>
-          <p>For a servo-driven robotic arm I designed and programmed, later extended with gyroscope gesture control.</p>
-          <a class="link" href="RoboticArm.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:60ms">
-          <p class="hl-year">Jun 2024</p>
-          <h3 class="h3">Google Data Analytics Professional Certificate</h3>
-          <p>Data preparation, analysis, visualization and communicating findings, completed on Coursera.</p>
-          <img class="hl-logo" src="assets/img/web/google-da.png" alt="Google Career Certificates" loading="lazy">
-        </article>
-        <article class="hl" data-reveal style="--d:120ms">
-          <p class="hl-year">Jun 2023</p>
-          <h3 class="h3">Harvard Business School Online</h3>
-          <p>Business Analytics and Sustainable Business Strategy. Both taught me to connect technical decisions to evidence and long-term trade-offs.</p>
-          <img class="hl-logo" src="assets/img/web/hbs.png" alt="Harvard Business School Online" loading="lazy">
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Contact ===== -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-media" aria-hidden="true"><img src="assets/img/hero/hero-rest.jpg" alt="" width="1920" height="1072" loading="lazy"></div>
-    <div class="wrap contact-grid">
-      <div class="contact-copy">
-        <h2 class="h2" id="contact-title" data-reveal>Have a hard problem? I'd like to hear it.</h2>
-        <p class="lede" data-reveal style="--d:90ms">I'm looking for full-time roles in AI, iOS and backend engineering, and for early-stage teams that need someone to own a problem end to end. If you're building something that has to work past the demo, tell me what you're trying to solve.</p>
-        <a class="big-mail" href="mailto:sidham@usc.edu" data-reveal style="--d:150ms">sidham@usc.edu</a>
-        <ul class="contact-meta" data-reveal style="--d:210ms">
-          <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+12132458758">+1 (213) 245-8758</a></li>
-          <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:aditya1sidham@gmail.com">aditya1sidham@gmail.com</a></li>
-          <li><svg aria-hidden="true"><use href="#i-copy"/></svg><button class="link" type="button" data-copy="sidham@usc.edu" data-copied="Email copied">Copy my email</button></li>
+      <div class="school">
+        <h3>Education</h3>
+        <ul>
+          <li><b>M.S. Applied Data Science</b>, University of Southern California, December 2026. GPA 3.52.</li>
+          <li><b>B.Tech Computer Engineering</b>, Data Science specialization, DY Patil Ramrao Adik Institute of Technology, 2024. GPA 3.68.</li>
+          <li><b>Certificates:</b> Google Data Analytics (2024). Harvard Business School Online, Business Analytics and Sustainable Business Strategy (2023).</li>
         </ul>
-        <div class="socials" data-reveal style="--d:270ms">
-          <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-          <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-          <a class="icon-btn" href="https://www.instagram.com/adityasidham" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a class="icon-btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener" aria-label="Open my résumé"><svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <picture class="about-photo"><source srcset="assets/img/site/aditya-la.avif" type="image/avif"><img src="assets/img/site/aditya-la.jpg" width="840" height="1050" loading="lazy" alt="Aditya at an overlook above Los Angeles in daylight"></picture>
+      <div class="about-copy">
+        <h2 id="about-title">I like knowing how the whole thing works</h2>
+        <p>I started with Arduino circuits, debugging with a multimeter as often as a terminal. Since then I've worked on computer vision, enterprise backends, native iOS and language models. Each time I wanted to know what the part next to mine was doing and where it would fail.</p>
+        <p>FitandFine is where those threads meet. I own the interface, the data model, the backend and the AI features, so I can't blame anyone else when they don't fit together.</p>
+        <h3>What I work with</h3>
+        <ul class="skills">
+          <li><b>AI and data:</b> Python, Gemini and Claude APIs, MediaPipe, OpenCV, PyTorch, Pandas, Spark.</li>
+          <li><b>Apps and backend:</b> Swift, SwiftUI, FastAPI, Java, Spring Boot, C#, TypeScript, PostgreSQL, Redis, Docker, AWS.</li>
+          <li><b>Hardware:</b> Arduino, ESP8266, Raspberry Pi, MQTT, sensors and servos.</li>
+        </ul>
+        <div class="off-clock">
+          <picture><source srcset="assets/img/site/aditya-climbing.avif" type="image/avif"><img src="assets/img/site/aditya-climbing.jpg" width="540" height="720" loading="lazy" alt="Aditya from behind on a hilltop road above a wide valley"></picture>
+          <div><h3>Off the clock</h3><p>I lift, climb stairs and run. On October 10, 2026, I ran 30 km in 3 hours 54 minutes. <a href="https://www.strava.com/athletes/186930143">See my runs on Strava</a></p></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-mail="sidham@usc.edu" novalidate data-reveal style="--d:150ms">
-        <div class="form-row">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-            <span class="error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-            <span class="error" role="alert"></span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-subject">Subject <span>(optional)</span></label>
-          <input id="f-subject" name="subject" type="text" placeholder="A role, a project, a question">
-        </div>
-        <div class="field">
-          <label for="f-message">Message</label>
-          <textarea id="f-message" name="message" placeholder="What are you building, and where could I help?" required></textarea>
-          <span class="error" role="alert"></span>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-foot">
-          <button class="btn" type="submit">Open email draft <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          <p class="form-status" aria-live="polite"></p>
-        </div>
+  <section class="band band-surface" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-title">Tell me what you're building</h2>
+        <p>I'm looking for full-time roles in AI, iOS and backend engineering. I'd also like to hear from early-stage teams that need someone to own a problem from start to finish.</p>
+        {{CONTACT_LIST}}
+      </div>
+      <form class="form" id="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" required aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="status" role="status"></p>
       </form>
     </div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="https://strava-embeds.com/embed.js" defer></script>
-<script src="assets/js/hero.js?v={{V}}" defer></script>
-<script src="assets/js/main.js?v={{V}}" defer></script>
+{{FOOTER}}
+<script type="module" src="assets/js/main.js?v={{V}}"></script>
+<script type="module" src="assets/js/bench.js?v={{V}}"></script>
+<script type="module" src="assets/js/demos.js?v={{V}}"></script>
 </body>
 </html>

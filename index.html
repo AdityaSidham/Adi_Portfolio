@@ -1,566 +1,237 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aditya Sidham | Applied AI, iOS and backend engineer</title>
-  <meta name="description" content="Aditya Sidham builds AI that sees: a patent-pending form coach, an AI nutrition app, and a database you can ask in plain English. Applied AI, iOS and backend engineer in Los Angeles.">
-  <meta name="theme-color" content="#0D1424">
+  <meta name="description" content="Aditya Sidham is an applied AI, iOS and backend engineer in Los Angeles. Try small working models of six projects, from a nutrition app to a servo arm.">
   <link rel="canonical" href="https://adityasidham.site/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aditya Sidham">
-  <meta property="og:title" content="Aditya Sidham | I build AI that sees">
-  <meta property="og:description" content="Applied AI, iOS and backend engineer in Los Angeles. A patent-pending form coach, an AI nutrition app, a database you can ask in plain English.">
+  <meta property="og:title" content="Aditya Sidham | I build things you can try">
+  <meta property="og:description" content="Applied AI, iOS and backend engineer in Los Angeles. Six projects, six small working models.">
   <meta property="og:url" content="https://adityasidham.site/">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aditya Sidham, applied AI, iOS and backend engineer. Night over Los Angeles.">
+  <meta property="og:image:alt" content="Aditya Sidham, applied AI, iOS and backend engineer.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://adityasidham.site/assets/img/og/og-home.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Sidham","url":"https://adityasidham.site/","jobTitle":"Applied AI, iOS and backend engineer","email":"mailto:sidham@usc.edu","address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Southern California"},{"@type":"CollegeOrUniversity","name":"DY Patil Ramrao Adik Institute of Technology"}],"sameAs":["https://www.linkedin.com/in/adityasidham/","https://github.com/adityasidham","https://www.strava.com/athletes/186930143"]}</script>
-
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero/hero-poster.jpg" media="(orientation: landscape)">
-  <link rel="preload" as="image" href="assets/img/hero/hero-poster-p.jpg" media="(orientation: portrait)">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
-  <script>
-    document.documentElement.className = 'js';
-    // Hero geometry, measured from the Runway stills (.build/design-package.md, .build/hero_layers.py)
-    window.HERO_V = '20261208a';
-    window.HERO_P_CROP = 0.5;
-    window.HERO_LAYERS = [{"name":"z0","box":{"w":0.16,"cx":0.755,"cy":0.44},"chip":"downtown_la 0.98"},{"name":"z1","box":{"w":0.3,"cx":0.504,"cy":0.502},"chip":"tower 0.96","enter":{"fade":[0.55,0.88],"mask":{"type":"ellipse","f":0.6},"solid":0.9}},{"name":"z2","box":{"w":0.226,"cx":0.5,"cy":0.5},"chip":"window_21f 0.94","enter":{"fade":[0.12,0.55],"mask":{"type":"rect","f":0.12},"solid":0.72}},{"name":"z3","box":{"w":0.302,"cx":0.5,"cy":0.488},"chip":"phone 0.97","enter":{"fade":[0.3,0.72],"mask":{"type":"rect","f":0.035},"solid":0.78}},{"name":"z4","box":{"w":0.602,"cx":0.5,"cy":0.5},"chip":"landmarks 33","lock":{"x":0.345,"y":0.18,"w":0.31,"h":0.65},"enter":{"fade":[0.08,0.45],"mask":{"type":"rect","f":0.05},"solid":0.62}},{"name":"z5","chip":"pose 33/33","lock":{"x":0.345,"y":0.18,"w":0.31,"h":0.65},"enter":{"fade":[0.1,0.85],"mask":{"type":"ellipse","f":0.5},"solid":0.86}}];
-    window.HERO_KEYFRAMES = [[0,0],[.135,.1],[.255,2],[.40,2.12],[.465,3],[.61,3.12],[.675,4],[.815,4.12],[.885,5],[1,5]];
-    window.HERO_LENS = [{type:'haze', z0:.5, z1:.96}, {type:'sheen', z0:2.42, z1:3.0}, {type:'bloom', z0:3.6, z1:4.06}];
-  </script>
+  <meta name="theme-color" content="#E9EAF5">
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208b">
+  <link rel="modulepreload" href="assets/js/iso.js">
+  <link rel="modulepreload" href="assets/js/models.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7.1 8.2L21.8 21h-6.4l-5-6.4L4.6 21h-3l7.6-8.7L1.5 3H8l4.5 5.9L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
-    <symbol id="i-patent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/><circle cx="9.5" cy="9.5" r="1.25"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3 7-7 0-3.5-2-5.6-3.5-7.5-.4 2-1.4 3-2.5 3.5 0-3-1-6-4-8 0 3-1.5 4.5-3 6.5S5 13 5 15c0 4 2.6 7 7 7Z"/><path d="M12 22c-1.7 0-3-1.4-3-3 0-1.7 1.3-2.6 3-4.5 1.7 1.9 3 2.8 3 4.5 0 1.6-1.3 3-3 3Z"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 13h2M20 13h2"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2ZM5 3l.5 1.5L7 5l-1.5.5L5 7l-.5-1.5L3 5l1.5-.5L5 3Z"/></symbol>
-    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/><circle cx="17" cy="6" r="2"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 9.9A6 6 0 0 1 13.1 3L14.7 6.3ZM10.5 13.5 3.8 20.2a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></symbol>
-  </defs>
-</svg>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#main" aria-label="Aditya Sidham, back to the top"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#training">Training</a>
-    <a href="#experience">Experience</a>
-    <a href="#highlights">Highlights</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-
-  <!-- ===== Hero: the zoom ===== -->
-  <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-stage">
-      <div class="hero-poster" aria-hidden="true"></div>
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="band band--rise" data-a="0" data-b="0.14">
-        <h1 class="band-h" data-split="words">I'm Aditya Sidham. I build AI that sees.</h1>
-        <p class="band-p">Applied AI, iOS and backend engineer in Los Angeles. M.S. Applied Data Science at USC.</p>
-      </div>
-      <div class="band band--grid" data-a="0.25" data-b="0.41" data-spread="0.5">
-        <p class="band-h" data-split="chars">I build the whole thing, not one layer of it.</p>
-        <p class="band-p">A patent-pending form coach. An AI nutrition app. A database you can ask in plain English.</p>
-      </div>
-      <div class="band band--blur" data-a="0.46" data-b="0.62">
-        <p class="band-h" data-split="soft">One person. The whole stack.</p>
-        <p class="band-p">SwiftUI on the phone, FastAPI and Postgres behind it, Gemini reading the labels and the logs. I built every layer of FitandFine myself.</p>
-      </div>
-      <div class="band band--scatter" data-a="0.67" data-b="0.82" data-ramp="0.03">
-        <p class="band-h" data-split="chars">Find the points that matter.</p>
-        <p class="band-p">A pose model keeps 33 points from a noisy frame. I treat messy problems the same way: find what matters, then build on it.</p>
-      </div>
-      <div class="band band--settle" data-a="0.88" data-b="1" data-ramp="0.06">
-        <p class="band-h" data-split="words">Let's build something that holds up.</p>
-        <p class="band-p">Open to full-time roles in AI, iOS and backend, and to early-stage teams building something real.</p>
-        <div class="band-cta">
-          <a class="btn" href="#contact">Start a conversation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn--ghost" href="#work">See the work</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">Aditya Sidham</a>
+  <button class="lights" type="button" hidden>Lights off</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title">I'm Aditya Sidham.<br> I build things you can try.</h1>
+        <div class="hero-side">
+          <p>Applied AI, iOS and backend engineer in Los Angeles. On this table are small working models of six projects I built between 2018 and 2026. Touch one.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Start a conversation</a><a class="btn quiet" href="#work">See the work</a></div>
         </div>
       </div>
-
-      <div class="hero-static">
-        <h1 class="band-h">I'm Aditya Sidham. I build AI that sees.</h1>
-        <p class="band-p">Applied AI, iOS and backend engineer in Los Angeles. I build whole products: a patent-pending form coach, an AI nutrition app, a database you can ask in plain English.</p>
-        <div class="band-cta">
-          <a class="btn" href="#contact">Start a conversation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn--ghost" href="#work">See the work</a>
-        </div>
+      <div class="bench-area"><div class="bench" style="--wide:2.4603;--tall:0.5267">
+        <svg class="bench-table wide" viewBox="-20.2 0 171.5 69.7" aria-hidden="true" focusable="false"><g class="panel"><path class="t" d="M1.86 4.56L147.47 31.13L129.24 59.19L-16.37 32.62Z"/><path class="f" d="M-16.37 32.62L129.24 59.19L129.24 107.53L-16.37 80.96Z"/><path class="s" d="M129.24 59.19L147.47 31.13L147.47 79.47L129.24 107.53Z"/></g><path class="seam" d="M18.61 39.01L18.61 87.35"/><path class="seam" d="M56.43 45.91L56.43 94.25"/><path class="seam" d="M94.25 52.81L94.25 101.15"/><path class="shadow" d="M-16.37 32.62L129.24 59.19L129.24 62.58L-16.37 36.02Z"/><g class="laminate"><path class="t" d="M0 0L151.28 27.6L131.1 58.67L-20.19 31.07Z"/><path class="f" d="M-20.19 31.07L131.1 58.67L131.1 61.21L-20.19 33.61Z"/><path class="s" d="M131.1 58.67L151.28 27.6L151.28 30.15L131.1 61.21Z"/></g></svg><svg class="bench-table tall" viewBox="-11.1 -22 84.8 161" aria-hidden="true" focusable="false"><g transform="translate(0 0)"><g class="laminate"><path class="t" d="M0 0L73.75 13.46L62.68 30.49L-11.07 17.04Z"/><path class="f" d="M-11.07 17.04L62.68 30.49L62.68 33.04L-11.07 19.58Z"/><path class="s" d="M62.68 30.49L73.75 13.46L73.75 16L62.68 33.04Z"/></g></g><g transform="translate(0 53)"><g class="laminate"><path class="t" d="M0 0L73.75 13.46L62.68 30.49L-11.07 17.04Z"/><path class="f" d="M-11.07 17.04L62.68 30.49L62.68 33.04L-11.07 19.58Z"/><path class="s" d="M62.68 30.49L73.75 13.46L73.75 16L62.68 33.04Z"/></g></g><g transform="translate(0 106)"><g class="laminate"><path class="t" d="M0 0L73.75 13.46L62.68 30.49L-11.07 17.04Z"/><path class="f" d="M-11.07 17.04L62.68 30.49L62.68 33.04L-11.07 19.58Z"/><path class="s" d="M62.68 30.49L73.75 13.46L73.75 16L62.68 33.04Z"/></g></g></svg>
+        <a class="model" data-model="phone" href="FitandFine.html" data-says="FitandFine. A label photo becomes a food entry you can check." data-link="See FitandFine" style="--wx:44.82%;--wy:18.5%;--ww:22.54%;--px:44.17%;--py:41.06%;--pw:45.57%;--lx:55.04%;--ly:78.57%;z-index:4"><svg class="art phone" viewBox="-13.4 -22.9 38.7 38.1" aria-hidden="true" focusable="false"><path class="shadow" d="M-1.59 -0.29L12.18 2.22L15.74 2.21L13.55 5.58L9.99 5.59L-3.78 3.08Z"/><path class="spill cool" d="M-2.19 3.37L8.4 5.3L8.63 12.25L-10.43 8.77Z"/><path class="spill cool" d="M-2.19 3.37L8.4 5.3L8.51 8.77L-6.31 6.07Z"/><g class="ply"><path class="t" d="M-1.59 -2.38L12.18 0.13L9.99 3.5L-3.78 0.99Z"/><path class="f" d="M-3.78 0.99L9.99 3.5L9.99 5.59L-3.78 3.08Z"/><path class="s" d="M9.99 3.5L12.18 0.13L12.18 2.22L9.99 5.59Z"/></g><g class="shell"><path class="t" d="M-0.8 -19.85L9.79 -17.92L9.39 -17.3L-1.2 -19.23Z"/><path class="f" d="M-1.2 -19.23L9.39 -17.3L9.39 1.69L-1.2 -0.24Z"/><path class="s" d="M9.39 -17.3L9.79 -17.92L9.79 1.08L9.39 1.69Z"/></g><g transform="matrix(1.059 0.1932 0 0.9498 -1.2 -19.23)"><rect class="bezel" x="0" y="0" width="10" height="20" rx="1.5"/><g class="screen"><rect class="app-bg" x="0.45" y="0.45" width="9.1" height="19.1" rx="1.1"/><rect class="bezel" x="3.7" y="0.95" width="2.6" height="0.55" rx="0.27"/><text class="app-ink b" x="1.1" y="3.9" font-size="1.5">Summary</text><rect class="app-card" x="1" y="5" width="8" height="8.1" rx="0.7"/><text class="app-rust b" x="1.6" y="6.55" font-size="0.95">Nutrition</text><text class="app-ink b kcal" x="1.6" y="9" font-size="2">428</text><text class="app-mute" x="5.3" y="9" font-size="0.95">kcal</text><rect class="app-track" x="1.6" y="9.8" width="6.8" height="0.4" rx="0.2"/><rect class="app-rust-f bar" x="1.6" y="9.8" width="1.7" height="0.4" rx="0.2"/><circle class="mac0" cx="1.9000000000000001" cy="11.2" r="0.3"/><rect class="app-ink-f" x="1.6" y="11.9" width="1.7" height="0.5" rx="0.2"/><circle class="mac1" cx="4.3" cy="11.2" r="0.3"/><rect class="app-ink-f" x="4" y="11.9" width="1.7" height="0.5" rx="0.2"/><circle class="mac2" cx="6.7" cy="11.2" r="0.3"/><rect class="app-ink-f" x="6.4" y="11.9" width="1.7" height="0.5" rx="0.2"/><rect class="app-card" x="1" y="13.8" width="8" height="4" rx="0.7"/><circle class="led-f" cx="2.1" cy="15.1" r="0.5"/><rect class="app-ink-f" x="3.2" y="14.8" width="3" height="0.55" rx="0.2"/><circle class="lcd-f" cx="2.1" cy="16.7" r="0.5"/><rect class="app-ink-f" x="3.2" y="16.4" width="2.4" height="0.55" rx="0.2"/><rect class="app-ink-f" x="3.4" y="18.8" width="3.2" height="0.28" rx="0.14"/></g></g><ellipse class="shadow" cx="20.4" cy="6.1" rx="6.2" ry="2.4"/><g class="tin"><path class="f" d="M13.28 -4.43V6.4A4.59 2.43 0 0 0 22.47 6.4V-4.43Z"/><path class="s" d="M20.17 -2.32V8.51A4.59 2.43 0 0 0 22.47 6.4V-4.43Z"/><ellipse class="t" cx="17.87" cy="-4.43" rx="4.59" ry="2.43"/></g><path class="soup" d="M13.3 -3.5L13.4 -2.9L13.7 -2.4L14.3 -2.0L15.0 -1.6L15.9 -1.3L16.9 -1.1L17.9 -1.0L18.9 -1.1L19.9 -1.3L20.7 -1.6L21.5 -2.0L22.0 -2.4L22.4 -2.9L22.5 -3.5L22.5 5.5L22.4 6.0L22.0 6.5L21.5 7.0L20.7 7.4L19.9 7.6L18.9 7.8L17.9 7.9L16.9 7.8L15.9 7.6L15.0 7.4L14.3 7.0L13.7 6.5L13.4 6.0L13.3 5.5Z"/><path class="soup-s" d="M20.2 -1.4L20.9 -1.7L21.6 -2.0L22.1 -2.5L22.4 -3.0L22.5 -3.5L22.5 5.5L22.4 6.0L22.1 6.4L21.6 6.9L20.9 7.3L20.2 7.6Z"/><path class="white" d="M14.3 -1.3L14.6 -1.1L14.9 -1.0L15.2 -0.8L15.6 -0.7L16.0 -0.6L16.4 -0.5L16.8 -0.4L17.3 -0.4L17.7 -0.4L18.1 -0.4L18.6 -0.4L19.0 -0.5L19.4 -0.5L19.8 -0.6L19.8 7.0L19.4 7.1L19.0 7.1L18.6 7.2L18.1 7.2L17.7 7.2L17.3 7.2L16.8 7.2L16.4 7.1L16.0 7.0L15.6 6.9L15.2 6.8L14.9 6.6L14.6 6.5L14.3 6.3Z"/><path class="ink-f" d="M14.8 -0.3L15.5 -0.1L16.3 0.1L17.1 0.3L18.0 0.3L18.8 0.2L18.8 0.7L18.0 0.8L17.1 0.7L16.3 0.6L15.5 0.4L14.8 0.2Z"/><path class="ink-f" d="M14.8 0.7L15.6 1.0L16.5 1.2L17.4 1.3L18.3 1.3L19.3 1.2L19.3 1.5L18.3 1.6L17.4 1.6L16.5 1.5L15.6 1.3L14.8 1.0Z"/><path class="mute-f" d="M14.8 1.7L15.4 1.9L16.1 2.1L16.8 2.2L17.6 2.3L18.3 2.2L18.3 2.6L17.6 2.6L16.8 2.5L16.1 2.4L15.4 2.2L14.8 2.0Z"/><path class="mute-f" d="M14.8 2.6L15.6 2.9L16.4 3.1L17.2 3.2L18.1 3.2L19.0 3.1L19.0 3.4L18.1 3.5L17.2 3.5L16.4 3.4L15.6 3.2L14.8 2.9Z"/><path class="mute-f" d="M14.8 3.6L15.4 3.8L15.9 3.9L16.6 4.1L17.2 4.1L17.9 4.2L17.9 4.5L17.2 4.4L16.6 4.4L15.9 4.2L15.4 4.1L14.8 3.9Z"/><path class="mute-f" d="M14.8 4.5L15.5 4.8L16.3 5.0L17.1 5.1L17.9 5.1L18.7 5.1L18.7 5.4L17.9 5.4L17.1 5.4L16.3 5.3L15.5 5.1L14.8 4.8Z"/><path class="mute-f" d="M14.8 5.5L15.4 5.7L16.0 5.9L16.7 6.0L17.4 6.0L18.1 6.1L18.1 6.4L17.4 6.4L16.7 6.3L16.0 6.2L15.4 6.0L14.8 5.8Z"/><g class="scan"><path class="scanline" d="M13.7 2.1L14.1 2.5L14.6 2.8L15.1 3.0L15.8 3.2L16.4 3.4L17.1 3.5L17.9 3.5L18.6 3.5L19.3 3.4L20.0 3.2L20.6 3.0L21.2 2.8L21.6 2.5L22.0 2.1L22.0 2.5L21.6 2.9L21.2 3.2L20.6 3.4L20.0 3.6L19.3 3.8L18.6 3.9L17.9 3.9L17.1 3.9L16.4 3.8L15.8 3.6L15.1 3.4L14.6 3.2L14.1 2.9L13.7 2.5Z"/></g></svg><b>FitandFine</b></a>
+        <a class="model" data-model="figure" href="FitForm.html" data-says="FitForm. A rep counts only after the full range." data-link="See FitForm" style="--wx:39.43%;--wy:-11.28%;--ww:15.65%;--px:9.23%;--py:0.6%;--pw:31.63%;--lx:40.62%;--ly:88.28%;z-index:2"><svg class="art figure" viewBox="-7 -28.7 26.8 36.3" aria-hidden="true" focusable="false"><ellipse class="shadow" cx="2.44" cy="0.14" rx="5.15" ry="2.73"/><g class="ply"><path class="f" d="M-4.26 -0.76V0.1A4.78 2.54 0 0 0 5.31 0.1V-0.76Z"/><path class="s" d="M2.91 1.43V2.29A4.78 2.54 0 0 0 5.31 0.1V-0.76Z"/><ellipse class="t" cx="0.52" cy="-0.76" rx="4.78" ry="2.54"/></g><g data-part="figure"><g class="wood far"><path class="rf" stroke-width="1.93" d="M0.75 -19.1L0.14 -14.68"/><path class="rs" stroke-width="0.66" d="M1.38 -19.01L0.77 -14.6"/></g><g class="wood far"><path class="rf" stroke-width="1.69" d="M0.14 -14.68L0.23 -10.45"/><path class="rs" stroke-width="0.58" d="M0.7 -14.7L0.79 -10.47"/></g><circle class="joint" cx="0.14" cy="-14.68" r="0.78"/><g class="wood far"><path class="rf" stroke-width="2.48" d="M0.31 -11.87L0.79 -7.16"/><path class="rs" stroke-width="0.84" d="M1.13 -11.96L1.6 -7.24"/></g><g class="wood far"><path class="rf" stroke-width="2.02" d="M0.79 -7.16L0.52 -2.84"/><path class="rs" stroke-width="0.69" d="M1.45 -7.12L1.19 -2.79"/></g><g class="wood far"><path class="rf" stroke-width="1.56" d="M0.18 -2.35L2.79 -1.88"/><path class="rs" stroke-width="0.53" d="M0.08 -1.84L2.69 -1.37"/></g><circle class="joint" cx="0.79" cy="-7.16" r="0.87"/><g class="wood mid"><path class="rf" stroke-width="3.86" d="M0 -11.52L0 -12.05"/><path class="rs" stroke-width="1.31" d="M1.28 -11.52L1.28 -12.05"/></g><circle class="joint" cx="0" cy="-13.75" r="1.38"/><g class="wood mid"><path class="rf" stroke-width="5.06" d="M0 -15.45L0 -17.29"/><path class="rs" stroke-width="1.72" d="M1.67 -15.45L1.67 -17.29"/></g><g class="wood far"><path class="rf" stroke-width="1.38" d="M0 -17.94L0.43 -21.45"/><path class="rs" stroke-width="0.47" d="M0.45 -17.89L0.89 -21.4"/></g><g class="wood"><path class="rf" stroke-width="3.68" d="M0.43 -21.22L0.65 -22.12"/><path class="rs" stroke-width="1.25" d="M1.62 -20.93L1.83 -21.83"/></g><g class="wood"><path class="rf" stroke-width="2.48" d="M-0.31 -10.91L-0.26 -5.54"/><path class="rs" stroke-width="0.84" d="M0.51 -10.91L0.56 -5.55"/></g><g class="wood"><path class="rf" stroke-width="2.02" d="M-0.26 -5.54L-0.52 -1.22"/><path class="rs" stroke-width="0.69" d="M0.4 -5.5L0.14 -1.18"/></g><g class="wood"><path class="rf" stroke-width="1.56" d="M-0.87 -0.74L1.74 -0.26"/><path class="rs" stroke-width="0.53" d="M-0.96 -0.23L1.64 0.24"/></g><circle class="joint" cx="-0.26" cy="-5.54" r="0.87"/><g transform="matrix(0.8699 0.1587 0 0.7802 0.41 -10.73)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -0.13 -9.9)"><circle class="dk-s" r="1.75"/></g><g class="wood"><path class="rf" stroke-width="1.93" d="M-0.75 -16.79L-1.36 -12.38"/><path class="rs" stroke-width="0.66" d="M-0.12 -16.71L-0.73 -12.29"/></g><g class="wood"><path class="rf" stroke-width="1.69" d="M-1.36 -12.38L-1.27 -8.15"/><path class="rs" stroke-width="0.58" d="M-0.8 -12.39L-0.71 -8.16"/></g><circle class="joint" cx="-1.36" cy="-12.38" r="0.78"/><circle class="joint" cx="-0.75" cy="-16.79" r="1.06"/><g transform="matrix(0.8699 0.1587 0 0.7802 -1.15 -8.33)"><circle class="dk-s" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="steel" r=".5"/></g><path class="pose-line" d="M-1.14 -16.19L-1.75 -11.78L-1.66 -7.55"/><circle class="pose-dot" cx="-1.14" cy="-16.19" r="0.57"/><circle class="pose-dot" cx="-1.75" cy="-11.78" r="0.57"/><circle class="pose-dot" cx="-1.66" cy="-7.55" r="0.57"/><circle class="pose-dot" cx="-0.91" cy="-9.99" r="0.39"/><circle class="pose-dot" cx="-0.65" cy="-4.94" r="0.39"/><circle class="pose-dot" cx="-0.91" cy="-0.62" r="0.39"/></g><path class="shadow" d="M6.66 1.73L14.49 3.16L16.83 3.15L15.93 4.54L13.59 4.54L5.76 3.11Z"/><g class="black"><path class="t" d="M6.66 -4.04L14.49 -2.61L13.59 -1.23L5.76 -2.66Z"/><path class="f" d="M5.76 -2.66L13.59 -1.23L13.59 4.54L5.76 3.11Z"/><path class="s" d="M13.59 -1.23L14.49 -2.61L14.49 3.16L13.59 4.54Z"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 5.76 -2.66)"><rect class="lcd-glass" x="0.7" y="0.7" width="7.6" height="6" rx="0.4"/><text class="lcd-text" x="1.5" y="2.6" font-size="1.7">Reps</text><text class="lcd-text b reps" x="1.4" y="6" font-size="3.6">0</text></g></svg><b>FitForm</b></a>
+        <a class="model" data-model="terminal" href="ChatDB.html" data-says="Chat-DB. Ask a database a question in plain English." data-link="See Chat-DB" style="--wx:21.6%;--wy:-13.56%;--ww:23.45%;--px:12.79%;--py:40.86%;--pw:47.41%;--lx:63.08%;--ly:93.08%;z-index:1"><svg class="art terminal" viewBox="-6.5 -15.5 40.2 28.3" aria-hidden="true" focusable="false"><path class="shadow" d="M0 0L15.75 2.87L19.91 2.86L16.71 7.77L12.56 7.78L-3.19 4.91Z"/><path class="shadow" d="M18.21 3.87L26.55 5.39L30.71 5.38L27.83 9.8L23.68 9.81L15.34 8.29Z"/><g class="crt"><path class="t" d="M2.76 0.16L12.03 1.86L9.48 5.78L0.21 4.09Z"/><path class="f" d="M0.21 4.09L9.48 5.78L9.48 6.95L0.21 5.26Z"/><path class="s" d="M9.48 5.78L12.03 1.86L12.03 3.02L9.48 6.95Z"/></g><g class="crt"><path class="t" d="M0 -12.47L15.75 -9.59L12.24 -4.19L-3.51 -7.07Z"/><path class="f" d="M-3.51 -7.07L12.24 -4.19L12.24 7.11L-3.51 4.24Z"/><path class="s" d="M12.24 -4.19L15.75 -9.59L15.75 1.71L12.24 7.11Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 -3.51 -7.07)"><rect class="dk-f" x="1" y="1" width="15" height="10.4" rx="1"/><rect class="crt-glass" x="1.7" y="1.7" width="13.6" height="9" rx="0.7"/><rect class="bar5" x="3" y="2.93" width="1.5" height="6.67"/><rect class="bar5" x="5.3" y="3.88" width="1.5" height="5.72"/><rect class="bar5" x="7.6" y="4.33" width="1.5" height="5.27"/><rect class="bar5" x="9.899999999999999" y="5.54" width="1.5" height="4.06"/><rect class="bar5" x="12.2" y="6.69" width="1.5" height="2.91"/><rect class="bar5-axis" x="2.6" y="9.6" width="11.8" height="0.25"/><circle class="turf-f" cx="14.6" cy="12.6" r="0.4"/><rect class="crt-line" x="1.4" y="12.3" width="4" height="0.5" rx="0.2"/></g><g class="ply"><path class="t" d="M18.21 -6.1L26.55 -4.58L23.68 -0.16L15.34 -1.68Z"/><path class="f" d="M15.34 -1.68L23.68 -0.16L23.68 9.81L15.34 8.29Z"/><path class="s" d="M23.68 -0.16L26.55 -4.58L26.55 5.39L23.68 9.81Z"/></g><g class="ply"><path class="t" d="M15.71 5.2L23.31 6.59L23.12 6.88L15.52 5.5Z"/><path class="f" d="M15.52 5.5L23.12 6.88L23.12 9.46L15.52 8.07Z"/><path class="s" d="M23.12 6.88L23.31 6.59L23.31 9.16L23.12 9.46Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 7.48)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cx="0" cy="0.85" r="0.42"/></g><g class="ply"><path class="t" d="M15.71 1.96L23.31 3.35L23.12 3.64L15.52 2.25Z"/><path class="f" d="M15.52 2.25L23.12 3.64L23.12 6.22L15.52 4.83Z"/><path class="s" d="M23.12 3.64L23.31 3.35L23.31 5.92L23.12 6.22Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 4.24)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cx="0" cy="0.85" r="0.42"/></g><g data-part="drawer"><g class="ply"><path class="t" d="M15.71 -1.28L23.31 0.11L23.12 0.4L15.52 -0.99Z"/><path class="f" d="M15.52 -0.99L23.12 0.4L23.12 2.98L15.52 1.59Z"/><path class="s" d="M23.12 0.4L23.31 0.11L23.31 2.68L23.12 2.98Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 0.99)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cy=".85" r=".42"/></g></g></svg><b>Chat-DB</b></a>
+        <a class="model" data-model="house" href="FireandSmokeDetectionPage.html" data-says="SafeSense. A fire alarm that also texts you." data-link="See SafeSense" style="--wx:4.8%;--wy:7.55%;--ww:34.82%;--px:25.67%;--py:10.45%;--pw:70.38%;--lx:41.09%;--ly:80.76%;z-index:3"><svg class="art house" viewBox="-20.5 -14.3 59.7 36" aria-hidden="true" focusable="false"><path class="shadow" d="M-8.29 -3.36L34.77 4.5L36.17 4.49L26.93 18.71L25.53 18.72L-17.53 10.86Z"/><g class="turf"><path class="t" d="M-8.29 -3.87L34.77 3.99L25.53 18.21L-17.53 10.35Z"/><path class="f" d="M-17.53 10.35L25.53 18.21L25.53 18.72L-17.53 10.86Z"/><path class="s" d="M25.53 18.21L34.77 3.99L34.77 4.5L25.53 18.72Z"/></g><path class="shadow" d="M25.16 4.83L29.95 4.96L25.23 12.24L20.21 12.43Z"/><path class="mdf-floor" d="M0.41 -0.06L23.5 4.15L18.56 11.76L-4.53 7.55Z"/><g class="mdf taped"><path class="t" d="M0 -10.02L24.34 -5.58L24.12 -5.25L-0.21 -9.69Z"/><path class="f" d="M-0.21 -9.69L24.12 -5.25L24.12 4.27L-0.21 -0.17Z"/><path class="s" d="M24.12 -5.25L24.34 -5.58L24.34 3.94L24.12 4.27Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 2.28 -8.11)"><rect class="paper" x="0" y="0" width="12" height="10" rx="0.3"/><rect class="dark" x="1.6" y="1.6" width="1" height="1.8"/><rect class="dark" x="1.9000000000000001" y="5.4" width="1" height="1.8"/><rect class="dark" x="4" y="2.4000000000000004" width="1" height="1.8"/><rect class="dark" x="4.3" y="4.800000000000001" width="1" height="1.8"/><rect class="dark" x="6.4" y="1.6" width="1" height="1.8"/><rect class="dark" x="6.7" y="5.4" width="1" height="1.8"/><rect class="dark" x="8.8" y="2.4000000000000004" width="1" height="1.8"/><rect class="dark" x="9.100000000000001" y="4.800000000000001" width="1" height="1.8"/><path class="wire red" d="M1 8C4 4 8 9 11 5"/><path class="wire ink-w" d="M2 9C5 7 7 4 11 8"/></g><g transform="matrix(0.624 0.1139 0 0.5597 14.76 -5.56)"><rect class="dark" x="0" y="0" width="5" height="5"/></g><g class="mdf taped"><path class="t" d="M-0.21 -9.69L0.41 -9.57L-4.32 -2.3L-4.94 -2.41Z"/><path class="f" d="M-4.94 -2.41L-4.32 -2.3L-4.32 7.22L-4.94 7.1Z"/><path class="s" d="M-4.32 -2.3L0.41 -9.57L0.41 -0.06L-4.32 7.22Z"/></g><g class="mdf taped"><path class="t" d="M11.64 -7.52L12.27 -7.41L7.54 -0.14L6.91 -0.25Z"/><path class="f" d="M6.91 -0.25L7.54 -0.14L7.54 9.38L6.91 9.27Z"/><path class="s" d="M7.54 -0.14L12.27 -7.41L12.27 2.1L7.54 9.38Z"/></g><g class="mdf taped"><path class="t" d="M10.55 -4.77L16.16 -3.74L15.95 -3.41L10.33 -4.43Z"/><path class="f" d="M10.33 -4.43L15.95 -3.41L15.95 6.11L10.33 5.08Z"/><path class="s" d="M15.95 -3.41L16.16 -3.74L16.16 5.77L15.95 6.11Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 11.95 -1.9)"><rect class="dark" x="0" y="0" width="3.8" height="13"/></g><g class="mdf taped"><path class="t" d="M17.88 -6.39L18.51 -6.27L13.78 1L13.16 0.89Z"/><path class="f" d="M13.16 0.89L13.78 1L13.78 10.52L13.16 10.4Z"/><path class="s" d="M13.78 1L18.51 -6.27L18.51 3.24L13.78 10.52Z"/></g><g class="mdf taped"><path class="t" d="M16.14 -2.63L21.14 -1.72L20.92 -1.39L15.93 -2.3Z"/><path class="f" d="M15.93 -2.3L20.92 -1.39L20.92 8.12L15.93 7.21Z"/><path class="s" d="M20.92 -1.39L21.14 -1.72L21.14 7.79L20.92 8.12Z"/></g><g class="mdf taped"><path class="t" d="M23.5 -5.36L24.12 -5.25L19.4 2.03L18.77 1.91Z"/><path class="f" d="M18.77 1.91L19.4 2.03L19.4 11.54L18.77 11.43Z"/><path class="s" d="M19.4 2.03L24.12 -5.25L24.12 4.27L19.4 11.54Z"/></g><g class="mdf taped"><path class="t" d="M-4.94 -2.41L7.54 -0.14L7.32 0.2L-5.16 -2.08Z"/><path class="f" d="M-5.16 -2.08L7.32 0.2L7.32 9.71L-5.16 7.43Z"/><path class="s" d="M7.32 0.2L7.54 -0.14L7.54 9.38L7.32 9.71Z"/></g><g class="mdf taped"><path class="t" d="M13.16 0.89L19.4 2.03L19.18 2.36L12.94 1.22Z"/><path class="f" d="M12.94 1.22L19.18 2.36L19.18 11.87L12.94 10.73Z"/><path class="s" d="M19.18 2.36L19.4 2.03L19.4 11.54L19.18 11.87Z"/></g><path class="tape-f" d="M-5.16 7.43L-4.6 7.54L-4.6 -1.98L-5.16 -2.08Z"/><path class="tape-f" d="M6.76 9.61L7.32 9.71L7.32 0.2L6.76 0.09Z"/><path class="tape-f" d="M12.94 10.73L13.5 10.84L13.5 1.32L12.94 1.22Z"/><path class="tape-f" d="M18.62 11.77L19.18 11.87L19.18 2.36L18.62 2.26Z"/><path class="tape-s" d="M19.37 11.58L19.18 11.87L19.18 2.36L19.37 2.06Z"/><path class="spill warm" d="M-1.46 8.18L2.66 8.93L3.09 13.01L-6.27 11.3Z"/><path class="spill warm" d="M-1.46 8.18L2.66 8.93L3.02 10.96L-3.84 9.71Z"/><g class="mdf"><path class="t" d="M7.54 8.48L13.16 9.51L12.08 11.16L6.46 10.14Z"/><path class="f" d="M6.46 10.14L12.08 11.16L12.08 12.06L6.46 11.03Z"/><path class="s" d="M12.08 11.16L13.16 9.51L13.16 10.4L12.08 12.06Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -1.41 1.18)"><rect class="mdf-top" x="-0.6" y="-0.9" width="7.8" height="1"/><rect class="dark" x="0" y="0" width="6.6" height="6"/><g class="window"><rect class="pane" x="0.6" y="0.5" width="5.4" height="4.9"/></g><circle class="steel" cx="2" cy="3.4" r="1.15"/><circle class="steel" cx="4.7" cy="3.4" r="1.15"/><circle class="dark" cx="2" cy="3.4" r="0.55"/><circle class="dark" cx="4.7" cy="3.4" r="0.55"/></g><g class="pcb"><path class="t" d="M-3.19 -5.34L4.3 -3.97L3.95 -3.44L-3.53 -4.81Z"/><path class="f" d="M-3.53 -4.81L3.95 -3.44L3.95 -0.42L-3.53 -1.79Z"/><path class="s" d="M3.95 -3.44L4.3 -3.97L4.3 -0.95L3.95 -0.42Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -3.04 -4.33)"><rect class="dark" x="0" y="0" width="10.4" height="3.9" rx="0.2"/><rect class="lcd-glass" x="0.6" y="0.6" width="9.2" height="2.7"/><text class="lcd-text" x="1.1" y="2.55" font-size="1.9">All clear</text></g><g class="led amber on"><circle class="halo" cx="4.96" cy="-0.96" r="2.08"/><circle class="halo" cx="4.96" cy="-0.96" r="1.19"/><circle class="bulb" cx="4.96" cy="-0.96" r="0.49"/></g><g class="black"><path class="f" d="M5.47 -1.84V-0.49A1.32 0.7 0 0 0 8.11 -0.49V-1.84Z"/><path class="s" d="M7.45 -1.23V0.11A1.32 0.7 0 0 0 8.11 -0.49V-1.84Z"/><ellipse class="t" cx="6.79" cy="-1.84" rx="1.32" ry="0.7"/></g><g class="buzz"><path class="ring" d="M8.67 -1.61L9.54 -2.23"/><path class="ring" d="M6.79 -3.07L6.79 -4.3"/><path class="ring none" d="M4.92 -2.46L4.3 -3.08"/></g><g class="sig sms"><g transform="matrix(0.624 0.1139 0 0.5597 11.15 -8.58)"><rect class="sig-bg" x="0" y="0" width="8" height="5" rx="1"/><path class="sig-bg" d="M1.4 4.6V6.8L4 4.8Z"/><rect class="sig-ink" x="1.4" y="1.5" width="5.2" height="0.7"/><rect class="sig-ink" x="1.4" y="2.9" width="3.4" height="0.7"/></g></g><g class="sig wifi"><g transform="matrix(0.624 0.1139 0 0.5597 20.51 -6.32)"><path class="sig-arc" d="M-3.6 -2.2Q0 -5.4 3.6 -2.2M-2 -.6Q0 -2.4 2 -.6"/><circle class="sig-bg" cx="0" cy="1.1" r="0.75"/></g></g><path class="trunk" d="M-6.91 0.46L-6.91 -11.3"/><path class="leaf-d" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(158)"/><path class="leaf-d" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(24)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(196)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(-18)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(232)"/><path class="leaf-l" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(158)"/><path class="leaf-d" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(24)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(196)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(-18)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(232)"/><path class="leaf-l" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(158)"/><path class="leaf-d" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(24)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(196)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(-18)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(232)"/><path class="leaf-l" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(-58)"/><path class="trunk" d="M-8.02 4.32L-8.02 -4.07"/><path class="leaf-d" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(158)"/><path class="leaf-d" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(24)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(196)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(-18)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(232)"/><path class="leaf-l" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(158)"/><path class="leaf-d" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(24)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(196)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(-18)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(232)"/><path class="leaf-l" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(158)"/><path class="leaf-d" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(24)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(196)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(-18)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(232)"/><path class="leaf-l" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(-58)"/><path class="trunk" d="M-12.24 6.51L-12.24 2.03"/><path class="leaf-d" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(158)"/><path class="leaf-d" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(24)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(196)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(-18)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(232)"/><path class="leaf-l" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(-58)"/><path class="leaf-d" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(158)"/><path class="leaf-d" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(24)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(196)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(-18)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(232)"/><path class="leaf-l" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(-58)"/><g class="blue"><path class="t" d="M-2.08 8.98L1.67 9.67L0.94 10.79L-2.81 10.11Z"/><path class="f" d="M-2.81 10.11L0.94 10.79L0.94 11.69L-2.81 11Z"/><path class="s" d="M0.94 10.79L1.67 9.67L1.67 10.56L0.94 11.69Z"/></g><g class="blue"><path class="t" d="M-1.39 8.38L0.73 8.77L0.13 9.69L-2 9.3Z"/><path class="f" d="M-2 9.3L0.13 9.69L0.13 10.53L-2 10.14Z"/><path class="s" d="M0.13 9.69L0.73 8.77L0.73 9.61L0.13 10.53Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -1.75 9.52)"><rect class="glass" x="0" y="0" width="2.6" height="1"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -2.81 10.67)"><circle class="dark" cx="1.4" cy="0.4" r="0.75"/><circle class="dark" cx="4.6" cy="0.4" r="0.75"/></g><path class="shadow" d="M29.37 8.55L31.14 8.51L27.7 13.8L25.71 14.18Z"/><g class="red"><path class="t" d="M25.52 4.35L29.52 5.08L26.94 9.05L22.95 8.32Z"/><path class="f" d="M22.95 8.32L26.94 9.05L26.94 11.62L22.95 10.89Z"/><path class="s" d="M26.94 9.05L29.52 5.08L29.52 7.65L26.94 11.62Z"/></g><g class="red"><path class="t" d="M22.95 7.53L26.94 8.26L25.74 10.11L21.74 9.38Z"/><path class="f" d="M21.74 9.38L25.74 10.11L25.74 13.47L21.74 12.74Z"/><path class="s" d="M25.74 10.11L26.94 8.26L26.94 11.62L25.74 13.47Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 22.12 9.79)"><rect class="glass" x="0" y="0" width="5.2" height="2.5" rx="0.3"/><rect class="white" x="0" y="3.5" width="5.2" height="0.7"/></g><g transform="matrix(0.2149 -0.3307 0 0.5597 25.82 10.37)"><rect class="glass" x="0" y="0" width="3.6" height="2.3" rx="0.3"/><rect class="white" x="6" y="1.8" width="10.5" height="0.7"/></g><g transform="matrix(0.2149 -0.3307 0 0.5597 25.74 13.36)"><circle class="dark" cx="2.8" cy="0" r="1.35"/><circle class="dark" cx="13.6" cy="0" r="1.35"/><circle class="steel" cx="2.8" cy="0" r="0.55"/><circle class="steel" cx="13.6" cy="0" r="0.55"/></g><path class="ladder" d="M26.86 3.89L23.42 6.49"/><path class="ladder" d="M28.73 4.23L25.3 6.83"/><path class="rung" d="M26.54 4.13L28.41 4.47"/><path class="rung" d="M25.98 4.55L27.85 4.9"/><path class="rung" d="M25.42 4.98L27.29 5.32"/><path class="rung" d="M24.86 5.4L26.74 5.74"/><path class="rung" d="M24.31 5.82L26.18 6.17"/><path class="rung" d="M23.75 6.25L25.62 6.59"/></svg><b>SafeSense</b></a>
+        <a class="model" data-model="hand" href="FaceandHanddetection.html" data-says="Face and Hand. Raise a finger, light an LED." data-link="See Face and Hand" style="--wx:73.54%;--wy:28.3%;--ww:17.11%;--px:53.52%;--py:74.23%;--pw:34.59%;--lx:43.09%;--ly:86.53%;z-index:4"><svg class="art hand" viewBox="-7.3 -22.2 29.3 35.3" aria-hidden="true" focusable="false"><ellipse class="shadow" cx="11.0" cy="1.9" rx="6.6" ry="3"/><g class="ply"><path class="f" d="M4.6 0.55V1.58A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><path class="s" d="M10.72 2.42V3.46A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><ellipse class="t" cx="8.68" cy="0.55" rx="4.08" ry="2.16"/></g><g class="wood"><path class="rf" stroke-width="3.06" d="M8.68 0.37L8.68 -2.74"/><path class="rs" stroke-width="1.04" d="M9.69 0.37L9.69 -2.74"/></g><g data-part="fingers"><g transform="matrix(0.9644 0.176 0 0.865 8.68 -2.74)"><path class="finger" d="M4 -6.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="finger" d="M1.3 -7.199999999999999L1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="finger" d="M-1.4 -7L-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="finger" d="M-4 -5.9L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="finger" d="M3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="palm" d="M-2 0H2L4.4 -3.4L4.2 -7.6L1.3 -8.6L-1.4 -8.4L-4 -7.2L-3.4 -3Z"/><path class="bone" d="M0 -0.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="bone" d="M1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="bone" d="M-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="bone" d="M0 -0.4L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="bone" d="M0 -0.4L3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="bone" d="M4 -8.4L1.3 -9.2L-1.4 -9L-4 -7.9"/><circle class="pose-dot" cx="0" cy="-0.4" r=".46"/><circle class="pose-dot" cx="4" cy="-8.4" r=".46"/><circle class="pose-dot" cx="4.9" cy="-12.2" r=".46"/><circle class="pose-dot" cx="5.5" cy="-15.4" r=".46"/><circle class="pose-dot" cx="1.3" cy="-9.2" r=".46"/><circle class="pose-dot" cx="1.5" cy="-13.6" r=".46"/><circle class="pose-dot" cx="1.6" cy="-17.4" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9" r=".46"/><circle class="pose-dot" cx="-1.5" cy="-10" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9.4" r=".46"/><circle class="pose-dot" cx="-4" cy="-7.9" r=".46"/><circle class="pose-dot" cx="-4.2" cy="-8.8" r=".46"/><circle class="pose-dot" cx="-4" cy="-8.2" r=".46"/><circle class="pose-dot" cx="3.6" cy="-2.8" r=".46"/><circle class="pose-dot" cx="5" cy="-4.2" r=".46"/><circle class="pose-dot" cx="3.4" cy="-5.6" r=".46"/></g></g><path class="shadow" d="M-1.99 3.07L17.3 6.59L19.03 6.58L16.7 10.16L14.97 10.16L-4.32 6.64Z"/><g class="bread"><path class="t" d="M-1.99 1.94L17.3 5.46L14.97 9.04L-4.32 5.52Z"/><path class="f" d="M-4.32 5.52L14.97 9.04L14.97 10.16L-4.32 6.64Z"/><path class="s" d="M14.97 9.04L17.3 5.46L17.3 6.59L14.97 10.16Z"/></g><g transform="matrix(0.9644 0.176 -0.3321 0.5111 -1.99 1.94)"><rect class="bread-line" x="0.8" y="3.25" width="18.4" height="0.5"/><rect class="rail-r" x="0.8" y="0.7" width="18.4" height="0.25"/><rect class="rail-b" x="0.8" y="6" width="18.4" height="0.25"/></g><path class="leg" d="M-0.82 3.87L-0.82 2.4"/><path class="leg" d="M-0.14 3.99L-0.14 2.52"/><g class="led amber on"><circle class="halo" cx="-0.5" cy="1.1" r="3.3"/><circle class="halo" cx="-0.5" cy="1.1" r="2.0"/><path class="bulb" d="M-1.45 2.73V1.08a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M2.75 4.52L2.75 3.05"/><path class="leg" d="M3.42 4.65L3.42 3.17"/><g class="led green on"><circle class="halo" cx="3.1" cy="1.7" r="3.3"/><circle class="halo" cx="3.1" cy="1.7" r="2.0"/><path class="bulb" d="M2.12 3.38V1.73a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M6.32 5.17L6.32 3.7"/><path class="leg" d="M6.99 5.3L6.99 3.83"/><g class="led amber"><circle class="halo" cx="6.7" cy="2.4" r="3.3"/><circle class="halo" cx="6.7" cy="2.4" r="2.0"/><path class="bulb" d="M5.69 4.03V2.38a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M9.89 5.82L9.89 4.35"/><path class="leg" d="M10.56 5.95L10.56 4.48"/><g class="led green"><circle class="halo" cx="10.2" cy="3.0" r="3.3"/><circle class="halo" cx="10.2" cy="3.0" r="2.0"/><path class="bulb" d="M9.25 4.68V3.03a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M13.45 6.48L13.45 5"/><path class="leg" d="M14.13 6.6L14.13 5.13"/><g class="led amber"><circle class="halo" cx="13.8" cy="3.7" r="3.3"/><circle class="halo" cx="13.8" cy="3.7" r="2.0"/><path class="bulb" d="M12.82 5.33V3.68a0.97 0.97 0 0 1 1.94 0v1.65z"/></g></svg><b>Face and Hand</b></a>
+        <a class="model" data-model="arm" href="RoboticArm.html" data-says="Robotic Arm. It copies the tilt of your hand." data-link="See the Robotic Arm" style="--wx:61.98%;--wy:8.03%;--ww:21.88%;--px:11.58%;--py:74.45%;--pw:44.23%;--lx:47%;--ly:93.75%;z-index:1"><svg class="art arm" viewBox="-23.7 -19.2 37.5 26.9" aria-hidden="true" focusable="false"><path class="shadow" d="M-3.16 -3.44L6.48 -1.68L10.81 -1.69L7.48 3.42L3.16 3.44L-6.48 1.68Z"/><g class="black"><path class="t" d="M-3.48 -4.38L7.13 -2.45L3.48 3.17L-7.13 1.24Z"/><path class="f" d="M-7.13 1.24L3.48 3.17L3.48 3.78L-7.13 1.84Z"/><path class="s" d="M3.48 3.17L7.13 -2.45L7.13 -1.84L3.48 3.78Z"/></g><g class="black"><path class="t" d="M-2.02 -6.35L4.15 -5.22L2.02 -1.95L-4.15 -3.08Z"/><path class="f" d="M-4.15 -3.08L2.02 -1.95L2.02 1.59L-4.15 0.47Z"/><path class="s" d="M2.02 -1.95L4.15 -5.22L4.15 -1.68L2.02 1.59Z"/></g><g transform="matrix(0.9644 0.176 0 0.865 -4.15 -3.08)"><circle class="steel" cx="1" cy="1" r="0.35"/><circle class="steel" cx="1" cy="3.1" r="0.35"/><circle class="steel" cx="5.4" cy="1" r="0.35"/><circle class="steel" cx="5.4" cy="3.1" r="0.35"/></g><g data-part="arm"><g class="black"><path class="f" d="M-2.96 -5.1V-4.15A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><path class="s" d="M1.48 -3.75V-2.79A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><ellipse class="t" cx="0" cy="-5.1" rx="2.96" ry="1.57"/></g><g class="black"><path class="rf" stroke-width="3.47" d="M0 -5.54L0 -6.57"/><path class="rs" stroke-width="1.18" d="M1.14 -5.54L1.14 -6.57"/></g><g class="black"><path class="rf" stroke-width="2.75" d="M0 -6.57L-1.78 -16.17"/><path class="rs" stroke-width="0.94" d="M0.89 -6.74L-0.88 -16.33"/></g><circle class="steel" cx="0" cy="-6.57" r="1.27"/><circle class="dark" cx="0" cy="-6.57" r="0.51"/><g class="black"><path class="rf" stroke-width="2.45" d="M-1.78 -16.17L5.44 -11.93"/><path class="rs" stroke-width="0.83" d="M-2.19 -15.47L5.03 -11.24"/></g><circle class="steel" cx="-1.78" cy="-16.17" r="1.33"/><circle class="dark" cx="-1.78" cy="-16.17" r="0.51"/><path class="servo-wire" d="M-0.86,-5.97Q-2.49,-10.77 -2.88,-15.91T4.95,-11.59"/><g class="black"><path class="rf" stroke-width="0.86" d="M6.75 -9.87L8.95 -9.05"/><path class="rs" stroke-width="0.29" d="M6.65 -9.6L8.85 -8.79"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M8.95 -9.05L9.9 -6.36"/><path class="rs" stroke-width="0.25" d="M9.18 -9.13L10.13 -6.44"/></g><g class="black"><path class="rf" stroke-width="1.94" d="M5.44 -11.93L6.75 -9.87"/><path class="rs" stroke-width="0.66" d="M5.98 -12.28L7.29 -10.21"/></g><circle class="steel" cx="5.44" cy="-11.93" r="0.87"/><g class="black"><path class="rf" stroke-width="0.86" d="M6.75 -9.87L6.62 -7.41"/><path class="rs" stroke-width="0.29" d="M7.03 -9.85L6.9 -7.4"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M6.62 -7.41L8.62 -5.46"/><path class="rs" stroke-width="0.25" d="M6.79 -7.59L8.79 -5.63"/></g></g><path class="shadow" d="M-17.74 -0.09L-10.99 1.14L-9.26 1.13L-11.58 4.71L-13.31 4.72L-20.06 3.48Z"/><g class="black"><path class="t" d="M-17.11 -0.27L-12.29 0.61L-13.95 3.16L-18.77 2.28Z"/><path class="f" d="M-18.77 2.28L-13.95 3.16L-13.95 4.03L-18.77 3.15Z"/><path class="s" d="M-13.95 3.16L-12.29 0.61L-12.29 1.47L-13.95 4.03Z"/></g><g data-part="tile"><g class="black"><path class="rf" stroke-width="1.12" d="M-15.53 1.45L-15.53 -1.67"/><path class="rs" stroke-width="0.38" d="M-15.16 1.45L-15.16 -1.67"/></g><path class="pcb-edge" d="M-18.06 -4.67L-10.34 -3.27L-13 0.82L-20.71 -0.59Z"/><path class="pcb-top" d="M-18.06 -5.11L-10.34 -3.7L-13 0.39L-20.71 -1.02Z"/><path class="dark" d="M-16.41 -3.41L-13.71 -2.91L-14.64 -1.48L-17.34 -1.98Z"/><circle class="bulb-on" cx="-17.3" cy="-4.46" r="0.46"/><path class="mark" d="M-16.22 -1.37L-16.66 -0.71"/><path class="mark" d="M-13.5 -2.08L-12.25 -1.85"/></g></svg><b>Robotic Arm</b></a>
       </div>
-
-      <div class="hero-hud" aria-hidden="true">
-        <svg class="hero-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/></svg>
-        <span class="hero-readout chip">zoom <b>1.0×</b></span>
-      </div>
-      <a class="hero-skip" href="#work">Skip to the work <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <div class="placard" aria-live="polite"><p>Pick a model and it will show you what it does.</p></div></div>
     </div>
   </section>
 
-  <!-- ===== Work ===== -->
-  <section class="section work" id="work" aria-labelledby="work-title">
+  <section class="band band-surface" id="work" aria-labelledby="work-title">
     <div class="wrap">
-      <header class="work-head">
-        <h2 class="h2" id="work-title" data-reveal>Selected work.</h2>
-        <p class="lede" data-reveal style="--d:90ms">Each one started as a practical question. Can a camera coach your form? Can someone query a database without knowing SQL? Can a nutrition app adjust to what you actually eat? I build the whole loop, then fix what breaks when real people use it.</p>
-      </header>
+      <h2 id="work-title">Start with these three</h2>
 
-      <article class="flagship" aria-labelledby="ff-title" data-reveal>
-        <div class="flagship-stage">
-          <div class="phone">
-            <div class="phone-screen" id="ff-stage" role="tabpanel" aria-labelledby="ff-tab-dashboard">
-              <img src="assets/img/web/fitandfine-dashboard.jpg" alt="FitandFine dashboard: calorie ring at 0 of 2000 kcal, protein, carb and fat bars, and a weekly streak row" width="440" height="1022" data-screen="dashboard" class="is-live" loading="lazy">
-              <img src="assets/img/web/fitandfine-foodlog.jpg" alt="FitandFine food log grouped into breakfast, lunch, dinner and snack with per-item macro chips" width="440" height="1022" data-screen="foodlog" loading="lazy">
-              <img src="assets/img/web/fitandfine-coach.jpg" alt="FitCoach answering a protein question using the user's own logged data" width="440" height="1022" data-screen="coach" loading="lazy">
-              <img src="assets/img/web/fitandfine-analytics.jpg" alt="FitandFine analytics: 30-day averages, calorie trend bars against goal, and a macro split chart" width="440" height="1022" data-screen="analytics" loading="lazy">
-            </div>
-          </div>
-          <span class="lock lock--phone" aria-hidden="true"><span class="chip">ios_app</span></span>
+      <article class="work work-a">
+        <div class="work-copy">
+          <h3>FitandFine reads the label so you don't have to type it</h3>
+          <p>I designed and built all of it: the SwiftUI app, the FastAPI backend and the AI features that read labels, review your week and suggest meals. When a label photo is hard to read, the app says so and asks you to check it.</p>
+          <dl class="facts"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>When</dt><dd>April 2026 to now</dd></div><div><dt>Built with</dt><dd>SwiftUI, FastAPI, PostgreSQL, Gemini</dd></div></dl>
+          <p class="links"><a href="FitandFine.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitandFine">View the code</a></p>
         </div>
-
-        <div class="flagship-copy">
-          <p class="tag">Flagship, 2026, solo build</p>
-          <h3 class="h3" id="ff-title">FitandFine</h3>
-          <p class="flagship-lede">A nutrition app that learns from what you actually do. I built all of it: the SwiftUI app, the FastAPI backend, and four AI features built on Gemini: label reading, diet analysis, meal suggestions and progress checks.</p>
-
-          <div class="screen-tabs" role="tablist" aria-label="FitandFine screens">
-            <button type="button" role="tab" id="ff-tab-dashboard" aria-selected="true" aria-controls="ff-stage" data-target="dashboard" class="is-active"><b>Dashboard</b><span>Calories, macros, streak</span></button>
-            <button type="button" role="tab" id="ff-tab-foodlog" aria-selected="false" aria-controls="ff-stage" data-target="foodlog"><b>Food log</b><span>Barcode, OCR, by meal</span></button>
-            <button type="button" role="tab" id="ff-tab-coach" aria-selected="false" aria-controls="ff-stage" data-target="coach"><b>FitCoach</b><span>Answers from your own logs</span></button>
-            <button type="button" role="tab" id="ff-tab-analytics" aria-selected="false" aria-controls="ff-stage" data-target="analytics"><b>Analytics</b><span>Trend and macro split</span></button>
+        <div class="demo demo-label" data-demo="label">
+          <div class="photo" data-photo="clear"><div class="nutri"><b class="nutri-h">Nutrition Facts</b><p>Lentil soup, 1 cup (245 g)</p>
+            <dl><div class="cal"><dt>Calories</dt><dd>180</dd></div><div><dt>Protein</dt><dd>9 g</dd></div><div><dt>Carbs</dt><dd>26 g</dd></div><div><dt>Fat</dt><dd>4 g</dd></div></dl></div><i class="sweep"></i></div>
+          <div class="reading">
+            <fieldset class="seg"><legend>Photo</legend><label><input type="radio" name="photo" value="clear" checked><span>Clear photo</span></label><label><input type="radio" name="photo" value="blur"><span>Slight blur</span></label><label><input type="radio" name="photo" value="dark"><span>Bad light</span></label></fieldset>
+            <div class="read-out"><p class="say" role="status">Pick a photo, then scan it.</p>
+              <div class="read-fields" hidden><label>Calories <input name="cal" inputmode="numeric" maxlength="4"></label><label>Protein (g) <input name="protein" inputmode="numeric" maxlength="3"></label><label>Carbs (g) <input name="carbs" inputmode="numeric" maxlength="3"></label><label>Fat (g) <input name="fat" inputmode="numeric" maxlength="3"></label></div></div>
+            <div class="row"><button class="btn" type="button" data-do="scan">Scan the label</button><button class="btn" type="button" data-do="log" hidden>Log it</button><button class="btn quiet" type="button" data-do="reset" hidden>Start over</button></div>
           </div>
-
-          <dl class="stats">
-            <div><dt>Barcode to food card</dt><dd>&lt;500<small>ms</small></dd></div>
-            <div><dt>USDA foods indexed</dt><dd>50k<small>+</small></dd></div>
-            <div><dt>Label OCR field accuracy</dt><dd>85<small>%+</small></dd></div>
-            <div><dt>Gemini features</dt><dd>4</dd></div>
-          </dl>
-
-          <p class="hard-part"><b>The hard part:</b> label photos are often blurry or badly lit. Every scan comes back with a confidence score, and when it's low the app asks you to check the numbers.</p>
-
-          <div class="flagship-foot">
-            <a class="btn" href="FitandFine.html">Read the case study <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>HealthKit</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li><li>Gemini API</li><li>AWS</li></ul>
-          </div>
+          <p class="note">Sample label and scores. The thresholds are the app's.</p>
         </div>
       </article>
 
-      <div class="duo">
-        <a class="card" href="FitForm.html" data-reveal>
-          <div class="card-media">
-            <img src="assets/img/web/fitform-cover.jpg" alt="FitForm counting dumbbell reps with a pose skeleton overlaid on the webcam feed" width="638" height="508" loading="lazy">
-            <span class="chip card-chip">patent_app 202421099595</span>
+      <article class="work work-b">
+        <div class="work-copy">
+          <h3>FitForm counts a rep only when you finish it</h3>
+          <p>A webcam tracks 33 points on your body and measures the angle at each joint. Swing through half a curl and the number doesn't move. It ran at 25 frames per second on a laptop CPU, and it's the subject of a published patent application.</p>
+          <dl class="facts"><div><dt>Role</dt><dd>Builder and patent co-applicant</dd></div><div><dt>When</dt><dd>2024</dd></div><div><dt>Built with</dt><dd>Python, MediaPipe, OpenCV</dd></div></dl>
+          <p class="links"><a href="FitForm.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitformAPP">View the code</a> <a href="FitForm.html#try">Try it with your camera</a></p>
+        </div>
+        <div class="demo demo-reps" data-demo="reps">
+          <div class="stage"><svg class="art figure" viewBox="-12 -32 27 37" aria-hidden="true" focusable="false"><ellipse class="shadow" cx="2.62" cy="0.17" rx="5.7" ry="3.02"/><g class="ply"><path class="f" d="M-4.81 -0.76V0.1A5.34 2.83 0 0 0 5.86 0.1V-0.76Z"/><path class="s" d="M3.19 1.69V2.54A5.34 2.83 0 0 0 5.86 0.1V-0.76Z"/><ellipse class="t" cx="0.52" cy="-0.76" rx="5.34" ry="2.83"/></g><g data-part="figure"><g class="wood far"><path class="rf" stroke-width="1.93" d="M0.75 -19.1L0.14 -14.68"/><path class="rs" stroke-width="0.66" d="M1.38 -19.01L0.77 -14.6"/></g><g class="wood far"><path class="rf" stroke-width="1.69" d="M0.14 -14.68L0.23 -10.45"/><path class="rs" stroke-width="0.58" d="M0.7 -14.7L0.79 -10.47"/></g><circle class="joint" cx="0.14" cy="-14.68" r="0.78"/><g class="wood far"><path class="rf" stroke-width="2.48" d="M0.31 -11.87L0.79 -7.16"/><path class="rs" stroke-width="0.84" d="M1.13 -11.96L1.6 -7.24"/></g><g class="wood far"><path class="rf" stroke-width="2.02" d="M0.79 -7.16L0.52 -2.84"/><path class="rs" stroke-width="0.69" d="M1.45 -7.12L1.19 -2.79"/></g><g class="wood far"><path class="rf" stroke-width="1.56" d="M0.18 -2.35L2.79 -1.88"/><path class="rs" stroke-width="0.53" d="M0.08 -1.84L2.69 -1.37"/></g><circle class="joint" cx="0.79" cy="-7.16" r="0.87"/><g class="wood mid"><path class="rf" stroke-width="3.86" d="M0 -11.52L0 -12.05"/><path class="rs" stroke-width="1.31" d="M1.28 -11.52L1.28 -12.05"/></g><circle class="joint" cx="0" cy="-13.75" r="1.38"/><g class="wood mid"><path class="rf" stroke-width="5.06" d="M0 -15.45L0 -17.29"/><path class="rs" stroke-width="1.72" d="M1.67 -15.45L1.67 -17.29"/></g><g class="wood far"><path class="rf" stroke-width="1.38" d="M0 -17.94L0.43 -21.45"/><path class="rs" stroke-width="0.47" d="M0.45 -17.89L0.89 -21.4"/></g><g class="wood"><path class="rf" stroke-width="3.68" d="M0.43 -21.22L0.65 -22.12"/><path class="rs" stroke-width="1.25" d="M1.62 -20.93L1.83 -21.83"/></g><g class="wood"><path class="rf" stroke-width="2.48" d="M-0.31 -10.91L-0.26 -5.54"/><path class="rs" stroke-width="0.84" d="M0.51 -10.91L0.56 -5.55"/></g><g class="wood"><path class="rf" stroke-width="2.02" d="M-0.26 -5.54L-0.52 -1.22"/><path class="rs" stroke-width="0.69" d="M0.4 -5.5L0.14 -1.18"/></g><g class="wood"><path class="rf" stroke-width="1.56" d="M-0.87 -0.74L1.74 -0.26"/><path class="rs" stroke-width="0.53" d="M-0.96 -0.23L1.64 0.24"/></g><circle class="joint" cx="-0.26" cy="-5.54" r="0.87"/><g transform="matrix(0.8699 0.1587 0 0.7802 0.41 -10.73)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -0.13 -9.9)"><circle class="dk-s" r="1.75"/></g><g class="wood"><path class="rf" stroke-width="1.93" d="M-0.75 -16.79L-1.36 -12.38"/><path class="rs" stroke-width="0.66" d="M-0.12 -16.71L-0.73 -12.29"/></g><g class="wood"><path class="rf" stroke-width="1.69" d="M-1.36 -12.38L-1.27 -8.15"/><path class="rs" stroke-width="0.58" d="M-0.8 -12.39L-0.71 -8.16"/></g><circle class="joint" cx="-1.36" cy="-12.38" r="0.78"/><circle class="joint" cx="-0.75" cy="-16.79" r="1.06"/><g transform="matrix(0.8699 0.1587 0 0.7802 -1.15 -8.33)"><circle class="dk-s" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="steel" r=".5"/></g><path class="pose-line" d="M-1.14 -16.19L-1.75 -11.78L-1.66 -7.55"/><circle class="pose-dot" cx="-1.14" cy="-16.19" r="0.57"/><circle class="pose-dot" cx="-1.75" cy="-11.78" r="0.57"/><circle class="pose-dot" cx="-1.66" cy="-7.55" r="0.57"/><circle class="pose-dot" cx="-0.91" cy="-9.99" r="0.39"/><circle class="pose-dot" cx="-0.65" cy="-4.94" r="0.39"/><circle class="pose-dot" cx="-0.91" cy="-0.62" r="0.39"/></g><circle class="handle" r="1.75"/></svg></div>
+          <div class="reps-side">
+            <fieldset class="seg"><legend>Exercise</legend><label><input type="radio" name="exercise" value="curl" checked><span>Curl</span></label><label><input type="radio" name="exercise" value="press"><span>Press</span></label><label><input type="radio" name="exercise" value="squat"><span>Squat</span></label></fieldset>
+            <dl class="read-big"><div><dt>Reps</dt><dd data-out="reps">0</dd></div><div><dt data-out="joint">Elbow</dt><dd data-out="angle">172°</dd></div></dl>
+            <label class="slide">Move the arm <input type="range" min="20" max="175" value="172"></label>
+            <p class="say" role="status">Drag the wrist or use the slider.</p>
           </div>
-          <div class="card-body">
-            <h3 class="h3">FitForm</h3>
-            <p>A camera that counts a rep only when the form is right. It tracks 33 body landmarks at 25 FPS on a laptop CPU, corrects you on screen mid-set, and led to a published patent application.</p>
-            <p class="card-meta">Computer vision, 2024</p>
-            <ul class="stack"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>TensorFlow</li></ul>
-          </div>
-        </a>
-        <a class="card" href="ChatDB.html" data-reveal style="--d:90ms">
-          <div class="card-media card-media--art">
-            <img src="assets/img/web/chatdb-cover.svg?v=20261208a" alt="Chat-DB turning an English question into a MySQL query" width="800" height="600" loading="lazy">
-            <span class="chip card-chip">query_time −60%</span>
-          </div>
-          <div class="card-body">
-            <h3 class="h3">Chat-DB</h3>
-            <p>Ask a database a question in plain English and see the query it wrote next to the answer. Query writing got about 60% faster, and answers were 92% correct on a 150-question test suite.</p>
-            <p class="card-meta">Team lead of four, USC, 2025</p>
-            <ul class="stack"><li>Python</li><li>Streamlit</li><li>Gemini API</li><li>MySQL</li><li>MongoDB</li></ul>
-          </div>
-        </a>
-      </div>
+          <p class="note">Same thresholds as the original Python.</p>
+        </div>
+      </article>
 
-      <div class="earlier">
-        <h3 class="h3 earlier-title" data-reveal>Where it started</h3>
-        <ul class="rows">
-          <li data-reveal>
-            <a class="row" href="FireandSmokeDetectionPage.html">
-              <img src="assets/img/web/fire-smoke-cover.jpg" alt="" width="1400" height="1176" loading="lazy">
-              <span class="row-name">SafeSense</span>
-              <span class="row-desc">A fire alarm that reaches you when nobody is home. Local alarm plus GSM and Wi-Fi alerts. I led the team of four to the CIIA finals.</span>
-              <span class="row-year">2023</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="row" href="FaceandHanddetection.html">
-              <img src="assets/img/web/face-hand-cover.jpg" alt="" width="638" height="508" loading="lazy">
-              <span class="row-name">Face &amp; Hand Recognition</span>
-              <span class="row-desc">Count raised fingers on camera and light the matching LEDs through an Arduino. My first loop from seeing to doing.</span>
-              <span class="row-year">2021</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="row" href="RoboticArm.html">
-              <img src="assets/img/web/robotic-arm-cover.jpg" alt="" width="500" height="500" loading="lazy">
-              <span class="row-name">Gesture-Controlled Robotic Arm</span>
-              <span class="row-desc">A servo arm that mirrors your hand through a gyroscope. SP Robotics Maker of the Month.</span>
-              <span class="row-year">2018</span>
-              <svg class="row-go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <article class="work work-c">
+        <div class="work-copy">
+          <div><h3>Chat-DB turns a question into a query</h3>
+          <p>I led a team of four at USC that built a tool for people who know what they want to ask but not how to write SQL. It works with MySQL and MongoDB, and shows you the query next to the answer.</p></div>
+          <div><dl class="facts"><div><dt>Role</dt><dd>Team lead of four</dd></div><div><dt>When</dt><dd>March to May 2025</dd></div><div><dt>Built with</dt><dd>Python, Streamlit, Gemini, MySQL, MongoDB</dd></div></dl>
+          <p class="links"><a href="ChatDB.html">Read the case study</a> <a href="https://github.com/AdityaSidham/Chat-DB">View the code</a></p></div>
+        </div>
+        <div class="demo demo-query" data-demo="query">
+          <div class="asks" role="group" aria-label="Questions"><button type="button" aria-pressed="true" data-q="0">What is the total revenue generated per product category?</button><button type="button" aria-pressed="false" data-q="1">How many orders came in each year?</button><button type="button" aria-pressed="false" data-q="2">Which category has the most stock?</button><button type="button" aria-pressed="false" data-q="3">How many customers have never ordered?</button></div>
+          <div class="answers" aria-live="polite"><div class="answer" data-a="0"><pre tabindex="0" aria-label="Query"><code>SELECT p.category,
+  ROUND(SUM(o.quantity
+    * p.price), 2) AS revenue
+FROM orders o
+JOIN products p
+ON p.product_id = o.product_id
+GROUP BY p.category
+ORDER BY revenue DESC;</code></pre><table><caption class="sr-only">What is the total revenue generated per product category?</caption><thead class="sr-only"><tr><th scope="col">Category</th><td></td><th scope="col">Revenue</th></tr></thead><tbody><tr><th scope="row">Clothing</th><td class="bar-cell" aria-hidden="true"><i style="--v:1.0000"></i></td><td>60,038.10</td></tr><tr><th scope="row">Home</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.8570"></i></td><td>51,451.76</td></tr><tr><th scope="row">Sports</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.7891"></i></td><td>47,374.56</td></tr><tr><th scope="row">Books</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.6074"></i></td><td>36,464.25</td></tr><tr><th scope="row">Electronics</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.4368"></i></td><td>26,221.71</td></tr></tbody></table></div><div class="answer" data-a="1" hidden><pre tabindex="0" aria-label="Query"><code>SELECT YEAR(order_date) AS year,
+  COUNT(*) AS orders
+FROM orders
+GROUP BY year
+ORDER BY year;</code></pre><table><caption class="sr-only">How many orders came in each year?</caption><thead class="sr-only"><tr><th scope="col">Year</th><td></td><th scope="col">Orders</th></tr></thead><tbody><tr><th scope="row">2023</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.6859"></i></td><td>107</td></tr><tr><th scope="row">2024</th><td class="bar-cell" aria-hidden="true"><i style="--v:1.0000"></i></td><td>156</td></tr><tr><th scope="row">2025</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.2372"></i></td><td>37</td></tr></tbody></table></div><div class="answer" data-a="2" hidden><pre tabindex="0" aria-label="Query"><code>SELECT category,
+  SUM(stock) AS units
+FROM products
+GROUP BY category
+ORDER BY units DESC;</code></pre><table><caption class="sr-only">Which category has the most stock?</caption><thead class="sr-only"><tr><th scope="col">Category</th><td></td><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">Clothing</th><td class="bar-cell" aria-hidden="true"><i style="--v:1.0000"></i></td><td>800</td></tr><tr><th scope="row">Home</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.7163"></i></td><td>573</td></tr><tr><th scope="row">Sports</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.6312"></i></td><td>505</td></tr><tr><th scope="row">Electronics</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.3962"></i></td><td>317</td></tr><tr><th scope="row">Books</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.3113"></i></td><td>249</td></tr></tbody></table></div><div class="answer" data-a="3" hidden><pre tabindex="0" aria-label="Query"><code>SELECT COUNT(*) AS customers
+FROM customers c
+LEFT JOIN orders o
+ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</code></pre><table><caption class="sr-only">How many customers have never ordered?</caption><thead class="sr-only"><tr><th scope="col">Group</th><td></td><th scope="col">Customers</th></tr></thead><tbody><tr><th scope="row">Never ordered</th><td class="bar-cell" aria-hidden="true"><i style="--v:0.0600"></i></td><td>5</td></tr></tbody></table></div></div>
+          <p class="note">Sample data. These queries are prewritten; the real app asks Gemini.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ===== About + the scan ===== -->
-  <section class="section about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div class="about-side">
-        <figure class="scan" data-scan>
-          <div class="scan-frame">
-            <img src="assets/img/web/aditya-la.jpg" alt="Aditya Sidham standing on a trail above Los Angeles, the city and the San Gabriel mountains behind him" width="1104" height="1380" loading="lazy">
-            <svg class="pose" viewBox="0 0 1104 1380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="564" y1="359" x2="550" y2="336" pathLength="1"/><line x1="550" y1="336" x2="544" y2="336" pathLength="1"/><line x1="544" y1="336" x2="537" y2="336" pathLength="1"/><line x1="537" y1="336" x2="524" y2="352" pathLength="1"/><line x1="564" y1="359" x2="577" y2="334" pathLength="1"/><line x1="577" y1="334" x2="584" y2="334" pathLength="1"/><line x1="584" y1="334" x2="590" y2="333" pathLength="1"/><line x1="590" y1="333" x2="620" y2="355" pathLength="1"/><line x1="552" y1="372" x2="585" y2="370" pathLength="1"/><line x1="465" y1="447" x2="705" y2="455" pathLength="1"/><line x1="465" y1="447" x2="437" y2="650" pathLength="1"/><line x1="437" y1="650" x2="462" y2="775" pathLength="1"/><line x1="462" y1="775" x2="452" y2="792" pathLength="1"/><line x1="462" y1="775" x2="466" y2="800" pathLength="1"/><line x1="462" y1="775" x2="474" y2="782" pathLength="1"/><line x1="452" y1="792" x2="466" y2="800" pathLength="1"/><line x1="705" y1="455" x2="725" y2="650" pathLength="1"/><line x1="725" y1="650" x2="695" y2="775" pathLength="1"/><line x1="695" y1="775" x2="706" y2="792" pathLength="1"/><line x1="695" y1="775" x2="690" y2="800" pathLength="1"/><line x1="695" y1="775" x2="684" y2="782" pathLength="1"/><line x1="706" y1="792" x2="690" y2="800" pathLength="1"/><line x1="465" y1="447" x2="492" y2="810" pathLength="1"/><line x1="705" y1="455" x2="668" y2="810" pathLength="1"/><line x1="492" y1="810" x2="668" y2="810" pathLength="1"/><line x1="492" y1="810" x2="505" y2="1060" pathLength="1"/><line x1="668" y1="810" x2="660" y2="1060" pathLength="1"/><line x1="505" y1="1060" x2="500" y2="1290" pathLength="1"/><line x1="660" y1="1060" x2="670" y2="1290" pathLength="1"/><line x1="500" y1="1290" x2="482" y2="1322" pathLength="1"/><line x1="670" y1="1290" x2="680" y2="1322" pathLength="1"/><line x1="482" y1="1322" x2="452" y2="1348" pathLength="1"/><line x1="680" y1="1322" x2="705" y2="1348" pathLength="1"/><line x1="500" y1="1290" x2="452" y2="1348" pathLength="1"/><line x1="670" y1="1290" x2="705" y2="1348" pathLength="1"/><circle cx="564" cy="359" r="5" style="--t:0.052"/><circle cx="550" cy="336" r="5" style="--t:0.042"/><circle cx="544" cy="336" r="5" style="--t:0.042"/><circle cx="537" cy="336" r="5" style="--t:0.042"/><circle cx="577" cy="334" r="5" style="--t:0.042"/><circle cx="584" cy="334" r="5" style="--t:0.042"/><circle cx="590" cy="333" r="5" style="--t:0.041"/><circle cx="524" cy="352" r="5" style="--t:0.049"/><circle cx="620" cy="355" r="5" style="--t:0.050"/><circle cx="552" cy="372" r="5" style="--t:0.057"/><circle cx="585" cy="370" r="5" style="--t:0.056"/><circle cx="465" cy="447" r="8" style="--t:0.088"/><circle cx="705" cy="455" r="8" style="--t:0.091"/><circle cx="437" cy="650" r="8" style="--t:0.172"/><circle cx="725" cy="650" r="8" style="--t:0.172"/><circle cx="462" cy="775" r="8" style="--t:0.223"/><circle cx="695" cy="775" r="8" style="--t:0.223"/><circle cx="452" cy="792" r="5" style="--t:0.230"/><circle cx="706" cy="792" r="5" style="--t:0.230"/><circle cx="466" cy="800" r="5" style="--t:0.234"/><circle cx="690" cy="800" r="5" style="--t:0.234"/><circle cx="474" cy="782" r="5" style="--t:0.226"/><circle cx="684" cy="782" r="5" style="--t:0.226"/><circle cx="492" cy="810" r="8" style="--t:0.238"/><circle cx="668" cy="810" r="8" style="--t:0.238"/><circle cx="505" cy="1060" r="8" style="--t:0.341"/><circle cx="660" cy="1060" r="8" style="--t:0.341"/><circle cx="500" cy="1290" r="8" style="--t:0.435"/><circle cx="670" cy="1290" r="8" style="--t:0.435"/><circle cx="482" cy="1322" r="8" style="--t:0.448"/><circle cx="680" cy="1322" r="8" style="--t:0.448"/><circle cx="452" cy="1348" r="8" style="--t:0.459"/><circle cx="705" cy="1348" r="8" style="--t:0.459"/></svg>
-            <span class="scan-box" aria-hidden="true"><span class="chip">aditya<span class="chip-more">, engineer, runner</span></span></span>
-          </div>
-          <figcaption class="scan-bar">
-            <button class="scan-btn" type="button" aria-describedby="scan-help">
-              <svg class="scan-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="fill" cx="18" cy="18" r="15"/></svg>
-              <span class="scan-label">Hold to scan</span>
-            </button>
-            <span class="scan-status" aria-live="polite"></span>
-            <span id="scan-help" class="sr-only">Press and hold to reveal a pose overlay on this photo. With a keyboard, hold Space or Enter.</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="about-copy">
-        <h2 class="h2" id="about-title" data-reveal>I learn by getting close to the problem.</h2>
-        <ul class="facts" data-facts data-reveal style="--d:60ms">
-          <li><span>Now</span><span>M.S. Applied Data Science, USC, finishing December 2026</span></li>
-          <li><span>Before</span><span>B.Tech Computer Engineering, Data Science specialization, DY Patil RAIT</span></li>
-          <li><span>Based in</span><span>Los Angeles, California</span></li>
-          <li><span>From</span><span>Mumbai, India</span></li>
-          <li><span>I build with</span><span>AI, iOS, backend systems, data, computer vision, hardware</span></li>
-          <li><span>Off screen</span><span>Strength training, calisthenics, running, long walks that turn into project ideas</span></li>
-        </ul>
-        <div class="prose" data-reveal style="--d:120ms">
-          <p>I've never been satisfied knowing only the part of a system assigned to me. If I'm using a tool, a sensor or a model, I want to know what it's doing, where it fails and how it fits into everything around it. That instinct has taken me through Arduino circuits, computer vision, enterprise backends, native iOS and multi-agent AI.</p>
-          <p>I started in physical computing, debugging with a multimeter as often as a terminal. Computer engineering gave me the software foundations. At TCS and LTM my code sat inside larger operational workflows, so correctness and reliability mattered. At USC I've gone deeper into machine learning, data mining and language systems.</p>
-          <p>FitandFine brings those threads together. I own the interface, the backend, the data model, the OCR pipeline and the AI layer at once, which forces me to think about the user and the architecture at the same time. That's the work I want to keep doing.</p>
-        </div>
-
-        <div class="principles">
-          <div class="principle" data-reveal><h3>I build to understand</h3><p>Documentation is a starting point. A working prototype tells me what the real problem is, so I get something running early and improve it with evidence.</p></div>
-          <div class="principle" data-reveal style="--d:70ms"><h3>I think in complete systems</h3><p>A model only helps if the data reaches it reliably and the result makes sense to a person. I care about the whole path from input to interface.</p></div>
-          <div class="principle" data-reveal style="--d:140ms"><h3>I like the unglamorous parts</h3><p>Caching, validation, error states, background jobs and offline behavior decide whether a demo becomes something people can depend on.</p></div>
-          <div class="principle" data-reveal style="--d:210ms"><h3>I ask questions early</h3><p>Owning a problem doesn't mean going quiet. I check assumptions, share progress and raise risks before they get expensive.</p></div>
-        </div>
-
-        <div class="skills">
-          <div class="skill-row" data-reveal><h3>Applied AI and LLMs</h3><ul class="stack"><li>Claude API</li><li>Gemini API</li><li>Multi-agent orchestration</li><li>RAG</li><li>MCP</li><li>LLM evaluation</li><li>Claude Code</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Vision and ML</h3><ul class="stack"><li>OpenCV</li><li>MediaPipe</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Pandas and NumPy</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Languages</h3><ul class="stack"><li>Python</li><li>Swift</li><li>Java</li><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>SQL</li><li>Bash</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Apps and frontend</h3><ul class="stack"><li>SwiftUI</li><li>SwiftData</li><li>HealthKit</li><li>AVFoundation</li><li>React</li><li>Streamlit</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Backend</h3><ul class="stack"><li>FastAPI</li><li>Spring Boot</li><li>ASP.NET</li><li>REST and microservices</li><li>Celery</li><li>SQLAlchemy</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Data</h3><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>Redis</li><li>Apache Spark</li><li>ETL pipelines</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Cloud and DevOps</h3><ul class="stack"><li>AWS EC2</li><li>AWS S3</li><li>AWS Lambda</li><li>API Gateway</li><li>CloudWatch</li><li>Docker</li><li>Linux</li><li>Git</li><li>CI/CD</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Testing</h3><ul class="stack"><li>Unit and integration tests</li><li>pytest</li><li>Code reviews</li><li>Design patterns</li></ul></div>
-          <div class="skill-row" data-reveal><h3>Hardware</h3><ul class="stack"><li>Arduino</li><li>Raspberry Pi</li><li>ESP8266</li><li>MQTT</li><li>Servo systems</li><li>Sensor integration</li></ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Training ===== -->
-  <section class="training" id="training" aria-labelledby="tr-title">
-    <div class="training-media" aria-hidden="true">
-      <img src="assets/img/web/training-stairs.jpg" alt="" width="1920" height="1072" loading="lazy">
-    </div>
-    <div class="wrap training-grid">
-      <div class="training-copy" data-reveal>
-        <h2 class="h2" id="tr-title">Goals you have to earn, one session at a time.</h2>
-        <p>Training made me patient with slow progress and honest about feedback. You can't talk your way around a missed workout or a weak system. You put in the work, measure what happened, and adjust. It's the same loop I run on code.</p>
-        <ul class="pr-row">
-          <li><span class="pr-num">5K</span><span class="pr-lbl">Tempo</span></li>
-          <li><span class="pr-num">10K</span><span class="pr-lbl">Threshold</span></li>
-          <li><span class="pr-num">21.1K</span><span class="pr-lbl">Half marathon</span></li>
-          <li><span class="pr-num">30K</span><span class="pr-lbl">Long run</span></li>
-        </ul>
-        <a class="strava-link" href="https://www.strava.com/athletes/186930143" target="_blank" rel="noopener">
-          <img src="assets/img/web/logos/strava.svg" alt="Strava" width="432" height="91" loading="lazy">
-          <span>Follow the training log</span>
-          <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-        </a>
-      </div>
-      <figure class="train-embed" data-reveal style="--d:120ms">
-        <figcaption class="chip">latest_activity</figcaption>
-        <div class="embed-shell">
-          <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="20535783831" data-style="standard" data-from-embed="false" data-token="TU9Vz1-xBWii8xB62qCuWLX9Pn0pjeDvGRZipuWORAI"></div>
-          <noscript><p class="embed-fallback">Turn on JavaScript to see the activity, or <a href="https://www.strava.com/athletes/186930143" target="_blank" rel="noopener">open it on Strava</a>.</p></noscript>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== Experience: the trail ===== -->
-  <section class="section experience" id="experience" aria-labelledby="exp-title">
+  <section class="band" aria-labelledby="hardware-title">
     <div class="wrap">
-      <header class="exp-head">
-        <h2 class="h2" id="exp-title" data-reveal>Where I've done the work.</h2>
-        <p class="lede" data-reveal style="--d:90ms">Large delivery teams and small hands-on projects. Different places, same expectation: understand the system, make the change carefully, leave it working better than before.</p>
-      </header>
+      <h2 id="hardware-title">Before that, I built hardware</h2>
+      <div class="trays">
+        <article>
+          <div class="tray" data-demo="house"><svg class="art house" viewBox="-11.7 -22 70.3 53.3" aria-hidden="true" focusable="false"><g class="laminate"><path class="t" d="M0 0L58.62 10.7L46.9 28.73L-11.72 18.04Z"/><path class="f" d="M-11.72 18.04L46.9 28.73L46.9 31.28L-11.72 20.58Z"/><path class="s" d="M46.9 28.73L58.62 10.7L58.62 13.24L46.9 31.28Z"/></g><g transform="translate(13.45 5.46) scale(1.16)"><path class="shadow" d="M-8.29 -3.36L34.77 4.5L36.17 4.49L26.93 18.71L25.53 18.72L-17.53 10.86Z"/><g class="turf"><path class="t" d="M-8.29 -3.87L34.77 3.99L25.53 18.21L-17.53 10.35Z"/><path class="f" d="M-17.53 10.35L25.53 18.21L25.53 18.72L-17.53 10.86Z"/><path class="s" d="M25.53 18.21L34.77 3.99L34.77 4.5L25.53 18.72Z"/></g><path class="shadow" d="M25.16 4.83L29.95 4.96L25.23 12.24L20.21 12.43Z"/><path class="mdf-floor" d="M0.41 -0.06L23.5 4.15L18.56 11.76L-4.53 7.55Z"/><g class="mdf taped"><path class="t" d="M0 -10.02L24.34 -5.58L24.12 -5.25L-0.21 -9.69Z"/><path class="f" d="M-0.21 -9.69L24.12 -5.25L24.12 4.27L-0.21 -0.17Z"/><path class="s" d="M24.12 -5.25L24.34 -5.58L24.34 3.94L24.12 4.27Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 2.28 -8.11)"><rect class="paper" x="0" y="0" width="12" height="10" rx="0.3"/><rect class="dark" x="1.6" y="1.6" width="1" height="1.8"/><rect class="dark" x="1.9000000000000001" y="5.4" width="1" height="1.8"/><rect class="dark" x="4" y="2.4000000000000004" width="1" height="1.8"/><rect class="dark" x="4.3" y="4.800000000000001" width="1" height="1.8"/><rect class="dark" x="6.4" y="1.6" width="1" height="1.8"/><rect class="dark" x="6.7" y="5.4" width="1" height="1.8"/><rect class="dark" x="8.8" y="2.4000000000000004" width="1" height="1.8"/><rect class="dark" x="9.100000000000001" y="4.800000000000001" width="1" height="1.8"/><path class="wire red" d="M1 8C4 4 8 9 11 5"/><path class="wire ink-w" d="M2 9C5 7 7 4 11 8"/></g><g transform="matrix(0.624 0.1139 0 0.5597 14.76 -5.56)"><rect class="dark" x="0" y="0" width="5" height="5"/></g><g class="mdf taped"><path class="t" d="M-0.21 -9.69L0.41 -9.57L-4.32 -2.3L-4.94 -2.41Z"/><path class="f" d="M-4.94 -2.41L-4.32 -2.3L-4.32 7.22L-4.94 7.1Z"/><path class="s" d="M-4.32 -2.3L0.41 -9.57L0.41 -0.06L-4.32 7.22Z"/></g><g class="mdf taped"><path class="t" d="M11.64 -7.52L12.27 -7.41L7.54 -0.14L6.91 -0.25Z"/><path class="f" d="M6.91 -0.25L7.54 -0.14L7.54 9.38L6.91 9.27Z"/><path class="s" d="M7.54 -0.14L12.27 -7.41L12.27 2.1L7.54 9.38Z"/></g><g class="mdf taped"><path class="t" d="M10.55 -4.77L16.16 -3.74L15.95 -3.41L10.33 -4.43Z"/><path class="f" d="M10.33 -4.43L15.95 -3.41L15.95 6.11L10.33 5.08Z"/><path class="s" d="M15.95 -3.41L16.16 -3.74L16.16 5.77L15.95 6.11Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 11.95 -1.9)"><rect class="dark" x="0" y="0" width="3.8" height="13"/></g><g class="mdf taped"><path class="t" d="M17.88 -6.39L18.51 -6.27L13.78 1L13.16 0.89Z"/><path class="f" d="M13.16 0.89L13.78 1L13.78 10.52L13.16 10.4Z"/><path class="s" d="M13.78 1L18.51 -6.27L18.51 3.24L13.78 10.52Z"/></g><g class="mdf taped"><path class="t" d="M16.14 -2.63L21.14 -1.72L20.92 -1.39L15.93 -2.3Z"/><path class="f" d="M15.93 -2.3L20.92 -1.39L20.92 8.12L15.93 7.21Z"/><path class="s" d="M20.92 -1.39L21.14 -1.72L21.14 7.79L20.92 8.12Z"/></g><g class="mdf taped"><path class="t" d="M23.5 -5.36L24.12 -5.25L19.4 2.03L18.77 1.91Z"/><path class="f" d="M18.77 1.91L19.4 2.03L19.4 11.54L18.77 11.43Z"/><path class="s" d="M19.4 2.03L24.12 -5.25L24.12 4.27L19.4 11.54Z"/></g><g class="mdf taped"><path class="t" d="M-4.94 -2.41L7.54 -0.14L7.32 0.2L-5.16 -2.08Z"/><path class="f" d="M-5.16 -2.08L7.32 0.2L7.32 9.71L-5.16 7.43Z"/><path class="s" d="M7.32 0.2L7.54 -0.14L7.54 9.38L7.32 9.71Z"/></g><g class="mdf taped"><path class="t" d="M13.16 0.89L19.4 2.03L19.18 2.36L12.94 1.22Z"/><path class="f" d="M12.94 1.22L19.18 2.36L19.18 11.87L12.94 10.73Z"/><path class="s" d="M19.18 2.36L19.4 2.03L19.4 11.54L19.18 11.87Z"/></g><path class="tape-f" d="M-5.16 7.43L-4.6 7.54L-4.6 -1.98L-5.16 -2.08Z"/><path class="tape-f" d="M6.76 9.61L7.32 9.71L7.32 0.2L6.76 0.09Z"/><path class="tape-f" d="M12.94 10.73L13.5 10.84L13.5 1.32L12.94 1.22Z"/><path class="tape-f" d="M18.62 11.77L19.18 11.87L19.18 2.36L18.62 2.26Z"/><path class="tape-s" d="M19.37 11.58L19.18 11.87L19.18 2.36L19.37 2.06Z"/><path class="spill warm" d="M-1.46 8.18L2.66 8.93L3.09 13.01L-6.27 11.3Z"/><path class="spill warm" d="M-1.46 8.18L2.66 8.93L3.02 10.96L-3.84 9.71Z"/><g class="mdf"><path class="t" d="M7.54 8.48L13.16 9.51L12.08 11.16L6.46 10.14Z"/><path class="f" d="M6.46 10.14L12.08 11.16L12.08 12.06L6.46 11.03Z"/><path class="s" d="M12.08 11.16L13.16 9.51L13.16 10.4L12.08 12.06Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -1.41 1.18)"><rect class="mdf-top" x="-0.6" y="-0.9" width="7.8" height="1"/><rect class="dark" x="0" y="0" width="6.6" height="6"/><g class="window"><rect class="pane" x="0.6" y="0.5" width="5.4" height="4.9"/></g><circle class="steel" cx="2" cy="3.4" r="1.15"/><circle class="steel" cx="4.7" cy="3.4" r="1.15"/><circle class="dark" cx="2" cy="3.4" r="0.55"/><circle class="dark" cx="4.7" cy="3.4" r="0.55"/></g><g class="pcb"><path class="t" d="M-3.19 -5.34L4.3 -3.97L3.95 -3.44L-3.53 -4.81Z"/><path class="f" d="M-3.53 -4.81L3.95 -3.44L3.95 -0.42L-3.53 -1.79Z"/><path class="s" d="M3.95 -3.44L4.3 -3.97L4.3 -0.95L3.95 -0.42Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -3.04 -4.33)"><rect class="dark" x="0" y="0" width="10.4" height="3.9" rx="0.2"/><rect class="lcd-glass" x="0.6" y="0.6" width="9.2" height="2.7"/><text class="lcd-text" x="1.1" y="2.55" font-size="1.9">All clear</text></g><g class="led amber on"><circle class="halo" cx="4.96" cy="-0.96" r="2.08"/><circle class="halo" cx="4.96" cy="-0.96" r="1.19"/><circle class="bulb" cx="4.96" cy="-0.96" r="0.49"/></g><g class="black"><path class="f" d="M5.47 -1.84V-0.49A1.32 0.7 0 0 0 8.11 -0.49V-1.84Z"/><path class="s" d="M7.45 -1.23V0.11A1.32 0.7 0 0 0 8.11 -0.49V-1.84Z"/><ellipse class="t" cx="6.79" cy="-1.84" rx="1.32" ry="0.7"/></g><g class="buzz"><path class="ring" d="M8.67 -1.61L9.54 -2.23"/><path class="ring" d="M6.79 -3.07L6.79 -4.3"/><path class="ring none" d="M4.92 -2.46L4.3 -3.08"/></g><g class="sig sms"><g transform="matrix(0.624 0.1139 0 0.5597 11.15 -8.58)"><rect class="sig-bg" x="0" y="0" width="8" height="5" rx="1"/><path class="sig-bg" d="M1.4 4.6V6.8L4 4.8Z"/><rect class="sig-ink" x="1.4" y="1.5" width="5.2" height="0.7"/><rect class="sig-ink" x="1.4" y="2.9" width="3.4" height="0.7"/></g></g><g class="sig wifi"><g transform="matrix(0.624 0.1139 0 0.5597 20.51 -6.32)"><path class="sig-arc" d="M-3.6 -2.2Q0 -5.4 3.6 -2.2M-2 -.6Q0 -2.4 2 -.6"/><circle class="sig-bg" cx="0" cy="1.1" r="0.75"/></g></g><path class="trunk" d="M-6.91 0.46L-6.91 -11.3"/><path class="leaf-d" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(158)"/><path class="leaf-d" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(24)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(196)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(-18)"/><path class="leaf" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(232)"/><path class="leaf-l" d="M0 0Q1.8 -1.2 3.6 0Q1.8 1.1 0 0Z" transform="translate(-6.9 -11.3) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(158)"/><path class="leaf-d" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(24)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(196)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(-18)"/><path class="leaf" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(232)"/><path class="leaf-l" d="M0 0Q2.3 -1.6 4.6 0Q2.3 1.4 0 0Z" transform="translate(-6.9 -8.8) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(158)"/><path class="leaf-d" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(24)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(196)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(-18)"/><path class="leaf" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(232)"/><path class="leaf-l" d="M0 0Q2.8 -1.9 5.7 0Q2.8 1.7 0 0Z" transform="translate(-6.9 -6.4) rotate(-58)"/><path class="trunk" d="M-8.02 4.32L-8.02 -4.07"/><path class="leaf-d" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(158)"/><path class="leaf-d" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(24)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(196)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(-18)"/><path class="leaf" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(232)"/><path class="leaf-l" d="M0 0Q1.5 -1.0 3.0 0Q1.5 0.9 0 0Z" transform="translate(-8.0 -4.1) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(158)"/><path class="leaf-d" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(24)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(196)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(-18)"/><path class="leaf" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(232)"/><path class="leaf-l" d="M0 0Q2.0 -1.3 3.9 0Q2.0 1.2 0 0Z" transform="translate(-8.0 -2.0) rotate(-58)"/><path class="leaf-d" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(158)"/><path class="leaf-d" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(24)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(196)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(-18)"/><path class="leaf" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(232)"/><path class="leaf-l" d="M0 0Q2.4 -1.6 4.8 0Q2.4 1.4 0 0Z" transform="translate(-8.0 0.1) rotate(-58)"/><path class="trunk" d="M-12.24 6.51L-12.24 2.03"/><path class="leaf-d" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(158)"/><path class="leaf-d" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(24)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(196)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(-18)"/><path class="leaf" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(232)"/><path class="leaf-l" d="M0 0Q1.1 -0.7 2.1 0Q1.1 0.6 0 0Z" transform="translate(-12.2 2.0) rotate(-58)"/><path class="leaf-d" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(158)"/><path class="leaf-d" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(24)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(196)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(-18)"/><path class="leaf" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(232)"/><path class="leaf-l" d="M0 0Q1.4 -0.9 2.8 0Q1.4 0.8 0 0Z" transform="translate(-12.2 3.5) rotate(-58)"/><g class="blue"><path class="t" d="M-2.08 8.98L1.67 9.67L0.94 10.79L-2.81 10.11Z"/><path class="f" d="M-2.81 10.11L0.94 10.79L0.94 11.69L-2.81 11Z"/><path class="s" d="M0.94 10.79L1.67 9.67L1.67 10.56L0.94 11.69Z"/></g><g class="blue"><path class="t" d="M-1.39 8.38L0.73 8.77L0.13 9.69L-2 9.3Z"/><path class="f" d="M-2 9.3L0.13 9.69L0.13 10.53L-2 10.14Z"/><path class="s" d="M0.13 9.69L0.73 8.77L0.73 9.61L0.13 10.53Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -1.75 9.52)"><rect class="glass" x="0" y="0" width="2.6" height="1"/></g><g transform="matrix(0.624 0.1139 0 0.5597 -2.81 10.67)"><circle class="dark" cx="1.4" cy="0.4" r="0.75"/><circle class="dark" cx="4.6" cy="0.4" r="0.75"/></g><path class="shadow" d="M29.37 8.55L31.14 8.51L27.7 13.8L25.71 14.18Z"/><g class="red"><path class="t" d="M25.52 4.35L29.52 5.08L26.94 9.05L22.95 8.32Z"/><path class="f" d="M22.95 8.32L26.94 9.05L26.94 11.62L22.95 10.89Z"/><path class="s" d="M26.94 9.05L29.52 5.08L29.52 7.65L26.94 11.62Z"/></g><g class="red"><path class="t" d="M22.95 7.53L26.94 8.26L25.74 10.11L21.74 9.38Z"/><path class="f" d="M21.74 9.38L25.74 10.11L25.74 13.47L21.74 12.74Z"/><path class="s" d="M25.74 10.11L26.94 8.26L26.94 11.62L25.74 13.47Z"/></g><g transform="matrix(0.624 0.1139 0 0.5597 22.12 9.79)"><rect class="glass" x="0" y="0" width="5.2" height="2.5" rx="0.3"/><rect class="white" x="0" y="3.5" width="5.2" height="0.7"/></g><g transform="matrix(0.2149 -0.3307 0 0.5597 25.82 10.37)"><rect class="glass" x="0" y="0" width="3.6" height="2.3" rx="0.3"/><rect class="white" x="6" y="1.8" width="10.5" height="0.7"/></g><g transform="matrix(0.2149 -0.3307 0 0.5597 25.74 13.36)"><circle class="dark" cx="2.8" cy="0" r="1.35"/><circle class="dark" cx="13.6" cy="0" r="1.35"/><circle class="steel" cx="2.8" cy="0" r="0.55"/><circle class="steel" cx="13.6" cy="0" r="0.55"/></g><path class="ladder" d="M26.86 3.89L23.42 6.49"/><path class="ladder" d="M28.73 4.23L25.3 6.83"/><path class="rung" d="M26.54 4.13L28.41 4.47"/><path class="rung" d="M25.98 4.55L27.85 4.9"/><path class="rung" d="M25.42 4.98L27.29 5.32"/><path class="rung" d="M24.86 5.4L26.74 5.74"/><path class="rung" d="M24.31 5.82L26.18 6.17"/><path class="rung" d="M23.75 6.25L25.62 6.59"/></g></svg>
+            <div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label></div>
+            <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div></div>
+          <h3><a href="FireandSmokeDetectionPage.html">SafeSense</a> <span>2023</span></h3>
+          <p>A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition.</p>
+        </article>
+        <article>
+          <div class="tray" data-demo="hand"><svg class="art hand" viewBox="-11.7 -22 70.3 53.3" aria-hidden="true" focusable="false"><g class="laminate"><path class="t" d="M0 0L58.62 10.7L46.9 28.73L-11.72 18.04Z"/><path class="f" d="M-11.72 18.04L46.9 28.73L46.9 31.28L-11.72 20.58Z"/><path class="s" d="M46.9 28.73L58.62 10.7L58.62 13.24L46.9 31.28Z"/></g><g transform="translate(11.48 7.89) scale(1.5)"><ellipse class="shadow" cx="11.0" cy="1.9" rx="6.6" ry="3"/><g class="ply"><path class="f" d="M4.6 0.55V1.58A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><path class="s" d="M10.72 2.42V3.46A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><ellipse class="t" cx="8.68" cy="0.55" rx="4.08" ry="2.16"/></g><g class="wood"><path class="rf" stroke-width="3.06" d="M8.68 0.37L8.68 -2.74"/><path class="rs" stroke-width="1.04" d="M9.69 0.37L9.69 -2.74"/></g><g data-part="fingers"><g transform="matrix(0.9644 0.176 0 0.865 8.68 -2.74)"><path class="finger" d="M4 -6.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="finger" d="M1.3 -7.199999999999999L1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="finger" d="M-1.4 -7L-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="finger" d="M-4 -5.9L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="finger" d="M3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="palm" d="M-2 0H2L4.4 -3.4L4.2 -7.6L1.3 -8.6L-1.4 -8.4L-4 -7.2L-3.4 -3Z"/><path class="bone" d="M0 -0.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="bone" d="M1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="bone" d="M-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="bone" d="M0 -0.4L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="bone" d="M0 -0.4L3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="bone" d="M4 -8.4L1.3 -9.2L-1.4 -9L-4 -7.9"/><circle class="pose-dot" cx="0" cy="-0.4" r=".46"/><circle class="pose-dot" cx="4" cy="-8.4" r=".46"/><circle class="pose-dot" cx="4.9" cy="-12.2" r=".46"/><circle class="pose-dot" cx="5.5" cy="-15.4" r=".46"/><circle class="pose-dot" cx="1.3" cy="-9.2" r=".46"/><circle class="pose-dot" cx="1.5" cy="-13.6" r=".46"/><circle class="pose-dot" cx="1.6" cy="-17.4" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9" r=".46"/><circle class="pose-dot" cx="-1.5" cy="-10" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9.4" r=".46"/><circle class="pose-dot" cx="-4" cy="-7.9" r=".46"/><circle class="pose-dot" cx="-4.2" cy="-8.8" r=".46"/><circle class="pose-dot" cx="-4" cy="-8.2" r=".46"/><circle class="pose-dot" cx="3.6" cy="-2.8" r=".46"/><circle class="pose-dot" cx="5" cy="-4.2" r=".46"/><circle class="pose-dot" cx="3.4" cy="-5.6" r=".46"/></g></g><path class="shadow" d="M-1.99 3.07L17.3 6.59L19.03 6.58L16.7 10.16L14.97 10.16L-4.32 6.64Z"/><g class="bread"><path class="t" d="M-1.99 1.94L17.3 5.46L14.97 9.04L-4.32 5.52Z"/><path class="f" d="M-4.32 5.52L14.97 9.04L14.97 10.16L-4.32 6.64Z"/><path class="s" d="M14.97 9.04L17.3 5.46L17.3 6.59L14.97 10.16Z"/></g><g transform="matrix(0.9644 0.176 -0.3321 0.5111 -1.99 1.94)"><rect class="bread-line" x="0.8" y="3.25" width="18.4" height="0.5"/><rect class="rail-r" x="0.8" y="0.7" width="18.4" height="0.25"/><rect class="rail-b" x="0.8" y="6" width="18.4" height="0.25"/></g><path class="leg" d="M-0.82 3.87L-0.82 2.4"/><path class="leg" d="M-0.14 3.99L-0.14 2.52"/><g class="led amber on"><circle class="halo" cx="-0.5" cy="1.1" r="3.3"/><circle class="halo" cx="-0.5" cy="1.1" r="2.0"/><path class="bulb" d="M-1.45 2.73V1.08a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M2.75 4.52L2.75 3.05"/><path class="leg" d="M3.42 4.65L3.42 3.17"/><g class="led green on"><circle class="halo" cx="3.1" cy="1.7" r="3.3"/><circle class="halo" cx="3.1" cy="1.7" r="2.0"/><path class="bulb" d="M2.12 3.38V1.73a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M6.32 5.17L6.32 3.7"/><path class="leg" d="M6.99 5.3L6.99 3.83"/><g class="led amber"><circle class="halo" cx="6.7" cy="2.4" r="3.3"/><circle class="halo" cx="6.7" cy="2.4" r="2.0"/><path class="bulb" d="M5.69 4.03V2.38a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M9.89 5.82L9.89 4.35"/><path class="leg" d="M10.56 5.95L10.56 4.48"/><g class="led green"><circle class="halo" cx="10.2" cy="3.0" r="3.3"/><circle class="halo" cx="10.2" cy="3.0" r="2.0"/><path class="bulb" d="M9.25 4.68V3.03a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M13.45 6.48L13.45 5"/><path class="leg" d="M14.13 6.6L14.13 5.13"/><g class="led amber"><circle class="halo" cx="13.8" cy="3.7" r="3.3"/><circle class="halo" cx="13.8" cy="3.7" r="2.0"/><path class="bulb" d="M12.82 5.33V3.68a0.97 0.97 0 0 1 1.94 0v1.65z"/></g></g></svg>
+            <div class="controls"><fieldset class="seg"><legend>Raised fingers</legend><label><input type="radio" name="fingers" value="0"><span>0</span></label><label><input type="radio" name="fingers" value="1"><span>1</span></label><label><input type="radio" name="fingers" value="2" checked><span>2</span></label><label><input type="radio" name="fingers" value="3"><span>3</span></label><label><input type="radio" name="fingers" value="4"><span>4</span></label><label><input type="radio" name="fingers" value="5"><span>5</span></label></fieldset></div></div>
+          <h3><a href="FaceandHanddetection.html">Face and Hand Recognition</a> <span>2021</span></h3>
+          <p>A webcam counts your raised fingers and an Arduino lights the same number of LEDs.</p>
+        </article>
+        <article>
+          <div class="tray" data-demo="arm"><svg class="art arm" viewBox="-11.7 -22 70.3 53.3" aria-hidden="true" focusable="false"><g class="laminate"><path class="t" d="M0 0L58.62 10.7L46.9 28.73L-11.72 18.04Z"/><path class="f" d="M-11.72 18.04L46.9 28.73L46.9 31.28L-11.72 20.58Z"/><path class="s" d="M46.9 28.73L58.62 10.7L58.62 13.24L46.9 31.28Z"/></g><g transform="translate(27.78 12.36) scale(1.4)"><path class="shadow" d="M-3.16 -3.44L6.48 -1.68L10.81 -1.69L7.48 3.42L3.16 3.44L-6.48 1.68Z"/><g class="black"><path class="t" d="M-3.48 -4.38L7.13 -2.45L3.48 3.17L-7.13 1.24Z"/><path class="f" d="M-7.13 1.24L3.48 3.17L3.48 3.78L-7.13 1.84Z"/><path class="s" d="M3.48 3.17L7.13 -2.45L7.13 -1.84L3.48 3.78Z"/></g><g class="black"><path class="t" d="M-2.02 -6.35L4.15 -5.22L2.02 -1.95L-4.15 -3.08Z"/><path class="f" d="M-4.15 -3.08L2.02 -1.95L2.02 1.59L-4.15 0.47Z"/><path class="s" d="M2.02 -1.95L4.15 -5.22L4.15 -1.68L2.02 1.59Z"/></g><g transform="matrix(0.9644 0.176 0 0.865 -4.15 -3.08)"><circle class="steel" cx="1" cy="1" r="0.35"/><circle class="steel" cx="1" cy="3.1" r="0.35"/><circle class="steel" cx="5.4" cy="1" r="0.35"/><circle class="steel" cx="5.4" cy="3.1" r="0.35"/></g><g data-part="arm"><g class="black"><path class="f" d="M-2.96 -5.1V-4.15A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><path class="s" d="M1.48 -3.75V-2.79A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><ellipse class="t" cx="0" cy="-5.1" rx="2.96" ry="1.57"/></g><g class="black"><path class="rf" stroke-width="3.47" d="M0 -5.54L0 -6.57"/><path class="rs" stroke-width="1.18" d="M1.14 -5.54L1.14 -6.57"/></g><g class="black"><path class="rf" stroke-width="2.75" d="M0 -6.57L-1.78 -16.17"/><path class="rs" stroke-width="0.94" d="M0.89 -6.74L-0.88 -16.33"/></g><circle class="steel" cx="0" cy="-6.57" r="1.27"/><circle class="dark" cx="0" cy="-6.57" r="0.51"/><g class="black"><path class="rf" stroke-width="2.45" d="M-1.78 -16.17L5.44 -11.93"/><path class="rs" stroke-width="0.83" d="M-2.19 -15.47L5.03 -11.24"/></g><circle class="steel" cx="-1.78" cy="-16.17" r="1.33"/><circle class="dark" cx="-1.78" cy="-16.17" r="0.51"/><path class="servo-wire" d="M-0.86,-5.97Q-2.49,-10.77 -2.88,-15.91T4.95,-11.59"/><g class="black"><path class="rf" stroke-width="0.86" d="M6.75 -9.87L8.95 -9.05"/><path class="rs" stroke-width="0.29" d="M6.65 -9.6L8.85 -8.79"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M8.95 -9.05L9.9 -6.36"/><path class="rs" stroke-width="0.25" d="M9.18 -9.13L10.13 -6.44"/></g><g class="black"><path class="rf" stroke-width="1.94" d="M5.44 -11.93L6.75 -9.87"/><path class="rs" stroke-width="0.66" d="M5.98 -12.28L7.29 -10.21"/></g><circle class="steel" cx="5.44" cy="-11.93" r="0.87"/><g class="black"><path class="rf" stroke-width="0.86" d="M6.75 -9.87L6.62 -7.41"/><path class="rs" stroke-width="0.29" d="M7.03 -9.85L6.9 -7.4"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M6.62 -7.41L8.62 -5.46"/><path class="rs" stroke-width="0.25" d="M6.79 -7.59L8.79 -5.63"/></g></g><path class="shadow" d="M-17.74 -0.09L-10.99 1.14L-9.26 1.13L-11.58 4.71L-13.31 4.72L-20.06 3.48Z"/><g class="black"><path class="t" d="M-17.11 -0.27L-12.29 0.61L-13.95 3.16L-18.77 2.28Z"/><path class="f" d="M-18.77 2.28L-13.95 3.16L-13.95 4.03L-18.77 3.15Z"/><path class="s" d="M-13.95 3.16L-12.29 0.61L-12.29 1.47L-13.95 4.03Z"/></g><g data-part="tile"><g class="black"><path class="rf" stroke-width="1.12" d="M-15.53 1.45L-15.53 -1.67"/><path class="rs" stroke-width="0.38" d="M-15.16 1.45L-15.16 -1.67"/></g><path class="pcb-edge" d="M-18.06 -4.67L-10.34 -3.27L-13 0.82L-20.71 -0.59Z"/><path class="pcb-top" d="M-18.06 -5.11L-10.34 -3.7L-13 0.39L-20.71 -1.02Z"/><path class="dark" d="M-16.41 -3.41L-13.71 -2.91L-14.64 -1.48L-17.34 -1.98Z"/><circle class="bulb-on" cx="-17.3" cy="-4.46" r="0.46"/><path class="mark" d="M-16.22 -1.37L-16.66 -0.71"/><path class="mark" d="M-13.5 -2.08L-12.25 -1.85"/></g></g></svg>
+            <div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button></div></div>
+          <h3><a href="RoboticArm.html">Gesture-Controlled Robotic Arm</a> <span>2018</span></h3>
+          <p>A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <ol class="trail" data-trail>
-        <svg class="trail-line" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 10 100"><path d="M5 0 V100" pathLength="1"/></svg>
-
-        <li class="stop is-now" data-reveal>
-          <p class="stop-when">Jan 2025 – Dec 2026 <span class="now-pill">Now</span></p>
-          <div class="stop-body">
-            <h3 class="h3">M.S. in Applied Data Science</h3>
-            <p class="stop-org">University of Southern California, Los Angeles. GPA 3.52.</p>
-            <ul>
-              <li>Coursework in natural language processing, machine learning for data science and data mining.</li>
-              <li>Led the four-person Chat-DB team. Building FitandFine alongside the degree.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/usc.svg" style="--h:22px" alt="University of Southern California" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Sep 2024 – Dec 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">Software Engineer</h3>
-            <p class="stop-org">LTM, formerly LTIMindtree, Mumbai.</p>
-            <ul>
-              <li>Built C# and ASP.NET backend integrations for Otis's enterprise application, across service management, dispatch, inventory and reporting.</li>
-              <li>Rebuilt the SQL Server procedures behind IoT fault-event ingestion and work-order creation, cutting backend issue resolution time by 20%.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/ltm.svg" style="--h:20.2px" alt="LTM" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Jan 2024 – May 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">Software Development Intern</h3>
-            <p class="stop-org">Tata Consultancy Services, Navi Mumbai.</p>
-            <ul>
-              <li>Built a full-stack module for CPMS, the Central Plan Scheme Monitoring project, in Java, Spring Boot, JSP, Servlets and SQL.</li>
-              <li>Automated repeated admin workflows, cutting manual data entry time by 35%, shipped in two-week sprints.</li>
-            </ul>
-          </div>
-          <img class="stop-logo stop-logo--raster" src="assets/img/web/logos/tcs.png" style="--h:23.3px" alt="Tata Consultancy Services" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">Jun 2020 – Jun 2024</p>
-          <div class="stop-body">
-            <h3 class="h3">B.Tech in Computer Engineering, Data Science specialization</h3>
-            <p class="stop-org">DY Patil Ramrao Adik Institute of Technology, Navi Mumbai. GPA 3.68.</p>
-            <ul>
-              <li>Projects across computer vision, IoT and robotics. Led the four-person SafeSense team to the CIIA finals.</li>
-              <li>Built FitForm, which later became a published patent application with me as a co-applicant.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/dypatil.svg" style="--h:24.1px" alt="D Y Patil University, Navi Mumbai" loading="lazy">
-        </li>
-
-        <li class="stop" data-reveal>
-          <p class="stop-when">May 2023 – Jun 2023</p>
-          <div class="stop-body">
-            <h3 class="h3">IoT Intern</h3>
-            <p class="stop-org">Aces Invensys Technologies, Navi Mumbai.</p>
-            <ul>
-              <li>Built a Python and MQTT pipeline that turned live IoT beacon signals into location estimates.</li>
-              <li>Tracked beacons to within about ±10 cm in testing, working through noisy sensor data and calibration.</li>
-            </ul>
-          </div>
-          <img class="stop-logo" src="assets/img/web/logos/aces-invensys.svg" style="--h:22px" alt="Aces Invensys Technologies" loading="lazy">
-        </li>
+  <section class="band band-surface" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <h2 id="experience-title">Where I've worked</h2>
+      <ol class="jobs">
+        <li><p class="when">Sep to Dec 2024</p><div><h3>Software Engineer</h3><p class="where">LTM (formerly LTIMindtree), Mumbai</p><p>Built C# and ASP.NET integrations for Otis's enterprise application. Rebuilt the SQL Server procedures behind IoT fault events and work orders, which cut backend issue resolution time by 20%.</p></div></li>
+        <li><p class="when">Jan to May 2024</p><div><h3>Software Development Intern</h3><p class="where">Tata Consultancy Services, Navi Mumbai</p><p>Built a full-stack module for a government scheme-monitoring project in Java and Spring Boot. Automated repeated admin work, which cut manual data entry time by 35%.</p></div></li>
+        <li><p class="when">May to Jun 2023</p><div><h3>IoT Intern</h3><p class="where">Aces Invensys Technologies, Navi Mumbai</p><p>Built a Python and MQTT pipeline that located beacons to within about 10 cm in testing.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ===== Highlights ===== -->
-  <section class="section highlights" id="highlights" aria-labelledby="hl-title">
-    <div class="wrap">
-      <header class="hl-head">
-        <h2 class="h2" id="hl-title" data-reveal>Landmarks so far.</h2>
-        <p class="lede" data-reveal style="--d:90ms">A published patent application, a solo-built AI product, a national finals and a maker award, plus two programs that taught me to tie technical choices to business context.</p>
-      </header>
-      <div class="hl-grid">
-        <article class="hl" data-reveal>
-          <p class="hl-year">Jan 2025</p>
-          <h3 class="h3">Patent application: FitForm</h3>
-          <p>Co-applicant on Indian patent application 202421099595, "AI Powered Exercise Tracking and Form Correction System", published 17 January 2025.</p>
-          <a class="link" href="FitForm.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:60ms">
-          <p class="hl-year">2026</p>
-          <h3 class="h3">FitandFine, solo-built</h3>
-          <p>Label OCR to structured macros at over 85% field accuracy, weekly diet analysis, meal suggestions and a calorie target that adjusts to real data.</p>
-          <a class="link" href="FitandFine.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:120ms">
-          <p class="hl-year">2023</p>
-          <h3 class="h3">CIIA finalist</h3>
-          <p>Led a team of four that built SafeSense, selected as a Creative Ideas &amp; Innovations in Action finalist.</p>
-          <a class="link" href="FireandSmokeDetectionPage.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal>
-          <p class="hl-year">Sep 2018</p>
-          <h3 class="h3">SP Robotics Maker of the Month</h3>
-          <p>For a servo-driven robotic arm I designed and programmed, later extended with gyroscope gesture control.</p>
-          <a class="link" href="RoboticArm.html">View the case study</a>
-        </article>
-        <article class="hl" data-reveal style="--d:60ms">
-          <p class="hl-year">Jun 2024</p>
-          <h3 class="h3">Google Data Analytics Professional Certificate</h3>
-          <p>Data preparation, analysis, visualization and communicating findings, completed on Coursera.</p>
-          <img class="hl-logo" src="assets/img/web/google-da.png" alt="Google Career Certificates" loading="lazy">
-        </article>
-        <article class="hl" data-reveal style="--d:120ms">
-          <p class="hl-year">Jun 2023</p>
-          <h3 class="h3">Harvard Business School Online</h3>
-          <p>Business Analytics and Sustainable Business Strategy. Both taught me to connect technical decisions to evidence and long-term trade-offs.</p>
-          <img class="hl-logo" src="assets/img/web/hbs.png" alt="Harvard Business School Online" loading="lazy">
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Contact ===== -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-media" aria-hidden="true"><img src="assets/img/hero/hero-rest.jpg" alt="" width="1920" height="1072" loading="lazy"></div>
-    <div class="wrap contact-grid">
-      <div class="contact-copy">
-        <h2 class="h2" id="contact-title" data-reveal>Have a hard problem? I'd like to hear it.</h2>
-        <p class="lede" data-reveal style="--d:90ms">I'm looking for full-time roles in AI, iOS and backend engineering, and for early-stage teams that need someone to own a problem end to end. If you're building something that has to work past the demo, tell me what you're trying to solve.</p>
-        <a class="big-mail" href="mailto:sidham@usc.edu" data-reveal style="--d:150ms">sidham@usc.edu</a>
-        <ul class="contact-meta" data-reveal style="--d:210ms">
-          <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+12132458758">+1 (213) 245-8758</a></li>
-          <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:aditya1sidham@gmail.com">aditya1sidham@gmail.com</a></li>
-          <li><svg aria-hidden="true"><use href="#i-copy"/></svg><button class="link" type="button" data-copy="sidham@usc.edu" data-copied="Email copied">Copy my email</button></li>
+      <div class="school">
+        <h3>Education</h3>
+        <ul>
+          <li><b>M.S. Applied Data Science</b>, University of Southern California, December 2026. GPA 3.52.</li>
+          <li><b>B.Tech Computer Engineering</b>, Data Science specialization, DY Patil Ramrao Adik Institute of Technology, 2024. GPA 3.68.</li>
+          <li><b>Certificates:</b> Google Data Analytics (2024). Harvard Business School Online, Business Analytics and Sustainable Business Strategy (2023).</li>
         </ul>
-        <div class="socials" data-reveal style="--d:270ms">
-          <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-          <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-          <a class="icon-btn" href="https://www.instagram.com/adityasidham" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a class="icon-btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener" aria-label="Open my résumé"><svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <picture class="about-photo"><source srcset="assets/img/site/aditya-la.avif" type="image/avif"><img src="assets/img/site/aditya-la.jpg" width="840" height="1050" loading="lazy" alt="Aditya at an overlook above Los Angeles in daylight"></picture>
+      <div class="about-copy">
+        <h2 id="about-title">I like knowing how the whole thing works</h2>
+        <p>I started with Arduino circuits, debugging with a multimeter as often as a terminal. Since then I've worked on computer vision, enterprise backends, native iOS and language models. Each time I wanted to know what the part next to mine was doing and where it would fail.</p>
+        <p>FitandFine is where those threads meet. I own the interface, the data model, the backend and the AI features, so I can't blame anyone else when they don't fit together.</p>
+        <h3>What I work with</h3>
+        <ul class="skills">
+          <li><b>AI and data:</b> Python, Gemini and Claude APIs, MediaPipe, OpenCV, PyTorch, Pandas, Spark.</li>
+          <li><b>Apps and backend:</b> Swift, SwiftUI, FastAPI, Java, Spring Boot, C#, TypeScript, PostgreSQL, Redis, Docker, AWS.</li>
+          <li><b>Hardware:</b> Arduino, ESP8266, Raspberry Pi, MQTT, sensors and servos.</li>
+        </ul>
+        <div class="off-clock">
+          <picture><source srcset="assets/img/site/aditya-climbing.avif" type="image/avif"><img src="assets/img/site/aditya-climbing.jpg" width="540" height="720" loading="lazy" alt="Aditya from behind on a hilltop road above a wide valley"></picture>
+          <div><h3>Off the clock</h3><p>I lift, climb stairs and run. On October 10, 2026, I ran 30 km in 3 hours 54 minutes. <a href="https://www.strava.com/athletes/186930143">See my runs on Strava</a></p></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-mail="sidham@usc.edu" novalidate data-reveal style="--d:150ms">
-        <div class="form-row">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-            <span class="error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-            <span class="error" role="alert"></span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-subject">Subject <span>(optional)</span></label>
-          <input id="f-subject" name="subject" type="text" placeholder="A role, a project, a question">
-        </div>
-        <div class="field">
-          <label for="f-message">Message</label>
-          <textarea id="f-message" name="message" placeholder="What are you building, and where could I help?" required></textarea>
-          <span class="error" role="alert"></span>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-foot">
-          <button class="btn" type="submit">Open email draft <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          <p class="form-status" aria-live="polite"></p>
-        </div>
+  <section class="band band-surface" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-title">Tell me what you're building</h2>
+        <p>I'm looking for full-time roles in AI, iOS and backend engineering. I'd also like to hear from early-stage teams that need someone to own a problem from start to finish.</p>
+        <ul class="contact-list">
+          <li><a class="mail" href="mailto:sidham@usc.edu">sidham@usc.edu</a> <button class="copy" type="button" data-copy="sidham@usc.edu">Copy</button></li>
+          <li><a href="tel:+12132458758">+1 (213) 245-8758</a></li>
+          <li><a href="https://www.linkedin.com/in/adityasidham/">LinkedIn</a></li>
+          <li><a href="https://github.com/AdityaSidham">GitHub</a></li>
+          <li><a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+      <form class="form" id="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" required aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="status" role="status"></p>
       </form>
     </div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="https://strava-embeds.com/embed.js" defer></script>
-<script src="assets/js/hero.js?v=20261208a" defer></script>
-<script src="assets/js/main.js?v=20261208a" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>
+<script type="module" src="assets/js/main.js?v=20261208b"></script>
+<script type="module" src="assets/js/bench.js?v=20261208b"></script>
+<script type="module" src="assets/js/demos.js?v=20261208b"></script>
 </body>
 </html>
