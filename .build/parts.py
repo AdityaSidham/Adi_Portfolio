@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261209c"  # bump after any CSS or JS change
+V = "20261209d"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -36,10 +36,10 @@ def header(home=""):
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="name" href="%s" aria-label="Aditya Sidham, home">%s<span>Aditya Sidham</span></a>
-  <button class="lights" type="button" hidden>%s<span>Lights off</span></button>
+  <button class="lights" type="button" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="core" cx="12" cy="12" r="4.3"/><path d="M12 2.3v2.3M12 19.4v2.3M2.3 12h2.3M19.4 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.7 6.7 0 0 0 10 10z"/><circle cx="18.6" cy="4.6" r="1.25"/></svg><span class="sr-only">Switch to dark mode</span></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
   <nav id="nav" aria-label="Main">%s<a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
-</div></header>""" % (home or "#main", mark(), icon("lamp"), links)
+</div></header>""" % (home or "#main", mark(live="h"), links)
 
 
 FOOTER = """<footer class="foot"><div class="wrap">""" + mark() + """<p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>"""

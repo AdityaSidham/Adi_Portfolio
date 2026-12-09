@@ -1,13 +1,14 @@
-// Lights, menu, copy button and the contact form. No dependencies.
+// Light and dark mode, menu, copy button and the contact form. No dependencies.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 
-/* lights: follows the system until someone presses the switch */
+/* light and dark mode: follows the system until someone presses the switch */
 const lights = $('.lights');
 if (lights) {
   const paint = () => {
     const off = root.dataset.lights === 'off';
-    lights.lastElementChild.textContent = off ? 'Lights on' : 'Lights off';
+    const say = off ? 'Switch to light mode' : 'Switch to dark mode';
+    lights.lastElementChild.textContent = say; lights.title = say;
     $('meta[name=theme-color]').content = off ? '#1D1A38' : '#E9EAF5';
   };
   lights.hidden = false; paint();

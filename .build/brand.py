@@ -1,19 +1,33 @@
 # -*- coding: utf-8 -*-
-"""The logo and icons. The A is two jointed rods; the S is the wire between them.
+"""The logo and icons. The logo is the AS monogram, traced from the original artwork.
 Every icon is drawn on a 24 grid with the same round joints and carries one lit dot."""
 
-LEGS = "M11.500 54 32 12 52.500 54"
-WIRE = "M19.500 41.500C24.500 30 30 32 32 38.500S39.500 47 44.500 35.500"
+VIEW = "205 458 852 408"
+AS = "M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"
+# The pen that draws it: one line up the A, down into the S and out along its top, then the A's bar.
+PEN = "M241 885 518 474 609 700 640.3 778Q657.9 822 700 822H887A83.25 83.25 0 0 0 970.25 739A83.25 83.25 0 0 0 887 655.75H746.5A77.25 77.25 0 0 1 669.25 578.25A77.25 77.25 0 0 1 746.5 501H1065"
+BAR = "M335 730.5H628"
 
 
-def mark(cls="mark"):
-    return ('<svg class="%s" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="mark-legs" d="%s"/><path class="mark-wire" d="%s"/><circle class="mark-dot" cx="32" cy="12" r="2.700"/></svg>' % (cls, LEGS, WIRE))
+def mark(cls="monogram", live=""):
+    """The monogram in the text color. With live (an id suffix) it draws itself in lamp light
+    when the page opens, then settles to the text color, and a glint crosses it on hover."""
+    ink = '<path class="as-ink" fill-rule="evenodd" d="%s"/>' % AS
+    if not live:
+        return '<svg class="%s" viewBox="%s" aria-hidden="true" focusable="false">%s</svg>' % (cls, VIEW, ink)
+    m, c, g = "as-m-" + live, "as-c-" + live, "as-g-" + live
+    return ('<svg class="%s draw" viewBox="%s" aria-hidden="true" focusable="false"><defs>'
+            '<mask id="%s"><path class="as-pen" pathLength="1" d="%s"/><path class="as-pen as-bar" pathLength="1" d="%s"/></mask>'
+            '<clipPath id="%s"><path clip-rule="evenodd" d="%s"/></clipPath>'
+            '<linearGradient id="%s"><stop offset="0" stop-color="#FFB31F" stop-opacity="0"/><stop offset=".5" stop-color="#FFB31F"/><stop offset="1" stop-color="#FFB31F" stop-opacity="0"/></linearGradient></defs>'
+            '%s<path class="as-glow" fill-rule="evenodd" mask="url(#%s)" d="%s"/>'
+            '<g clip-path="url(#%s)"><path class="as-sheen" fill="url(#%s)" d="M0 440H170L60 900H-110Z"/></g></svg>') % (cls, VIEW, m, PEN, BAR, c, AS, g, ink, m, AS, c, g)
 
 
 def tile(size=64, radius=14):
     """The app icon: always the night tile, so it reads on any browser tab."""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="%d" height="%d"><rect width="64" height="64" rx="%s" fill="#241640"/>'
-            '<g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 33) scale(.86) translate(-32 -33)"><path d="%s" stroke="#FFF" stroke-width="10"/><path d="%s" stroke="#FFB31F" stroke-width="6"/></g><circle cx="32" cy="14.900" r="2.600" fill="#FFB31F"/></svg>' % (size, size, radius, LEGS, WIRE))
+            '<path fill="#FFF" fill-rule="evenodd" transform="translate(7 20.03) scale(.05869) translate(-205 -458)" d="%s"/></svg>' % (size, size, radius, AS))
 
 
 # paths, then the lit dot as "x y r"
@@ -24,7 +38,6 @@ ICONS = {
     "book": ("M12 6.500C10 4.700 7 4.300 3.500 4.500v13.800c3.500-.2 6.500.2 8.500 2 2-1.800 5-2.200 8.500-2V4.500C17 4.300 14 4.700 12 6.500zM12 6.500v13.300", "16.300 9.800 1.600"),
     "code": ("M8 6.500 2.800 12 8 17.500M16 6.500l5.200 5.500L16 17.500M13.600 4.500l-3.200 15", "12 12 1.700"),
     "camera": ("M3 8h4l1.700-2.500h6.600L17 8h4v11.500H3zM12 17a3.600 3.600 0 1 0 0-7.200 3.600 3.600 0 0 0 0 7.200z", "18 10.800 1.200"),
-    "lamp": ("M4 20.500h9M8.500 20.500v-3.200L5.500 10.500 13 5.500M11 2.800l6.800 7.600-8 .8z", "14.800 12.800 2"),
     "copy": ("M8.500 8.500h11.700v11.700H8.500zM15.500 8.500V3.800H3.800v11.700h4.700", "14.400 14.400 1.600"),
     "model": ("M12 7.200v4.300M12 12.500l-5 3.900M12 12.500l5 3.900M12 7.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM5.200 19.900a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM18.800 19.900a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400z", "12 12.500 2.200"),
     "stack": ("M3 7.500 12 3l9 4.500-9 4.500zM3 12l9 4.500 9-4.500M3 16.500 12 21l9-4.500", "12 7.500 1.500"),

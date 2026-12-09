@@ -12,7 +12,7 @@ TMP = pathlib.Path(tempfile.mkdtemp())
 BASE = """<!doctype html><html class="js" data-lights="on"><meta charset="utf-8"><link rel="stylesheet" href="file://%s/assets/css/style.css"><style>
 *{animation:none!important;transition:none!important}html,body{margin:0;overflow:hidden;background:none}
 .c{position:relative;width:%dpx;height:%dpx;overflow:hidden;color:#FFF;--dot:#FFB31F}
-.c .brand{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;font:400 25px var(--display)}.c .brand .mark{width:50px;height:50px}
+.c .brand{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;font:400 25px var(--display)}.c .brand .monogram{width:63px;height:30px}
 .c .say{position:absolute;left:64px;bottom:56px;width:560px}.c h1{font-size:60px;line-height:1.04;text-wrap:balance}.c p{margin-top:18px;font-size:27px;line-height:1.35;text-wrap:balance}.c .url{margin-top:22px;font-size:22px;font-weight:600}
 .c .mat{position:absolute;inset:0;border-radius:0;padding:0}.c.peg{padding:0;color:#1C2046;--dot:#D9480F}.peg .sheet{position:absolute;left:36px;top:32px;bottom:32px;width:612px;background:#F9F9FD;border-radius:8px;box-shadow:0 3px 0 rgba(60,34,12,.35)}
 .c .pic{position:absolute;right:26px;top:50%%;transform:translateY(-50%%);width:520px}.c .pic svg{width:100%%;height:auto;max-height:560px;overflow:visible}
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     shoot('<div class="c">' + dusk("-215px", "linear-gradient(rgba(20,10,44,.62),rgba(20,10,44,.2) 58%,transparent)") + '<div style="position:absolute;left:440px;top:44px;white-space:nowrap"><h1 style="font-size:50px">I build things you can try.</h1><p style="font-size:25px;margin-top:12px">AI engineer, full-stack developer and data analyst. <b>adityasidham.site</b></p></div></div>', 1584, 396, "review/brand/linkedin-dusk-1584x396.png")
     models = "".join('<div style="position:absolute;left:%dpx;bottom:%dpx;width:%dpx">%s</div>' % (x, y, w, parts.art(n)) for n, x, y, w in [("terminal", 400, 130, 250), ("figure", 610, 150, 150), ("phone", 730, 60, 190)])
     shoot('<div class="c"><div class="mat"></div>' + models + words % ("112px", "560px") + "</div>", 1584, 396, "review/brand/linkedin-mat-1584x396.png")
-    legs = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="%s" stroke="%s" stroke-width="10"/><path d="%s" stroke="%s" stroke-width="6"/><circle cx="32" cy="12" r="2.700" fill="%s"/></svg>'
-    for n, a, b in [("logo-on-light", "#1C2046", "#D9480F"), ("logo-on-dark", "#FFF", "#FFB31F")]:
-        (ROOT / ("review/brand/%s.svg" % n)).write_text(legs % (brand.LEGS, a, brand.WIRE, b, b) + "\n", encoding="utf-8")
+    logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" width="852" height="408"><path fill="%s" fill-rule="evenodd" d="%s"/></svg>'
+    for n, a in [("logo-on-light", "#1C2046"), ("logo-on-dark", "#FFF")]:
+        (ROOT / ("review/brand/%s.svg" % n)).write_text(logo % (brand.VIEW, a, brand.AS) + "\n", encoding="utf-8")
     shoot(brand.tile(1024, 14), 1024, 1024, "review/brand/app-icon-1024.png")
