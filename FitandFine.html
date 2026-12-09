@@ -1,184 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FitandFine | Aditya Sidham</title>
-  <meta name="description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.">
-  <meta name="theme-color" content="#0D1424">
+  <meta name="description" content="FitandFine is a native iOS nutrition app I built alone: barcode and label scanning, Apple Health data, a FastAPI backend and four AI features built on Gemini.">
   <link rel="canonical" href="https://adityasidham.site/FitandFine.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Sidham">
   <meta property="og:title" content="FitandFine | Aditya Sidham">
-  <meta property="og:description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.">
+  <meta property="og:description" content="FitandFine is a native iOS nutrition app I built alone: barcode and label scanning, Apple Health data, a FastAPI backend and four AI features built on Gemini.">
   <meta property="og:url" content="https://adityasidham.site/FitandFine.html">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-fitandfine.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://adityasidham.site/assets/img/og/og-fitandfine.jpg">
+  <script type="importmap">{"imports": {"/assets/js/demos.js": "/assets/js/demos.js?v=20261209f", "/assets/js/iso.js": "/assets/js/iso.js?v=20261209f", "/assets/js/main.js": "/assets/js/main.js?v=20261209f", "/assets/js/models.js": "/assets/js/models.js?v=20261209f", "/assets/js/pose-demo.js": "/assets/js/pose-demo.js?v=20261209f", "/assets/js/rules.js": "/assets/js/rules.js?v=20261209f"}}</script>
+  <link rel="modulepreload" href="/assets/js/iso.js?v=20261209f">
+  <link rel="modulepreload" href="/assets/js/models.js?v=20261209f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
-  <script>document.documentElement.className = 'js';</script>
+  <meta name="theme-color" content="#E9EAF5">
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209f">
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7.1 8.2L21.8 21h-6.4l-5-6.4L4.6 21h-3l7.6-8.7L1.5 3H8l4.5 5.9L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
-    <symbol id="i-patent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/><circle cx="9.5" cy="9.5" r="1.25"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3 7-7 0-3.5-2-5.6-3.5-7.5-.4 2-1.4 3-2.5 3.5 0-3-1-6-4-8 0 3-1.5 4.5-3 6.5S5 13 5 15c0 4 2.6 7 7 7Z"/><path d="M12 22c-1.7 0-3-1.4-3-3 0-1.7 1.3-2.6 3-4.5 1.7 1.9 3 2.8 3 4.5 0 1.6-1.3 3-3 3Z"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 13h2M20 13h2"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2ZM5 3l.5 1.5L7 5l-1.5.5L5 7l-.5-1.5L3 5l1.5-.5L5 3Z"/></symbol>
-    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/><circle cx="17" cy="6" r="2"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 9.9A6 6 0 0 1 13.1 3L14.7 6.3ZM10.5 13.5 3.8 20.2a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></symbol>
-  </defs>
-</svg>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Aditya Sidham, home"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#work" class="is-active">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#training">Training</a>
-    <a href="index.html#experience">Experience</a>
-    <a href="index.html#highlights">Highlights</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <div class="p-hero-media" aria-hidden="true"><img src="assets/img/web/atmo-fitandfine.jpg" alt="" width="1920" height="1072" fetchpriority="high"></div>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html" aria-label="Aditya Sidham, home"><svg class="monogram draw" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><defs><mask id="as-m-h"><path class="as-pen" pathLength="1" d="M241 885 518 474 609 700 640.3 778Q657.9 822 700 822H887A83.25 83.25 0 0 0 970.25 739A83.25 83.25 0 0 0 887 655.75H746.5A77.25 77.25 0 0 1 669.25 578.25A77.25 77.25 0 0 1 746.5 501H1065"/><path class="as-pen as-bar" pathLength="1" d="M335 730.5H628"/></mask><clipPath id="as-c-h"><path clip-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></clipPath><linearGradient id="as-g-h"><stop offset="0" stop-color="#FFB31F" stop-opacity="0"/><stop offset=".5" stop-color="#FFB31F"/><stop offset="1" stop-color="#FFB31F" stop-opacity="0"/></linearGradient></defs><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><path class="as-glow" fill-rule="evenodd" mask="url(#as-m-h)" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><g clip-path="url(#as-c-h)"><path class="as-sheen" fill="url(#as-g-h)" d="M0 440H170L60 900H-110Z"/></g></svg><span>Aditya Sidham</span></a>
+  <button class="lights" type="button" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="core" cx="12" cy="12" r="4.3"/><path d="M12 2.3v2.3M12 19.4v2.3M2.3 12h2.3M19.4 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.7 6.7 0 0 0 10 10z"/><circle cx="18.6" cy="4.6" r="1.25"/></svg><span class="sr-only">Switch to dark mode</span></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#recognition">Recognition</a><a href="index.html#contact">Contact</a><a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main id="main">
+  <section class="cs-hero" aria-labelledby="cs-title">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
-      <p class="p-kicker">Flagship. Applied AI and native iOS.</p>
-      <h1 class="p-title" id="p-title">FitandFine: nutrition tracking that adapts to the person using it.</h1>
-      <p class="p-lede">A native iOS app that combines fast food logging, nutrition-label reading, Apple Health data and four AI features built on Gemini. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.</p>
-      <dl class="meta-grid">
-        <div><dt>Category</dt><dd>Applied AI, native iOS, backend</dd></div>
-        <div><dt>Stack</dt><dd>Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Gemini API, AWS</dd></div>
-        <div><dt>Timeline</dt><dd>Apr 2026 – now</dd></div>
-        <div><dt>Recognition</dt><dd><span class="pill">Solo build</span><br>Design, iOS, backend and AI layer</dd></div>
-      </dl>
-      <figure class="p-cover is-shots"><img src="assets/img/web/fitandfine-dashboard.jpg" alt="" width="440" height="1022" fetchpriority="high"><img src="assets/img/web/fitandfine-foodlog.jpg" alt="" width="440" height="1022" fetchpriority="high"><img src="assets/img/web/fitandfine-coach.jpg" alt="" width="440" height="1022" fetchpriority="high"><img src="assets/img/web/fitandfine-analytics.jpg" alt="" width="440" height="1022" fetchpriority="high"><span class="sr-only">Four FitandFine screens: FitandFine dashboard with calorie ring and macro bars, FitandFine food log grouped by meal, FitCoach answering a question from the user's own logs, FitandFine analytics with calorie trend and macro split</span></figure>
+      <div class="cs-intro">
+        <p class="crumb"><a href="index.html#work">All work</a></p>
+        <h1 id="cs-title">FitandFine: a nutrition app that adjusts to what you eat</h1>
+        <p class="cs-lede">Photograph a nutrition label and the app turns it into a food entry you can check, then uses your week of logs to suggest what to change.</p>
+      </div>
+      <div class="cs-card">
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Solo build: design, iOS, backend and AI</dd></div><div><dt>When</dt><dd>April 2026 to now</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Built with</dt><dd>SwiftUI, SwiftData, HealthKit, FastAPI, PostgreSQL, Redis, Celery, Gemini, AWS</dd></div></dl>
+        <p class="cs-go"><a class="btn" href="#try">Try the demo</a> <a class="btn quiet" href="https://github.com/AdityaSidham/FitandFine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.500 2.800 12 8 17.500M16 6.500l5.200 5.500L16 17.500M13.600 4.500l-3.200 15"/><circle cx="12" cy="12" r="1.700"/></svg><span>View the code</span></a></p>
+      </div>
     </div>
   </section>
-
-  <div class="wrap p-body">
-    <aside class="p-side">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#agents">The four AI features</a></li><li><a href="#impact">Results</a></li>
-        <li><a href="#learned">What I learned</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-      </ol>
-    </aside>
-    <div class="p-main">
-      <section id="overview" data-reveal>
-        <h2>Overview</h2>
-        <div class="prose"><p>Most nutrition apps are good at recording what happened. They are less useful when a routine changes, the initial calorie estimate is wrong, or logging becomes too slow to keep up. <strong>I built FitandFine to close the gap between tracking and adaptation.</strong></p>
-<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, label reading, analytics and four AI features built on Gemini.</p>
-</div>
-      </section>
-      <section id="how" data-reveal>
-        <h2>How it works</h2>
-        <ul class="bullets"><li><strong>Make the frequent action fast.</strong> Barcode scanning returns a matching food card in under 500 ms against more than 50,000 USDA items. Redis caches repeat lookups; SwiftData keeps previously used foods available offline.</li>
-<li><strong>Ask before changing anything.</strong> The AI layer can parse a label, explain a weekly pattern, suggest a meal or propose a calorie change. It never moves a goal without confirmation.</li>
-<li><strong>Use personal context carefully.</strong> HealthKit supplies steps, active calories and sleep, which the analysis combines with food logs and weight trend rather than treating every day as identical.</li>
-<li><strong>Keep long work off the request path.</strong> Celery workers run label reading and the weekly analysis, so the interface never waits on an unpredictable model call.</li>
-<li><strong>Close the loop.</strong> The calorie target re-fits against observed weight trend and activity instead of staying fixed to the formula it started with.</li></ul>
-      </section>
-      <section id="agents" data-reveal><h2 class="display">The four AI features</h2><ul class="bullets"><li><strong>Food Parser.</strong> Gemini reads the label photo and returns structured nutrition data with one confidence score. When the score is low, the app asks you to check the numbers.</li><li><strong>Diet Analysis.</strong> Reads a seven-day summary of logs, weight direction and goal settings, then reports adherence patterns, macro imbalances and meal-timing issues in priority order.</li><li><strong>Recommendation.</strong> Uses remaining macros, dietary restrictions, allergies and budget to suggest realistic meals rather than a generic food list.</li><li><strong>Progress Evaluator.</strong> Compares four weeks of weight and calorie adherence and tries to tell a consistency problem apart from a genuine plateau before proposing a change.</li></ul><div class="prose" style="margin-top:20px"><p>Each feature has its own context and its own output format, which makes every result easy to check on its own.</p></div></section><section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">&lt;500ms</div><div class="lbl">barcode to food card</div></div><div class="stat"><div class="num">50,000+</div><div class="lbl">USDA food records</div></div><div class="stat"><div class="num">&gt;85%</div><div class="lbl">label-field accuracy in testing</div></div><div class="stat"><div class="num">4</div><div class="lbl">AI features built on Gemini</div></div></div></section>
-      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.</p><p>Four narrow features beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.</p><p>Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.</p></div></section>
-      <section id="gallery" data-reveal>
-        <h2>Gallery</h2>
-        <div class="gallery"><figure class="is-phone"><img src="assets/img/web/fitandfine-dashboard.jpg" alt="FitandFine dashboard with calorie ring, macro bars and streak tracker" loading="lazy"><figcaption>Dashboard: calories, macros, streak</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-foodlog.jpg" alt="FitandFine food log grouped into breakfast, lunch, dinner and snack" loading="lazy"><figcaption>Food log by meal, with macro chips</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-coach.jpg" alt="FitCoach answering a question about protein using the user's own logs" loading="lazy"><figcaption>FitCoach, grounded in your own logs</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-analytics.jpg" alt="FitandFine analytics with 30-day averages, calorie trend and macro split" loading="lazy"><figcaption>Analytics: trend and macro split</figcaption></figure></div>
-      </section>
-    </div>
+  <section class="mat-table cs-try" id="try" aria-labelledby="try-title">
+    <div class="mat"><div class="wrap">
+      <article class="work flag" data-demo="phone">
+        <div class="phone-x"><div class="glass-x"><div class="bar-x" aria-hidden="true"><b>6:40</b><i></i><span><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3"/><rect class="full" x="2.5" y="2.5" width="17" height="7" rx="1.5"/><path d="M24 4v4"/></svg></span></div><div class="views"><div class="view is-on" id="ff-home" role="tabpanel" aria-labelledby="ff-t-home"><p class="v-title">Dashboard</p><p class="hello"><b>Good evening</b>Thursday</p>
+              <div class="c ring-c"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="ring-v" cx="50" cy="50" r="42" pathLength="100" data-ring style="--v:.495"/></svg><p><b data-n="kcal">990</b>kcal</p></div>
+                <dl><div><dt>Consumed</dt><dd><span data-n="kcal">990</span> kcal</dd></div><div><dt>Goal</dt><dd>2,000 kcal</dd></div><div><dt>Remaining</dt><dd><span data-n="left">1,010</span> kcal</dd></div></dl></div>
+              <div class="c"><div class="m m-p"><span>Protein</span><span><b data-n="p">69</b><b>g</b> / 175g</span><i><i style="--v:0.394" data-bar="p" data-goal="175"></i></i></div><div class="m m-c"><span>Carbs</span><span><b data-n="c">129</b><b>g</b> / 225g</span><i><i style="--v:0.573" data-bar="c" data-goal="225"></i></i></div><div class="m m-f"><span>Fat</span><span><b data-n="f">22</b><b>g</b> / 44g</span><i><i style="--v:0.500" data-bar="f" data-goal="44"></i></i></div></div><div class="c streak"><p><b>6</b> day streak</p><ol><li class="on">F</li><li class="on">S</li><li class="on">S</li><li class="on">M</li><li class="on">T</li><li class="on">W</li><li class="now">T</li></ol></div></div><div class="view" id="ff-log" role="tabpanel" aria-labelledby="ff-t-log" inert><p class="v-title">Food log</p><button type="button" class="app-btn scan-b" data-do="open">Scan your food</button><ul class="meals c"><li><h4>Breakfast</h4><p><span>Oats with banana</span><b>320 kcal</b></p><small>P 10, C 58, F 5</small></li><li><h4>Lunch</h4><p><span>Chicken rice bowl</span><b>540 kcal</b></p><small>P 42, C 62, F 14</small></li><li><h4>Snack</h4><p><span>Greek yogurt</span><b>130 kcal</b></p><small>P 17, C 9, F 3</small></li></ul><p class="day"><b><span data-n="kcal">990</span> kcal</b> of 2,000</p><div class="sheet-s" inert>
+              <div class="cam-v" data-state="ready"><svg class="apple-s" viewBox="0 0 330 250" aria-label="An apple on a wooden table" role="img"><defs><linearGradient id="ap-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCCB"/><stop offset="1" stop-color="#C9B49C"/></linearGradient><radialGradient id="ap-sun" cx=".22" cy=".1" r=".6"><stop offset="0" stop-color="#FFF6E6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6E6" stop-opacity="0"/></radialGradient><linearGradient id="ap-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07A48"/><stop offset=".55" stop-color="#94603A"/><stop offset="1" stop-color="#6E4428"/></linearGradient><radialGradient id="ap-shade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2B1408" stop-opacity=".62"/><stop offset=".6" stop-color="#2B1408" stop-opacity=".22"/><stop offset="1" stop-color="#2B1408" stop-opacity="0"/></radialGradient><radialGradient id="ap-skin" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#F0434A"/><stop offset=".42" stop-color="#C81D2A"/><stop offset=".78" stop-color="#8F101E"/><stop offset="1" stop-color="#5A0914"/></radialGradient><radialGradient id="ap-blush" cx=".74" cy=".72" r=".46"><stop offset="0" stop-color="#F2B748" stop-opacity=".62"/><stop offset="1" stop-color="#F2B748" stop-opacity="0"/></radialGradient><radialGradient id="ap-pit" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A0610" stop-opacity=".9"/><stop offset="1" stop-color="#3A0610" stop-opacity="0"/></radialGradient><radialGradient id="ap-shine" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF" stop-opacity=".85"/><stop offset=".5" stop-color="#FFF" stop-opacity=".25"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></radialGradient><linearGradient id="ap-foot" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#3A0610" stop-opacity="0"/><stop offset="1" stop-color="#3A0610" stop-opacity=".5"/></linearGradient><linearGradient id="ap-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC64A"/><stop offset="1" stop-color="#3D7420"/></linearGradient><clipPath id="ap-clip"><path d="M165 84C150 66 112 61 95 82C77 104 79 152 98 179C112 200 134 211 150 205C158 202 172 202 180 205C196 211 219 200 233 179C251 152 253 104 235 82C218 61 180 66 165 84Z"/></clipPath></defs><rect width="330" height="128" fill="url(#ap-wall)"/><rect width="330" height="128" fill="url(#ap-sun)"/><path d="M0 124h330v126H0z" fill="url(#ap-wood)"/><path d="M0 124h330" stroke="#D9A574" stroke-width="2"/><g fill="none" stroke="#5A3520" stroke-opacity=".28" stroke-width="1.2"><path d="M-20 150C80 144 200 152 350 146"/><path d="M-20 171C90 166 210 176 350 168"/><path d="M-20 197C70 190 230 204 350 194"/><path d="M-20 226C110 218 200 232 350 222"/><path d="M40 138c30 3 60 1 90-2" stroke-opacity=".18"/><path d="M210 186c30 4 60 3 100-1" stroke-opacity=".18"/></g><ellipse cx="170" cy="207" rx="84" ry="13" fill="url(#ap-shade)"/><ellipse cx="166" cy="205" rx="44" ry="6" fill="#2B1408" opacity=".45"/><path d="M165 84C150 66 112 61 95 82C77 104 79 152 98 179C112 200 134 211 150 205C158 202 172 202 180 205C196 211 219 200 233 179C251 152 253 104 235 82C218 61 180 66 165 84Z" fill="url(#ap-skin)"/><g clip-path="url(#ap-clip)"><rect x="80" y="60" width="180" height="155" fill="url(#ap-blush)"/><g fill="none" stroke="#F5C25A" stroke-linecap="round"><path d="M150 88C128 112 122 160 136 200" stroke-opacity=".16" stroke-width="3"/><path d="M178 88C196 116 206 160 196 202" stroke-opacity=".18" stroke-width="2.5"/><path d="M140 86C112 104 104 150 116 192" stroke-opacity=".12" stroke-width="2"/><path d="M190 86C222 104 232 150 220 190" stroke-opacity=".15" stroke-width="3"/><path d="M164 92C160 130 160 170 164 204" stroke-opacity=".1" stroke-width="2"/></g><g fill="#F9DDA6" opacity=".5"><circle cx="166.1" cy="146.7" r="1.1"/><circle cx="167.7" cy="140.9" r="0.9"/><circle cx="132.9" cy="141.3" r="0.9"/><circle cx="147.6" cy="94.2" r="1.0"/><circle cx="191.1" cy="152.9" r="0.7"/><circle cx="167.5" cy="133.3" r="1.1"/><circle cx="174.4" cy="155.7" r="0.9"/><circle cx="192.1" cy="135.2" r="0.8"/><circle cx="214.2" cy="163.3" r="0.8"/><circle cx="138.5" cy="116.4" r="0.6"/><circle cx="205.0" cy="128.8" r="1.1"/><circle cx="157.9" cy="191.3" r="1.1"/><circle cx="222.9" cy="136.6" r="1.1"/><circle cx="159.3" cy="92.2" r="0.9"/><circle cx="206.5" cy="114.2" r="0.6"/><circle cx="204.0" cy="97.2" r="0.7"/><circle cx="208.8" cy="103.9" r="0.9"/><circle cx="165.5" cy="105.4" r="1.0"/><circle cx="126.2" cy="156.1" r="0.7"/><circle cx="162.2" cy="107.8" r="0.7"/><circle cx="147.7" cy="183.1" r="0.7"/><circle cx="158.9" cy="179.7" r="1.0"/><circle cx="136.4" cy="112.9" r="1.0"/><circle cx="150.8" cy="117.2" r="0.6"/><circle cx="121.2" cy="149.3" r="0.7"/><circle cx="184.6" cy="125.6" r="0.8"/><circle cx="228.9" cy="138.2" r="0.9"/><circle cx="211.4" cy="111.9" r="0.7"/><circle cx="219.4" cy="151.6" r="0.8"/><circle cx="197.4" cy="112.8" r="1.1"/><circle cx="184.0" cy="116.9" r="0.7"/><circle cx="138.3" cy="146.6" r="1.1"/><circle cx="186.2" cy="115.4" r="1.1"/><circle cx="143.4" cy="133.9" r="0.6"/></g><rect x="80" y="60" width="180" height="155" fill="url(#ap-foot)"/><ellipse cx="166" cy="84" rx="30" ry="13" fill="url(#ap-pit)"/><path d="M233 100C246 124 246 158 230 182" fill="none" stroke="#FFD9C0" stroke-opacity=".28" stroke-width="3"/></g><ellipse cx="124" cy="108" rx="17" ry="27" transform="rotate(-24 124 108)" fill="url(#ap-shine)"/><ellipse cx="118" cy="100" rx="4.5" ry="8" transform="rotate(-24 118 100)" fill="#FFF" opacity=".75"/><path d="M166 88C166 74 168 62 174 52" fill="none" stroke="#4E321B" stroke-width="5" stroke-linecap="round"/><path d="M168 82C168 72 170 63 174 55" fill="none" stroke="#8A6640" stroke-width="1.4" stroke-linecap="round"/><path d="M172 62C186 42 210 36 224 42C212 57 192 66 172 62Z" fill="url(#ap-leaf)"/><path d="M174 61C190 54 206 47 221 43" fill="none" stroke="#B8E07A" stroke-opacity=".7" stroke-width="1.2"/></svg><svg class="trace" viewBox="0 0 330 250" aria-hidden="true"><path d="M165 84C150 66 112 61 95 82C77 104 79 152 98 179C112 200 134 211 150 205C158 202 172 202 180 205C196 211 219 200 233 179C251 152 253 104 235 82C218 61 180 66 165 84Z" pathLength="100"/><g><circle cx="165" cy="84" r="3" style="--i:0"/><circle cx="128" cy="66" r="3" style="--i:1"/><circle cx="95" cy="82" r="3" style="--i:2"/><circle cx="82" cy="118" r="3" style="--i:3"/><circle cx="86" cy="158" r="3" style="--i:4"/><circle cx="106" cy="191" r="3" style="--i:5"/><circle cx="148" cy="205" r="3" style="--i:6"/><circle cx="182" cy="205" r="3" style="--i:7"/><circle cx="224" cy="191" r="3" style="--i:8"/><circle cx="244" cy="158" r="3" style="--i:9"/><circle cx="248" cy="118" r="3" style="--i:10"/><circle cx="235" cy="82" r="3" style="--i:11"/><circle cx="202" cy="66" r="3" style="--i:12"/></g></svg><span class="aim" aria-hidden="true"><i></i><i></i><i></i><i></i></span><i class="sweep" aria-hidden="true"></i><p class="found"><b>Apple</b> about 182 g</p></div>
+              <button type="button" class="app-btn" data-do="read">Read the nutrition values</button>
+              <div class="facts"><p class="facts-h"><b>Apple, raw, with skin</b><span>1 medium (182 g)</span></p>
+                <dl><div class="kcal"><dt>Calories</dt><dd data-f="kcal"></dd></div><div><dt>Carbs</dt><dd data-f="c"></dd></div><div><dt>Protein</dt><dd data-f="p"></dd></div><div><dt>Fat</dt><dd data-f="f"></dd></div><div><dt>Fiber</dt><dd data-f="fib"></dd></div><div><dt>Sugar</dt><dd data-f="sug"></dd></div></dl>
+                <p class="src">Values from USDA FoodData Central</p></div>
+              <div class="sheet-go"><button type="button" class="app-btn" data-do="add" disabled>Log it</button><button type="button" class="app-btn plain" data-do="close">Cancel</button></div>
+            </div></div><div class="view" id="ff-coach" role="tabpanel" aria-labelledby="ff-t-coach" inert><p class="v-title">FitCoach</p><div class="chat"><p class="me" data-q-out>Am I getting enough protein?</p><p class="ai" data-a-out>Not yet. You've had 69 of 175 g today. A chicken and lentil bowl would add about 50 g.</p></div>
+              <div class="chips"><button type="button" data-ask="0">Enough protein?</button><button type="button" data-ask="1">How was my week?</button><button type="button" data-ask="2">What's for dinner?</button></div></div><div class="view" id="ff-stats" role="tabpanel" aria-labelledby="ff-t-stats" inert><p class="v-title">Analytics</p><div class="c avg"><p>Daily average, last 6 days</p><b><span data-up="1932">1,932</span> kcal</b></div>
+              <div class="c"><p class="chart-t">Calories, with today last</p><ol class="chart" style="--goal:0.833"><li><i style="--v:0.771;--d:0ms"></i>F</li><li><i style="--v:0.875;--d:60ms"></i>S</li><li><i style="--v:0.800;--d:120ms"></i>S</li><li><i style="--v:0.742;--d:180ms"></i>M</li><li><i style="--v:0.854;--d:240ms"></i>T</li><li><i style="--v:0.787;--d:300ms"></i>W</li><li><i style="--v:0.412;--d:360ms"></i>T</li></ol></div><div class="c split"><p class="chart-t">Macro split, last 6 days</p><i style="--s:32"></i><i style="--s:48"></i><i style="--s:20"></i><dl><div><dt>Protein</dt><dd>32%</dd></div><div><dt>Carbs</dt><dd>48%</dd></div><div><dt>Fat</dt><dd>20%</dd></div></dl></div></div></div><div class="nav-x" aria-hidden="true"><span data-go="home" class="is-on"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg></span><span data-go="log"><svg viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg></span><span data-go="coach"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg></span><span data-go="stats"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 3 6-7"/></svg></span></div></div></div>
+        <div class="work-copy">
+          <h2 id="try-title">Try it</h2><p>This phone runs the app's four screens with sample data. Scan the apple and log it, watch the day add up, or ask the coach a question.</p>
+          <div class="tabs-x" role="tablist" aria-label="FitandFine screens"><button type="button" role="tab" id="ff-t-home" aria-controls="ff-home" aria-selected="true" data-go="home"><b>Dashboard</b><span>Calories, macros, streak</span></button><button type="button" role="tab" id="ff-t-log" aria-controls="ff-log" aria-selected="false" tabindex="-1" data-go="log"><b>Food log</b><span>Scan food, log by meal</span></button><button type="button" role="tab" id="ff-t-coach" aria-controls="ff-coach" aria-selected="false" tabindex="-1" data-go="coach"><b>FitCoach</b><span>Four AI features on Gemini</span></button><button type="button" role="tab" id="ff-t-stats" aria-controls="ff-stats" aria-selected="false" tabindex="-1" data-go="stats"><b>Analytics</b><span>Trend and macro split</span></button></div>
+          <p class="note">The apple scan is a demo with USDA's values for one medium apple. The app itself reads labels and barcodes.</p>
+          <p class="sr-only" role="status"></p>
+        </div>
+      </article>
+    </div></div>
+  </section>
+  <div class="cs-body wrap">
+    <section class="cs-sec" aria-labelledby="why">
+      <h2 id="why">The problem</h2>
+      <div class="cs-sec-body"><div class="cs-prose"><p>Most nutrition apps are good at recording what you ate. They're less useful when your routine changes, when the first calorie estimate turns out to be wrong, or when logging takes so long that you stop.</p><p>I wanted logging to stay fast and the log to be good for something. FitandFine reads labels and barcodes, pulls steps, active calories and sleep from Apple Health, and compares your plan with what actually happened. When it thinks your target should move, it explains why and waits for you to agree.</p></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <div class="cs-sec-body"><figure class="circuit"><ol class="wiring"><li><div class="chip"><b>iPhone app</b><span>SwiftUI. Scans barcodes and photographs labels.</span></div></li><li><div class="chip"><b>FastAPI backend</b><span>Looks up barcodes and queues the slow work.</span></div></li><li><div class="chip"><b>Celery and Gemini</b><span>A worker sends the label photo to Gemini, which returns the fields and one confidence score.</span></div></li><li><div class="chip"><b>Review step</b><span>A score of 90 or more logs as read. Below that, you check the fields first.</span></div></li><li><div class="chip out"><b>PostgreSQL</b><span>Your log, weight and goals, with Redis caching repeat lookups.</span></div></li></ol><figcaption>A label photo on its way to your food log.</figcaption></figure><div class="cs-decide"><div><h3>Make the common action fast</h3><p>A barcode scan returns a food card in under 500 ms, matched against more than 50,000 USDA foods. Redis caches repeat lookups, and SwiftData keeps foods you've logged before available offline.</p></div><div><h3>Ask before changing anything</h3><p>The AI features can read a label, explain a weekly pattern, suggest a meal or propose a new calorie target. None of them changes a goal until you confirm it.</p></div><div><h3>Keep slow work off the request</h3><p>Label reading and the weekly review run in Celery workers, so the app never waits on a model call to draw a screen.</p></div><div><h3>Fit the target to what happens</h3><p>The calorie target is refit against your weight trend and activity instead of staying at the formula it started from.</p></div></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="ai">
+      <h2 id="ai">Four AI features, each with one job</h2>
+      <div class="cs-sec-body"><div class="cs-decide"><div><h3>Label reader</h3><p>Gemini reads the label photo and returns the nutrition fields with one confidence score. A low score asks you to check the numbers.</p></div><div><h3>Diet analysis</h3><p>Reads a seven-day summary of your logs, weight direction and goals, then lists adherence patterns, macro gaps and meal-timing issues, most important first.</p></div><div><h3>Meal suggestions</h3><p>Uses your remaining macros, restrictions, allergies and budget to suggest meals that fit what's left of your day.</p></div><div><h3>Progress check</h3><p>Compares four weeks of weight and calorie adherence and tries to tell an inconsistent month from a real plateau before it proposes a change.</p></div></div><p class="note">Each feature has its own context and its own output format, so I can test each one on its own.</p></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <div class="cs-sec-body"><dl class="cs-stats"><div><dt>from barcode to food card</dt><dd>&lt;500 ms</dd></div><div><dt>USDA foods to match against</dt><dd>50,000+</dd></div><div><dt>of label fields read correctly</dt><dd>&gt;85%</dd></div><div><dt>AI features built on Gemini</dt><dd>4</dd></div></dl><p class="note">The first three are from my own testing.</p></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="photos">
+      <h2 id="photos">Screenshots</h2>
+      <div class="cs-sec-body"><div class="cs-photos phones"><figure style="--r:0.431"><img src="assets/img/case/fitandfine-foodlog.jpg" width="440" height="1022" loading="lazy" alt="FitandFine food log with breakfast, lunch, dinner and snack, each with its calories"><figcaption>The food log, grouped by meal</figcaption></figure><figure style="--r:0.431"><img src="assets/img/case/fitandfine-coach.jpg" width="440" height="1022" loading="lazy" alt="FitCoach answering a question about protein with numbers from the user's logs"><figcaption>The coach, answering from your own logs</figcaption></figure><figure style="--r:0.431"><img src="assets/img/case/fitandfine-analytics.jpg" width="440" height="1022" loading="lazy" alt="FitandFine analytics with 30-day averages, a calorie trend chart and a macro split chart"><figcaption>Averages, calorie trend and macro split</figcaption></figure></div><p class="note">Simulator screenshots with sample data.</p></div>
+    </section>
+    <section class="cs-sec" aria-labelledby="learned">
+      <h2 id="learned">What I learned</h2>
+      <div class="cs-sec-body"><div class="cs-prose"><p>The prompts mattered less than the plumbing around them: confidence thresholds, review states, streaming responses, background jobs and asking before acting.</p><p>Four narrow features worked better than one general prompt. Reading a label, reviewing a week, suggesting a meal and spotting a plateau need different context and different output rules, and separate schemas let me test each one.</p><p>Next on the list: meal planning, estimating food from a photo, an Apple Watch companion and faster logging from the Home Screen.</p></div></div>
+    </section>
   </div>
-
-  <section class="next-project">
+  <section class="cs-next" aria-labelledby="next-title">
     <div class="wrap">
-      <a href="FitForm.html">
-        <span>Next project</span>
-        <span class="next-title">FitForm <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </a>
+      <div><h2 id="next-title">Next: FitForm</h2><p>A rep counts only after the full range.</p><a class="btn" href="FitForm.html">See FitForm</a></div>
+      <a class="cs-next-art" href="FitForm.html" tabindex="-1" aria-hidden="true"><svg class="art figure" viewBox="-7 -28.7 26.8 36.3" aria-hidden="true" focusable="false"><ellipse class="shadow" cx="2.44" cy="0.14" rx="5.15" ry="2.73"/><g class="ply"><path class="f" d="M-4.26 -0.76V0.1A4.78 2.54 0 0 0 5.31 0.1V-0.76Z"/><path class="s" d="M2.91 1.43V2.29A4.78 2.54 0 0 0 5.31 0.1V-0.76Z"/><ellipse class="t" cx="0.52" cy="-0.76" rx="4.78" ry="2.54"/></g><g data-part="figure"><g class="wood far"><path class="rf" stroke-width="1.93" d="M0.75 -19.1L0.14 -14.68"/><path class="rs" stroke-width="0.66" d="M1.38 -19.01L0.77 -14.6"/></g><g class="wood far"><path class="rf" stroke-width="1.69" d="M0.14 -14.68L0.23 -10.45"/><path class="rs" stroke-width="0.58" d="M0.7 -14.7L0.79 -10.47"/></g><circle class="joint" cx="0.14" cy="-14.68" r="0.78"/><g class="wood far"><path class="rf" stroke-width="2.48" d="M0.31 -11.87L0.79 -7.16"/><path class="rs" stroke-width="0.84" d="M1.13 -11.96L1.6 -7.24"/></g><g class="wood far"><path class="rf" stroke-width="2.02" d="M0.79 -7.16L0.52 -2.84"/><path class="rs" stroke-width="0.69" d="M1.45 -7.12L1.19 -2.79"/></g><g class="wood far"><path class="rf" stroke-width="1.56" d="M0.18 -2.35L2.79 -1.88"/><path class="rs" stroke-width="0.53" d="M0.08 -1.84L2.69 -1.37"/></g><circle class="joint" cx="0.79" cy="-7.16" r="0.87"/><g class="wood mid"><path class="rf" stroke-width="3.86" d="M0 -11.52L0 -12.05"/><path class="rs" stroke-width="1.31" d="M1.28 -11.52L1.28 -12.05"/></g><circle class="joint" cx="0" cy="-13.75" r="1.38"/><g class="wood mid"><path class="rf" stroke-width="5.06" d="M0 -15.45L0 -17.29"/><path class="rs" stroke-width="1.72" d="M1.67 -15.45L1.67 -17.29"/></g><g class="wood far"><path class="rf" stroke-width="1.38" d="M0 -17.94L0.43 -21.45"/><path class="rs" stroke-width="0.47" d="M0.45 -17.89L0.89 -21.4"/></g><g class="wood"><path class="rf" stroke-width="3.68" d="M0.43 -21.22L0.65 -22.12"/><path class="rs" stroke-width="1.25" d="M1.62 -20.93L1.83 -21.83"/></g><g class="wood"><path class="rf" stroke-width="2.48" d="M-0.31 -10.91L-0.26 -5.54"/><path class="rs" stroke-width="0.84" d="M0.51 -10.91L0.56 -5.55"/></g><g class="wood"><path class="rf" stroke-width="2.02" d="M-0.26 -5.54L-0.52 -1.22"/><path class="rs" stroke-width="0.69" d="M0.4 -5.5L0.14 -1.18"/></g><g class="wood"><path class="rf" stroke-width="1.56" d="M-0.87 -0.74L1.74 -0.26"/><path class="rs" stroke-width="0.53" d="M-0.96 -0.23L1.64 0.24"/></g><circle class="joint" cx="-0.26" cy="-5.54" r="0.87"/><g transform="matrix(0.8699 0.1587 0 0.7802 0.41 -10.73)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -0.13 -9.9)"><circle class="dk-s" r="1.75"/></g><g class="wood"><path class="rf" stroke-width="1.93" d="M-0.75 -16.79L-1.36 -12.38"/><path class="rs" stroke-width="0.66" d="M-0.12 -16.71L-0.73 -12.29"/></g><g class="wood"><path class="rf" stroke-width="1.69" d="M-1.36 -12.38L-1.27 -8.15"/><path class="rs" stroke-width="0.58" d="M-0.8 -12.39L-0.71 -8.16"/></g><circle class="joint" cx="-1.36" cy="-12.38" r="0.78"/><circle class="joint" cx="-0.75" cy="-16.79" r="1.06"/><g transform="matrix(0.8699 0.1587 0 0.7802 -1.15 -8.33)"><circle class="dk-s" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="steel" r=".5"/></g><path class="pose-line" d="M-1.14 -16.19L-1.75 -11.78L-1.66 -7.55"/><circle class="pose-dot" cx="-1.14" cy="-16.19" r="0.57"/><circle class="pose-dot" cx="-1.75" cy="-11.78" r="0.57"/><circle class="pose-dot" cx="-1.66" cy="-7.55" r="0.57"/><circle class="pose-dot" cx="-0.91" cy="-9.99" r="0.39"/><circle class="pose-dot" cx="-0.65" cy="-4.94" r="0.39"/><circle class="pose-dot" cx="-0.91" cy="-0.62" r="0.39"/></g><path class="shadow" d="M6.66 1.73L14.49 3.16L16.83 3.15L15.93 4.54L13.59 4.54L5.76 3.11Z"/><g class="black"><path class="t" d="M6.66 -4.04L14.49 -2.61L13.59 -1.23L5.76 -2.66Z"/><path class="f" d="M5.76 -2.66L13.59 -1.23L13.59 4.54L5.76 3.11Z"/><path class="s" d="M13.59 -1.23L14.49 -2.61L14.49 3.16L13.59 4.54Z"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 5.76 -2.66)"><rect class="lcd-glass" x="0.7" y="0.7" width="7.6" height="6" rx="0.4"/><text class="lcd-text" x="1.5" y="2.6" font-size="1.7">Reps</text><text class="lcd-text b reps" x="1.4" y="6" font-size="3.6">0</text></g></svg></a>
     </div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Image preview">
-  <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img src="" alt="">
-</dialog>
-<script src="assets/js/main.js?v=20261208a" defer></script>
+<footer class="foot"><div class="wrap"><svg class="monogram" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></svg><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>
+<script type="module" src="assets/js/main.js?v=20261209f"></script>
+<script type="module" src="assets/js/demos.js?v=20261209f"></script>
 </body>
 </html>

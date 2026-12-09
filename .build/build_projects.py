@@ -1,280 +1,201 @@
 #!/usr/bin/env python3
-"""Generate the six case-study pages from one template. Run: python3 .build/build_projects.py"""
+"""Render the six case studies, the 404 page and thanks.html.
+Run after the homepage: node .build/bench.mjs && python3 .build/build_index.py && python3 .build/build_projects.py"""
 import pathlib, sys
-
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-from build_index import V, SITE, mobile_links  # shared with the homepage
+import parts
+from brand import icon
+from projects_data import PAGES
 
-sprite = (HERE / "sprite.html").read_text(encoding="utf-8")
+MODULES = ["demos", "iso", "main", "models", "pose-demo", "rules"]
+BY_MODEL = {m[0]: m for m in parts.MODELS}  # name, page, label, placard, link text
 
-HEAD = """<!DOCTYPE html>
-<html lang="en" class="no-js">
+
+def page(title, desc, body, file="", og="", robots=False, root="", demos=False):
+    """Everything outside <main>: head, header and footer."""
+    meta = ['<meta name="robots" content="noindex">'] if robots else [
+        '<link rel="canonical" href="%s%s">' % (parts.SITE, file),
+        '<meta property="og:type" content="article">', '<meta property="og:site_name" content="Aditya Sidham">',
+        '<meta property="og:title" content="%s | Aditya Sidham">' % title, '<meta property="og:description" content="%s">' % desc,
+        '<meta property="og:url" content="%s%s">' % (parts.SITE, file), '<meta property="og:image" content="%sassets/img/og/og-%s.jpg">' % (parts.SITE, og),
+        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
+    scripts = ['<script type="module" src="%sassets/js/main.js?v=%s"></script>' % (root, parts.V)]
+    if demos:
+        meta += [parts.imports(MODULES), '<link rel="modulepreload" href="/assets/js/iso.js?v=%s">' % parts.V, '<link rel="modulepreload" href="/assets/js/models.js?v=%s">' % parts.V]
+        scripts.append('<script type="module" src="assets/js/demos.js?v=%s"></script>' % parts.V)
+    out = """<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | Aditya Sidham</title>
-  <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#0D1424">
-  <link rel="canonical" href="{site}{name}">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Aditya Sidham">
-  <meta property="og:title" content="{title} | Aditya Sidham">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="{site}{name}">
-  <meta property="og:image" content="{site}{og}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{site}{og}">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v={v}">
-  <script>document.documentElement.className = 'js';</script>
+  <title>%s | Aditya Sidham</title>
+  <meta name="description" content="%s">
+  %s
+%s
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-{sprite}
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Aditya Sidham, home"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#work" class="is-active">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    {mobile}
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <div class="p-hero-media" aria-hidden="true"><img src="assets/img/web/{atmo}" alt="" width="1920" height="1072" fetchpriority="high"></div>
-    <div class="wrap">
-      <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
-      <p class="p-kicker">{kicker}</p>
-      <h1 class="p-title" id="p-title">{title_html}</h1>
-      <p class="p-lede">{lede}</p>
-      <dl class="meta-grid">
-        <div><dt>Category</dt><dd>{category}</dd></div>
-        <div><dt>Stack</dt><dd>{stack}</dd></div>
-        <div><dt>Timeline</dt><dd>{when}</dd></div>
-        <div><dt>Recognition</dt><dd>{recognition}</dd></div>
-      </dl>
-      <figure class="p-cover{cover_class}">{cover_inner}</figure>
-    </div>
-  </section>
-
-  <div class="wrap p-body">
-    <aside class="p-side">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#how">How it works</a></li>
-        {toc_extra}
-        {toc_learned}
-        <li><a href="#gallery">Gallery</a></li>
-      </ol>
-    </aside>
-    <div class="p-main">
-      <section id="overview" data-reveal>
-        <h2>Overview</h2>
-        <div class="prose">{overview}</div>
-      </section>
-      <section id="how" data-reveal>
-        <h2>How it works</h2>
-        <ul class="bullets">{how}</ul>
-      </section>
-      {extra_sections}
-      {learned}
-      <section id="gallery" data-reveal>
-        <h2>Gallery</h2>
-        <div class="gallery">{gallery}</div>
-      </section>
-    </div>
-  </div>
-
-  <section class="next-project">
-    <div class="wrap">
-      <a href="{next_href}">
-        <span>Next project</span>
-        <span class="next-title">{next_title} <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </a>
-    </div>
-  </section>
+<body class="case">
+%s
+<main id="main">
+%s
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Image preview">
-  <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img src="" alt="">
-</dialog>
-<script src="assets/js/main.js?v={v}" defer></script>
+%s
+%s
 </body>
 </html>
-"""
+""" % (title, desc, "\n  ".join(meta), parts.head(fly=False, root=root), parts.header(root + "index.html" if not root else root), body, parts.FOOTER, "\n".join(scripts))
+    if root:  # a 404 can be served from any path, so every local link starts at the root
+        out = out.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('href="/index.html', 'href="/')
+    assert "—" not in out, title
+    return out
 
 
-def fig(src, alt, caption="", cls=""):
-    c = f' class="{cls}"' if cls else ""
-    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
-    return f'<figure{c}><img src="{src}" alt="{alt}" loading="lazy">{cap}</figure>'
+def chip(name, detail, out=False):
+    return '<div class="chip%s"><b>%s</b><span>%s</span></div>' % (" out" if out else "", name, detail)
 
 
-def stats(items):
-    cells = "".join(f'<div class="stat"><div class="num">{n}</div><div class="lbl">{l}</div></div>' for n, l in items)
-    return f'<section id="impact" data-reveal><h2>Results</h2><div class="stat-row">{cells}</div></section>'
+def circuit(flow, caption):
+    """The system as chips on a circuit board, wired left to right. A list in the flow is a fork."""
+    items = []
+    for i, n in enumerate(flow):
+        last = i == len(flow) - 1
+        if isinstance(n, list):
+            items.append('<li class="fork"><ol>%s</ol></li>' % "".join('<li class="branch">%s</li>' % chip(*b, out=last) for b in n))
+        else:
+            items.append('<li>%s</li>' % chip(*n, out=last))
+    return '<figure class="circuit"><ol class="wiring">%s</ol><figcaption>%s</figcaption></figure>' % ("".join(items), caption)
 
 
-def learned(title, paras):
-    body = "".join(f"<p>{p}</p>" for p in paras)
-    return f'<section id="learned" data-reveal><h2>{title}</h2><div class="prose">{body}</div></section>'
-
-
-from projects_data import P
-
-# ---- per-project galleries, stats and reflections ----
-P["FitandFine.html"]["extra_sections"] = (
-    '<section id="agents" data-reveal><h2 class="display">The four AI features</h2>'
-    '<ul class="bullets">'
-    '<li><strong>Food Parser.</strong> Gemini reads the label photo and returns structured nutrition data with one confidence score. When the score is low, the app asks you to check the numbers.</li>'
-    '<li><strong>Diet Analysis.</strong> Reads a seven-day summary of logs, weight direction and goal settings, then reports adherence patterns, macro imbalances and meal-timing issues in priority order.</li>'
-    '<li><strong>Recommendation.</strong> Uses remaining macros, dietary restrictions, allergies and budget to suggest realistic meals rather than a generic food list.</li>'
-    '<li><strong>Progress Evaluator.</strong> Compares four weeks of weight and calorie adherence and tries to tell a consistency problem apart from a genuine plateau before proposing a change.</li>'
-    '</ul>'
-    '<div class="prose" style="margin-top:20px"><p>Each feature has its own context and its own output format, which makes every result easy to check on its own.</p></div>'
-    '</section>'
-    + stats([("&lt;500ms", "barcode to food card"), ("50,000+", "USDA food records"), ("&gt;85%", "label-field accuracy in testing"), ("4", "AI features built on Gemini")])
-)
-P["FitandFine.html"]["learned"] = learned("What I learned", [
-    "Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.",
-    "Four narrow features beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.",
-    "Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.",
-])
-P["FitandFine.html"]["gallery"] = "".join([
-    fig("assets/img/web/fitandfine-dashboard.jpg", "FitandFine dashboard with calorie ring, macro bars and streak tracker", "Dashboard: calories, macros, streak", "is-phone"),
-    fig("assets/img/web/fitandfine-foodlog.jpg", "FitandFine food log grouped into breakfast, lunch, dinner and snack", "Food log by meal, with macro chips", "is-phone"),
-    fig("assets/img/web/fitandfine-coach.jpg", "FitCoach answering a question about protein using the user's own logs", "FitCoach, grounded in your own logs", "is-phone"),
-    fig("assets/img/web/fitandfine-analytics.jpg", "FitandFine analytics with 30-day averages, calorie trend and macro split", "Analytics: trend and macro split", "is-phone"),
-])
-
-P["FitForm.html"]["extra_sections"] = stats([("33", "body landmarks per frame"), ("25 FPS", "on a laptop CPU"), ("−30%", "false rep counts across 120 annotated clips")])
-P["FitForm.html"]["learned"] = learned("What I learned", [
-    "FitForm changed how I think about applied computer vision. <strong>Detection alone was not the product.</strong> The useful part was translating landmarks into feedback a person can act on in the middle of a movement.",
-    "It also taught me that thresholds are a design decision, not a constant. Too strict and honest reps go uncounted; too loose and the counter stops meaning anything.",
-])
-P["FitForm.html"]["gallery"] = "".join([
-    fig("assets/img/web/fitform-cover.jpg", "Overhead press with skeleton overlay and rep counters", "Overhead press, both arms tracked"),
-    fig("assets/img/web/fitform-2.jpg", "Flow diagram of the FitForm pipeline from camera feed to rep estimation", "Pipeline: feed to estimation", "is-contain"),
-    fig("assets/img/web/fitform-3.jpg", "Bicep curl start position with counters reading 4 up and 1 down", "Curl start, arms down"),
-    fig("assets/img/web/fitform-4.jpg", "Shoulder press at the top of the rep with stage readouts", "Shoulder press, rep counted"),
-    fig("assets/img/web/fitform-5.jpg", "Squat at full depth with the squat counter reading 5 down", "Squat depth, 5 down"),
-])
-
-P["ChatDB.html"]["extra_sections"] = stats([("~60%", "faster query construction"), ("92%", "correct on 150 labeled test questions"), ("12", "regressions caught before release")])
-P["ChatDB.html"]["learned"] = learned("What I learned", [
-    "Language models need structure to be trustworthy near a database. <strong>Real schema context and dialect-specific instructions</strong> did more for output quality than any amount of prompt polish.",
-    "Leading the team taught me to split an ambiguous brief into reviewable pieces.",
-])
-P["ChatDB.html"]["gallery"] = "".join([
-    fig("assets/img/web/chatdb-cover.svg?v=20261012", "Drawing of the Chat-DB idea: an English question above the generated SQL", "Illustration, not a screenshot", "is-wide"),
-])
-
-P["FireandSmokeDetectionPage.html"]["extra_sections"] = stats([("3", "alert paths: local, GSM, Wi-Fi"), ("4", "person team, led from build to demo"), ("Finalist", "CIIA exhibition")])
-P["FireandSmokeDetectionPage.html"]["learned"] = learned("What I learned", [
-    "<strong>A safety system cannot assume one network path will always be available</strong>, which is why GSM and Wi-Fi fire in parallel rather than as a fallback chain.",
-    "Leading four people through a build and a live demo also taught me to design for the worst demo conditions, not the best ones.",
-])
-P["FireandSmokeDetectionPage.html"]["gallery"] = "".join([
-    fig("assets/img/web/fire-smoke-1.jpg", "Aditya at the SafeSense booth with the model home", "At the CIIA booth", "is-tall"),
-    fig("assets/img/web/fire-smoke-2.jpg", "SafeSense scale model home with sensor zones", "Scale model home"),
-    fig("assets/img/web/fire-smoke-team.jpg", "The SafeSense team at the CIIA exhibition", "The team at CIIA", "is-tall"),
-    fig("assets/img/web/ciia.jpg", "CIIA exhibition logo", "", "is-contain"),
-])
-
-P["FaceandHanddetection.html"]["extra_sections"] = stats([("21", "hand landmarks tracked"), ("1-5", "LEDs driven by finger count"), ("Real time", "vision to actuation")])
-P["FaceandHanddetection.html"]["learned"] = None
-P["FaceandHanddetection.html"]["toc_extra"] = '<li><a href="#impact">Results</a></li>'
-P["FaceandHanddetection.html"]["gallery"] = "".join([
-    fig("assets/img/web/face-hand-cover.jpg", "Live detection output with hand landmarks and a face box", "Live detection"),
-    fig("assets/img/web/face-hand-diagram.jpg", "Block diagram of the vision-to-Arduino pipeline", "Block diagram", "is-contain"),
-    fig("assets/img/web/face-hand-arduino.jpg", "Arduino UNO and LED breadboard wiring", "Arduino wiring", "is-contain"),
-])
-
-P["RoboticArm.html"]["extra_sections"] = stats([("3", "axes plus a controlled gripper"), ("2018", "SP Robotics Maker of the Month"), ("Gyroscope", "hand-gesture input")])
-P["RoboticArm.html"]["learned"] = None
-P["RoboticArm.html"]["toc_extra"] = '<li><a href="#impact">Results</a></li>'
-P["RoboticArm.html"]["gallery"] = "".join([
-    fig("assets/img/web/robotic-arm-cover.jpg", "The servo-driven robotic arm", "The arm", "is-contain"),
-    fig("assets/img/web/sp-robotics.jpg", "SP Robotic Works logo", "Maker of the Month, Sep 2018", "is-contain"),
-])
-
-
-# ---- render ----
-# One Runway still per project, in the hero's night world (header backdrop only;
-# the real screenshots and photos below stay untouched).
-ATMO = {
-    "FitandFine.html": "atmo-fitandfine.jpg", "FitForm.html": "atmo-fitform.jpg",
-    "ChatDB.html": "atmo-chatdb.jpg", "FireandSmokeDetectionPage.html": "atmo-safesense.jpg",
-    "FaceandHanddetection.html": "atmo-facehand.jpg", "RoboticArm.html": "atmo-roboticarm.jpg",
-}
-
-SHOTS = ("dashboard", "foodlog", "coach", "analytics")
-SHOT_ALT = {
-    "dashboard": "FitandFine dashboard with calorie ring and macro bars",
-    "foodlog": "FitandFine food log grouped by meal",
-    "coach": "FitCoach answering a question from the user's own logs",
-    "analytics": "FitandFine analytics with calorie trend and macro split",
-}
-CLUSTER = ("".join(f'<img src="assets/img/web/fitandfine-{k}.jpg" alt="" width="440" height="1022" fetchpriority="high">' for k in SHOTS)
-           + '<span class="sr-only">Four FitandFine screens: ' + ", ".join(SHOT_ALT[k] for k in SHOTS) + '</span>')
-
-for name, d in P.items():
-    d = dict(d)
-    if name == "FitandFine.html":
-        d["cover_class"] = " is-shots"
-        d["cover_inner"] = CLUSTER
+def demo(d):
+    """The same working model as on the homepage: software on the cutting mat, hardware on the pegboard."""
+    kind, text = d["demo"], '<p>%s</p>' % d["try_text"]
+    head = '<h2 id="try-title">Try it</h2>'
+    if kind in ("house", "hand", "arm"):
+        return """<section class="band peg cs-try" id="try" aria-labelledby="try-title">
+    <div class="wrap cs-peg">
+      <div class="cs-peg-copy">%s%s</div>
+      %s
+    </div>
+  </section>""" % (head, text, parts.tray(kind))
+    if kind == "phone":
+        inner = """<article class="work flag" data-demo="phone">
+        %s
+        <div class="work-copy">
+          %s%s
+          %s
+          <p class="note">%s</p>
+          <p class="sr-only" role="status"></p>
+        </div>
+      </article>""" % (parts.PHONE, head, text, parts.PHONE_TABS, d["try_note"])
+    elif kind == "reps":
+        inner = """<article class="work work-b">
+        <div class="work-copy">%s%s
+          <a class="try-cam" href="#fitform-demo" data-cam>%s<span><b>Try it with your camera</b><small>Runs on your device. Nothing is uploaded or saved.</small></span></a>
+        </div>
+        %s
+      </article>""" % (head, text, icon("camera"), parts.REPS)
     else:
-        d["cover_inner"] = f'<img src="{d["cover"]}" alt="{d["cover_alt"]}" width="1400" height="788" fetchpriority="high">'
-    d["learned"] = d.get("learned") or ""
-    d["toc_learned"] = '<li><a href="#learned">What I learned</a></li>' if d["learned"] else ""
-    d["og"] = "assets/img/og/og-" + ATMO[name][len("atmo-"):]  # social card, see .build/cards.py
-    out = HEAD.format(sprite=sprite, site=SITE, name=name, v=V, atmo=ATMO[name], mobile=mobile_links("index.html"), **d)
-    assert "—" not in out, name
-    (ROOT / name).write_text(out, encoding="utf-8")
-    print("wrote", name, len(out))
+        inner = """<article class="work work-c">
+        <div class="work-copy"><div>%s%s</div></div>
+        %s
+      </article>""" % (head, text, parts.query())
+    return """<section class="mat-table cs-try" id="try" aria-labelledby="try-title">
+    <div class="mat"><div class="wrap">
+      %s
+    </div></div>
+  </section>""" % inner
+
+
+def prose(paras):
+    return "".join("<p>%s</p>" % p for p in paras)
+
+
+def section(sid, title, inner, cls=""):
+    return """<section class="cs-sec%s" aria-labelledby="%s">
+      <h2 id="%s">%s</h2>
+      <div class="cs-sec-body">%s</div>
+    </section>""" % (" " + cls if cls else "", sid, sid, title, inner)
+
+
+def case(d, nxt):
+    facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in d["facts"])
+    go = []
+    if d["demo"] == "reps":
+        go.append('<a class="btn" href="#fitform-demo" data-cam>%s<span>Try it with your camera</span></a>' % icon("camera"))
+        go.append('<a class="btn quiet" href="#try">Use the drag demo</a>')
+    else:
+        go.append('<a class="btn" href="#try">Try the demo</a>')
+    if d.get("code"):
+        go.append('<a class="btn quiet" href="%s">%s<span>View the code</span></a>' % (d["code"], icon("code")))
+    body = ["""  <section class="cs-hero" aria-labelledby="cs-title">
+    <div class="wrap">
+      <div class="cs-intro">
+        <p class="crumb"><a href="index.html#work">All work</a></p>
+        <h1 id="cs-title">%s</h1>
+        <p class="cs-lede">%s</p>
+      </div>
+      <div class="cs-card">
+        <dl class="cs-facts">%s</dl>
+        <p class="cs-go">%s</p>
+      </div>
+    </div>
+  </section>""" % (d["h1"], d["lede"], facts, " ".join(go)), "  " + demo(d)]
+
+    s = [section("why", d["why_title"], '<div class="cs-prose">%s</div>' % prose(d["why"])),
+         section("how", "How it works", circuit(d["flow"], d["flow_caption"]) + '<div class="cs-decide">%s</div>' % "".join(
+             "<div><h3>%s</h3><p>%s</p></div>" % x for x in d["decisions"]), "wide")]
+    if d.get("extra"):
+        t, items, after = d["extra"]
+        s.append(section("ai", t, '<div class="cs-decide">%s</div><p class="note">%s</p>' % ("".join("<div><h3>%s</h3><p>%s</p></div>" % x for x in items), after), "wide"))
+    if d.get("stats"):
+        cells = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (l, n) for n, l in d["stats"])
+        note = '<p class="note">%s</p>' % d["stats_note"] if d.get("stats_note") else ""
+        s.append(section("results", "Results", '<dl class="cs-stats">%s</dl>%s' % (cells, note), "wide"))
+    figs = "".join('<figure style="--r:%.3f"><img src="assets/img/case/%s" width="%d" height="%d" loading="lazy" alt="%s"><figcaption>%s</figcaption></figure>'
+                   % (w / h, src, w, h, alt, cap) for src, w, h, alt, cap in d["photos"])
+    note = '<p class="note">%s</p>' % d["photos_note"] if d.get("photos_note") else ""
+    s.append(section("photos", d["photos_title"], '<div class="cs-photos %s">%s</div>%s' % (d.get("photos_class", ""), figs, note), "wide"))
+    if d.get("learned"):
+        s.append(section("learned", "What I learned", '<div class="cs-prose">%s</div>' % prose(d["learned"])))
+    body.append('  <div class="cs-body wrap">\n    %s\n  </div>' % "\n    ".join(s))
+
+    n, href, label, says, link = BY_MODEL[nxt["model"]]
+    body.append("""  <section class="cs-next" aria-labelledby="next-title">
+    <div class="wrap">
+      <div><h2 id="next-title">Next: %s</h2><p>%s</p><a class="btn" href="%s">%s</a></div>
+      <a class="cs-next-art" href="%s" tabindex="-1" aria-hidden="true">%s</a>
+    </div>
+  </section>""" % (nxt["title"], says.split(". ", 1)[1], href, link, href, parts.art(n)))
+    return page(d["title"], d["desc"], "\n".join(body), file=d["file"], og=d["og"], demos=True)
+
+
+def plain(h1, paras, links=""):
+    """A short page with no demos: the 404 and the thank-you page after a form posts without JS."""
+    return """  <section class="cs-hero cs-plain" aria-labelledby="cs-title">
+    <div class="wrap">
+      <div class="cs-intro">
+        <h1 id="cs-title">%s</h1>
+        %s
+        %s
+      </div>
+    </div>
+  </section>""" % (h1, prose(paras), links)
+
+
+def main():
+    for i, d in enumerate(PAGES):
+        out = case(d, PAGES[(i + 1) % len(PAGES)])
+        (ROOT / d["file"]).write_text(out, encoding="utf-8")
+        print("wrote", d["file"], len(out))
+    projects = '<ul class="cs-list">%s</ul><p class="cs-go"><a class="btn" href="/">Go to the homepage</a></p>' % "".join(
+        '<li><a href="/%s">%s</a> <span>%s</span></li>' % (m[1], m[2], m[3].split(". ", 1)[1]) for m in parts.MODELS)
+    (ROOT / "404.html").write_text(page("Page not found", "This page isn't here.", plain(
+        "This page isn't on the table", ["The link may be old, or the page has moved. These are the projects that are here:"], projects), robots=True, root="/"), encoding="utf-8")
+    (ROOT / "thanks.html").write_text(page("Message sent", "Your message was sent.", plain(
+        "Message sent", ["Thanks for writing. I'll reply by email."], '<p class="cs-go"><a class="btn" href="index.html">Back to the homepage</a></p>'), robots=True), encoding="utf-8")
+    print("wrote 404.html, thanks.html")
+
+
+if __name__ == "__main__":
+    main()

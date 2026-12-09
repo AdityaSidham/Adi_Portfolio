@@ -4,62 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Aditya Sidham</title>
+  <meta name="description" content="This page isn't here.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0D1424">
-  <link rel="icon" href="https://adityasidham.site/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <!-- Self-contained on purpose: a 404 can be served from any path, so it cannot rely on relative assets. -->
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      display: grid; place-items: center; padding: 24px;
-      background: #0D1424 url("https://adityasidham.site/assets/img/hero/hero-poster.jpg") 60% 50% / cover no-repeat;
-      color: #ECE9E1; font-family: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(9, 14, 26, .55), rgba(9, 14, 26, .9)); }
-    main { position: relative; width: min(36rem, 100%); text-align: center; }
-    .lock {
-      --c: #7C93FF; position: relative; width: 160px; height: 110px; margin: 0 auto 40px;
-      background:
-        linear-gradient(var(--c), var(--c)) top left / 22px 2px, linear-gradient(var(--c), var(--c)) top left / 2px 22px,
-        linear-gradient(var(--c), var(--c)) top right / 22px 2px, linear-gradient(var(--c), var(--c)) top right / 2px 22px,
-        linear-gradient(var(--c), var(--c)) bottom left / 22px 2px, linear-gradient(var(--c), var(--c)) bottom left / 2px 22px,
-        linear-gradient(var(--c), var(--c)) bottom right / 22px 2px, linear-gradient(var(--c), var(--c)) bottom right / 2px 22px;
-      background-repeat: no-repeat;
-    }
-    .chip {
-      position: absolute; left: 0; bottom: calc(100% + 8px); display: inline-flex; align-items: center; gap: 7px;
-      font: 500 .75rem/1 "Atkinson Hyperlegible Mono", ui-monospace, monospace; padding: 6px 9px; border-radius: 6px;
-      background: rgba(9, 14, 26, .7); border: 1px solid rgba(124, 147, 255, .35); white-space: nowrap;
-    }
-    .chip::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: #7C93FF; }
-    h1 { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 120%; font-weight: 800; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem); line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
-    p { margin: 18px auto 0; max-width: 34ch; color: #DCDFE8; }
-    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-    a.btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 10px;
-      background: #7C93FF; color: #0D1424; font-weight: 600; text-decoration: none; border: 1px solid transparent;
-      transition: background-color .25s cubic-bezier(.22, 1, .36, 1);
-    }
-    a.btn:hover { background: #A0B1FF; }
-    a.btn.ghost { background: rgba(13, 20, 36, .4); color: #ECE9E1; border-color: #5C6884; }
-    a.btn.ghost:hover { border-color: #7C93FF; }
-    a:focus-visible { outline: 2px solid #7C93FF; outline-offset: 3px; }
-  </style>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#E9EAF5">
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <link rel="preload" href="/assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261209f">
 </head>
-<body>
-  <main>
-    <div class="lock" aria-hidden="true"><span class="chip">page 0.00</span></div>
-    <h1>Nothing to detect here.</h1>
-    <p>This page doesn't exist or has moved. The work is still where it was.</p>
-    <div class="cta">
-      <a class="btn" href="https://adityasidham.site/#work">Back to the work</a>
-      <a class="btn ghost" href="https://adityasidham.site/#contact">Start a conversation</a>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="/" aria-label="Aditya Sidham, home"><svg class="monogram draw" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><defs><mask id="as-m-h"><path class="as-pen" pathLength="1" d="M241 885 518 474 609 700 640.3 778Q657.9 822 700 822H887A83.25 83.25 0 0 0 970.25 739A83.25 83.25 0 0 0 887 655.75H746.5A77.25 77.25 0 0 1 669.25 578.25A77.25 77.25 0 0 1 746.5 501H1065"/><path class="as-pen as-bar" pathLength="1" d="M335 730.5H628"/></mask><clipPath id="as-c-h"><path clip-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></clipPath><linearGradient id="as-g-h"><stop offset="0" stop-color="#FFB31F" stop-opacity="0"/><stop offset=".5" stop-color="#FFB31F"/><stop offset="1" stop-color="#FFB31F" stop-opacity="0"/></linearGradient></defs><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><path class="as-glow" fill-rule="evenodd" mask="url(#as-m-h)" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><g clip-path="url(#as-c-h)"><path class="as-sheen" fill="url(#as-g-h)" d="M0 440H170L60 900H-110Z"/></g></svg><span>Aditya Sidham</span></a>
+  <button class="lights" type="button" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="core" cx="12" cy="12" r="4.3"/><path d="M12 2.3v2.3M12 19.4v2.3M2.3 12h2.3M19.4 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.7 6.7 0 0 0 10 10z"/><circle cx="18.6" cy="4.6" r="1.25"/></svg><span class="sr-only">Switch to dark mode</span></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#recognition">Recognition</a><a href="/#contact">Contact</a><a href="/assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main id="main">
+  <section class="cs-hero cs-plain" aria-labelledby="cs-title">
+    <div class="wrap">
+      <div class="cs-intro">
+        <h1 id="cs-title">This page isn't on the table</h1>
+        <p>The link may be old, or the page has moved. These are the projects that are here:</p>
+        <ul class="cs-list"><li><a href="/FitandFine.html">FitandFine</a> <span>A label photo becomes a food entry you can check.</span></li><li><a href="/FitForm.html">FitForm</a> <span>A rep counts only after the full range.</span></li><li><a href="/ChatDB.html">Chat-DB</a> <span>Ask a database a question in plain English.</span></li><li><a href="/FireandSmokeDetectionPage.html">SafeSense</a> <span>A fire alarm that also texts you.</span></li><li><a href="/FaceandHanddetection.html">Face and Hand</a> <span>Raise a finger, light an LED.</span></li><li><a href="/RoboticArm.html">Robotic Arm</a> <span>It copies the tilt of your hand.</span></li></ul><p class="cs-go"><a class="btn" href="/">Go to the homepage</a></p>
+      </div>
     </div>
-  </main>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><svg class="monogram" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></svg><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>
+<script type="module" src="/assets/js/main.js?v=20261209f"></script>
 </body>
 </html>

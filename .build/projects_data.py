@@ -1,127 +1,194 @@
 # -*- coding: utf-8 -*-
-"""Case-study content. Imported by build_projects.py after its HEAD/template."""
+"""Case-study content, one dict per page, in the order the pages link to each other.
+flow: the system diagram, left to right. A list inside it is a fork: the branches run side by side.
+Numbers that only exist on the résumé carry a note that says where they came from."""
 
-P = {}
-
-P["FitandFine.html"] = dict(
-    title="FitandFine", og="assets/img/web/fitandfine-dashboard.jpg",
-    desc="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.",
-    kicker="Flagship. Applied AI and native iOS.",
-    title_html="FitandFine: nutrition tracking that adapts to the person using it.",
-    lede="A native iOS app that combines fast food logging, nutrition-label reading, Apple Health data and four AI features built on Gemini. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.",
-    category="Applied AI, native iOS, backend", stack="Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Gemini API, AWS",
-    when="Apr 2026 – now", recognition='<span class="pill">Solo build</span><br>Design, iOS, backend and AI layer',
-    cover="assets/img/web/fitandfine-dashboard.jpg", cover_alt="FitandFine dashboard: calorie ring, macro bars and the daily streak", cover_class=" is-phone",
-    overview="""<p>Most nutrition apps are good at recording what happened. They are less useful when a routine changes, the initial calorie estimate is wrong, or logging becomes too slow to keep up. <strong>I built FitandFine to close the gap between tracking and adaptation.</strong></p>
-<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, label reading, analytics and four AI features built on Gemini.</p>""",
-    how="""<li><strong>Make the frequent action fast.</strong> Barcode scanning returns a matching food card in under 500 ms against more than 50,000 USDA items. Redis caches repeat lookups; SwiftData keeps previously used foods available offline.</li>
-<li><strong>Ask before changing anything.</strong> The AI layer can parse a label, explain a weekly pattern, suggest a meal or propose a calorie change. It never moves a goal without confirmation.</li>
-<li><strong>Use personal context carefully.</strong> HealthKit supplies steps, active calories and sleep, which the analysis combines with food logs and weight trend rather than treating every day as identical.</li>
-<li><strong>Keep long work off the request path.</strong> Celery workers run label reading and the weekly analysis, so the interface never waits on an unpredictable model call.</li>
-<li><strong>Close the loop.</strong> The calorie target re-fits against observed weight trend and activity instead of staying fixed to the formula it started with.</li>""",
-    toc_extra='<li><a href="#agents">The four AI features</a></li><li><a href="#impact">Results</a></li>',
-    extra_sections=None,  # filled in build script
-    gallery=None,
-    next_href="FitForm.html", next_title="FitForm",
-)
-
-P["FitForm.html"] = dict(
-    title="FitForm", og="assets/img/web/fitform-cover.jpg",
-    desc="FitForm is a patent-pending computer-vision system that counts repetitions and checks exercise form in real time using MediaPipe and OpenCV.",
-    kicker="Computer vision. Patent application published.",
-    title_html="FitForm: a camera-based coach for exercise form.",
-    lede="Pose estimation that counts repetitions and evaluates form while a person trains. It started with a personal question: could the same computer-vision tools used for detection become useful feedback during an ordinary workout?",
-    category="Computer vision, health tech", stack="Python, MediaPipe, BlazePose, OpenCV, TensorFlow",
-    when="2024", recognition='<span class="pill">Patent application</span><br>No. 202421099595, published 17 Jan 2025, co-applicant',
-    cover="assets/img/web/fitform-1.jpg", cover_alt="FitForm interface showing the live webcam feed with per-exercise repetition counters", cover_class="",
-    overview="""<p>A repetition counter can tell someone how much they moved, but not whether the movement was safe or effective. <strong>FitForm follows 33 body landmarks from a standard camera, turns them into joint relationships for each exercise, and checks those measurements against form rules while the user trains.</strong></p>
-<p>It supports posture-aware counting for movements such as squats, curls and presses. A repetition only counts when the motion completes the required range, so a half-squat or a swinging curl does not inflate the number. The work led to Indian patent application 202421099595, published on 17 January 2025, with me as a co-applicant.</p>""",
-    how="""<li><strong>Pose estimation.</strong> MediaPipe's BlazePose returns 33 body landmarks per frame from an ordinary webcam, fast enough to run on CPU.</li>
-<li><strong>Joint angles.</strong> Relevant landmark triplets become angles every frame: hip-knee-ankle for squats, shoulder-elbow-wrist for curls.</li>
-<li><strong>State machine per exercise.</strong> Angles drive an up/down stage detector, and a rep counts only on a full cycle that stays inside the posture thresholds.</li>
-<li><strong>Live correction.</strong> OpenCV overlays the skeleton, stage, angle and counters directly on the video so form can be fixed mid-set.</li>
-<li><strong>Steady under real conditions.</strong> Confidence filtering and temporal smoothing keep it at 25 FPS on a laptop CPU and cut false rep counts by 30% across 120 clips we annotated ourselves, including fast and partly hidden movements.</li>
-<li><strong>Session logging.</strong> Counts per exercise are collected with Pandas for review after the workout.</li>""",
-    toc_extra='<li><a href="#impact">Results</a></li>',
-    extra_sections=None, gallery=None,
-    next_href="ChatDB.html", next_title="Chat-DB",
-)
-
-P["ChatDB.html"] = dict(
-    title="Chat-DB", og="assets/img/web/chatdb-cover.svg?v=20261012",
-    desc="Chat-DB translates plain-language questions into MySQL and MongoDB queries using the Gemini API and Streamlit.",
-    kicker="LLM application. Team lead.",
-    title_html="Chat-DB: ask the question before you remember the syntax.",
-    lede="A Gemini-powered application that turns plain-language questions into MySQL or MongoDB queries. In our testing, it cut the time to write a query by about 60% for people who weren't comfortable with database syntax.",
-    category="LLM application, data tooling", stack="Python, Streamlit, Google Gemini API, MySQL, MongoDB, pytest",
-    when="Mar – May 2025, USC", recognition='<span class="pill">Team lead</span><br>Four-person graduate project',
-    cover="assets/img/web/chatdb-cover.svg?v=20261012", cover_alt="Chat-DB converting an English question into a SQL query with a run button", cover_class="",
-    overview="""<p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets the query and its result together.</p>
-<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration.</p>""",
-    how="""<li><strong>Schema grounding.</strong> On connect, the app reads available tables, collections and fields, then compresses that schema into the model context so Gemini generates against the real database instead of guessing names.</li>
-<li><strong>Dialect-aware prompting.</strong> Separate prompt paths handle SQL and MongoDB's aggregation pipeline, because the two engines need different syntax and reasoning.</li>
-<li><strong>Query and result together.</strong> The app shows the generated query next to its result table, so the two can be compared.</li>
-<li><strong>Tested.</strong> Our pytest suite of 150 labeled questions reached 92% result correctness and caught 12 regressions before release. The suite isn't public.</li>""",
-    toc_extra='<li><a href="#impact">Results</a></li>',
-    extra_sections=None, gallery=None,
-    next_href="FireandSmokeDetectionPage.html", next_title="SafeSense",
-)
-
-P["FireandSmokeDetectionPage.html"] = dict(
-    title="SafeSense", og="assets/img/web/fire-smoke-cover.jpg",
-    desc="SafeSense is an ESP8266 fire and smoke detection system with local alarms plus GSM and Wi-Fi notifications. CIIA exhibition finalist.",
-    kicker="IoT safety system. CIIA finalist.",
-    title_html="SafeSense: a fire alarm designed to reach the person who can act.",
-    lede="An ESP8266-based fire and smoke detection system that combines a local alarm with GSM and Wi-Fi notifications. I led the four-person team that designed, built and presented the working prototype.",
-    category="IoT, embedded systems, safety", stack="ESP8266, NodeMCU, Arduino IDE, GSM, Wi-Fi, Flame sensor, Smoke sensor",
-    when="2023", recognition='<span class="pill">CIIA finalist</span><br>Creative Ideas & Innovations in Action',
-    cover="assets/img/web/fire-smoke-cover.jpg", cover_alt="Aditya presenting the SafeSense scale-model home at the CIIA exhibition", cover_class="",
-    overview="""<p>A conventional alarm is only useful if somebody can hear it. That is no help if you are at work, asleep two rooms away, or the building is empty. <strong>SafeSense detects a potential fire locally and reaches registered contacts remotely, including over GSM when there is no internet.</strong></p>
-<p>We installed flame and smoke sensors across a scale model of a home. When readings crossed calibrated thresholds, the NodeMCU raised a local alarm and triggered both remote paths at once. The zoned demonstration model let judges trigger detection live, and the project was selected as a finalist at the Creative Ideas & Innovations in Action exhibition.</p>""",
-    how="""<li><strong>Sensing.</strong> An MQ-series smoke sensor and IR flame sensors feed analog and digital signals into the ESP8266.</li>
-<li><strong>Thresholding.</strong> Readings are filtered and compared against calibrated thresholds, so cooking smoke does not raise a false alarm.</li>
-<li><strong>Dual alert channels.</strong> A GSM module sends SMS to registered numbers while Wi-Fi pushes a parallel notification. Neither path depends on the other.</li>
-<li><strong>Local response.</strong> A buzzer and indicator LEDs give an immediate on-site warning.</li>
-<li><strong>Zoned demo rig.</strong> A scale model home with separate sensor zones made the behavior testable in front of judges.</li>""",
-    toc_extra='<li><a href="#impact">Results</a></li>',
-    extra_sections=None, gallery=None,
-    next_href="FaceandHanddetection.html", next_title="Face & Hand Recognition",
-)
-
-P["FaceandHanddetection.html"] = dict(
-    title="Face & Hand Recognition", og="assets/img/web/face-hand-cover.jpg",
-    desc="A webcam vision system that detects a face, counts raised fingers and controls LEDs through an Arduino in real time.",
-    kicker="Computer vision meets physical computing.",
-    title_html="Turning a hand gesture into a physical output.",
-    lede="A webcam-based vision system that detects a face, counts raised fingers, and drives LEDs through an Arduino in real time. My first complete sensing-to-actuation loop.",
-    category="Computer vision, physical computing", stack="Python, OpenCV, MediaPipe, PyFirmata, Arduino UNO",
-    when="November 2021", recognition="College mini-project",
-    cover="assets/img/web/face-hand-cover.jpg", cover_alt="Webcam frame with hand landmarks and a face bounding box, wired LEDs in the foreground", cover_class="",
-    overview="""<p>This project connected two kinds of computing I had been exploring separately. MediaPipe identifies 21 landmarks on the hand; the Python application compares fingertip and joint positions to work out how many fingers are raised, then passes that count through PyFirmata to an Arduino, which lights the same number of LEDs on a breadboard.</p>
-<p>It was a small project, but the loop was complete: <strong>observe the real world, interpret the signal, make a decision, drive a physical response.</strong> That pattern shows up again in everything I have built since, FitForm and FitandFine included.</p>""",
-    how="""<li><strong>Hand landmarks.</strong> MediaPipe Hands returns 21 keypoints per hand; comparing fingertip and knuckle positions gives a reliable finger count.</li>
-<li><strong>Face detection.</strong> A face model draws a bounding box and confirms a person is present before the system acts.</li>
-<li><strong>Serial bridge.</strong> PyFirmata talks to the Arduino UNO over USB, so Python sets digital pins directly with no custom firmware.</li>
-<li><strong>Actuation.</strong> Each finger count maps to a pin pattern that lights one to five LEDs in real time.</li>""",
-    toc_extra="", extra_sections=None, gallery=None,
-    next_href="RoboticArm.html", next_title="Gesture-Controlled Robotic Arm",
-)
-
-P["RoboticArm.html"] = dict(
-    title="Gesture-Controlled Robotic Arm", og="assets/img/web/robotic-arm-cover.jpg",
-    desc="A servo-driven robotic arm built with an Arduino, later extended with gyroscope-based hand-gesture control. SP Robotics Maker of the Month, 2018.",
-    kicker="Robotics. Maker of the Month.",
-    title_html="The robotic arm that started my habit of building things.",
-    lede="A servo-driven arm built with an Arduino, later extended so it mirrors the operator's hand through a gyroscope. It earned SP Robotics' Maker of the Month in September 2018.",
-    category="Robotics, electronics", stack="Arduino, C/C++, Servo motors, Servo controller, Gyroscope",
-    when="September 2018", recognition='<span class="pill">Maker of the Month</span><br>SP Robotic Works',
-    cover="assets/img/web/robotic-arm-cover.jpg", cover_alt="Servo-driven robotic arm built on an Arduino", cover_class=" is-contain",
-    overview="""<p>This was the first project that made engineering feel tangible to me. I assembled the arm, wired the servo system and programmed base, shoulder, elbow and gripper movement in the Arduino IDE. <strong>There was nowhere for a mistake to hide.</strong> Weak power delivery, a bad angle or loose wiring showed up immediately as motion that was slow, unstable or completely wrong.</p>
-<p>A later version added a gyroscope that read the operator's hand orientation, scaling pitch and roll into servo targets so the arm could mirror gestures.</p>""",
-    how="""<li><strong>Three axes plus grip.</strong> Base, shoulder, elbow and gripper servos each map to an input, giving three dimensions of motion and a controlled grasp.</li>
-<li><strong>Clean power.</strong> A dedicated servo controller supplies power and PWM, so the Arduino only has to send target angles.</li>
-<li><strong>Smoothing.</strong> Target angles are interpolated across frames, which removes the jerk and reduces mechanical stress.</li>
-<li><strong>Gesture mode.</strong> A gyroscope reports hand orientation; pitch and roll scale into servo angles for direct mirroring.</li>""",
-    toc_extra="", extra_sections=None, gallery=None,
-    next_href="FitandFine.html", next_title="FitandFine",
-)
+PAGES = [
+    dict(
+        file="FitandFine.html", model="phone", og="fitandfine", demo="phone", name="FitandFine",
+        title="FitandFine",
+        desc="FitandFine is a native iOS nutrition app I built alone: barcode and label scanning, Apple Health data, a FastAPI backend and four AI features built on Gemini.",
+        h1="FitandFine: a nutrition app that adjusts to what you eat",
+        lede="Photograph a nutrition label and the app turns it into a food entry you can check, then uses your week of logs to suggest what to change.",
+        facts=[("Role", "Solo build: design, iOS, backend and AI"), ("When", "April 2026 to now"), ("Status", "In development"),
+               ("Built with", "SwiftUI, SwiftData, HealthKit, FastAPI, PostgreSQL, Redis, Celery, Gemini, AWS")],
+        code="https://github.com/AdityaSidham/FitandFine",
+        try_text="This phone runs the app's four screens with sample data. Scan the apple and log it, watch the day add up, or ask the coach a question.",
+        try_note="The apple scan is a demo with USDA's values for one medium apple. The app itself reads labels and barcodes.",
+        why_title="The problem",
+        why=["Most nutrition apps are good at recording what you ate. They're less useful when your routine changes, when the first calorie estimate turns out to be wrong, or when logging takes so long that you stop.",
+             "I wanted logging to stay fast and the log to be good for something. FitandFine reads labels and barcodes, pulls steps, active calories and sleep from Apple Health, and compares your plan with what actually happened. When it thinks your target should move, it explains why and waits for you to agree."],
+        flow=[("iPhone app", "SwiftUI. Scans barcodes and photographs labels."),
+              ("FastAPI backend", "Looks up barcodes and queues the slow work."),
+              ("Celery and Gemini", "A worker sends the label photo to Gemini, which returns the fields and one confidence score."),
+              ("Review step", "A score of 90 or more logs as read. Below that, you check the fields first."),
+              ("PostgreSQL", "Your log, weight and goals, with Redis caching repeat lookups.")],
+        flow_caption="A label photo on its way to your food log.",
+        decisions=[("Make the common action fast", "A barcode scan returns a food card in under 500 ms, matched against more than 50,000 USDA foods. Redis caches repeat lookups, and SwiftData keeps foods you've logged before available offline."),
+                   ("Ask before changing anything", "The AI features can read a label, explain a weekly pattern, suggest a meal or propose a new calorie target. None of them changes a goal until you confirm it."),
+                   ("Keep slow work off the request", "Label reading and the weekly review run in Celery workers, so the app never waits on a model call to draw a screen."),
+                   ("Fit the target to what happens", "The calorie target is refit against your weight trend and activity instead of staying at the formula it started from.")],
+        extra=("Four AI features, each with one job", [
+            ("Label reader", "Gemini reads the label photo and returns the nutrition fields with one confidence score. A low score asks you to check the numbers."),
+            ("Diet analysis", "Reads a seven-day summary of your logs, weight direction and goals, then lists adherence patterns, macro gaps and meal-timing issues, most important first."),
+            ("Meal suggestions", "Uses your remaining macros, restrictions, allergies and budget to suggest meals that fit what's left of your day."),
+            ("Progress check", "Compares four weeks of weight and calorie adherence and tries to tell an inconsistent month from a real plateau before it proposes a change.")],
+            "Each feature has its own context and its own output format, so I can test each one on its own."),
+        stats=[("&lt;500 ms", "from barcode to food card"), ("50,000+", "USDA foods to match against"), ("&gt;85%", "of label fields read correctly"), ("4", "AI features built on Gemini")],
+        stats_note="The first three are from my own testing.",
+        photos_title="Screenshots",
+        photos=[("fitandfine-foodlog.jpg", 440, 1022, "FitandFine food log with breakfast, lunch, dinner and snack, each with its calories", "The food log, grouped by meal"),
+                ("fitandfine-coach.jpg", 440, 1022, "FitCoach answering a question about protein with numbers from the user's logs", "The coach, answering from your own logs"),
+                ("fitandfine-analytics.jpg", 440, 1022, "FitandFine analytics with 30-day averages, a calorie trend chart and a macro split chart", "Averages, calorie trend and macro split")],
+        photos_note="Simulator screenshots with sample data.", photos_class="phones",
+        learned=["The prompts mattered less than the plumbing around them: confidence thresholds, review states, streaming responses, background jobs and asking before acting.",
+                 "Four narrow features worked better than one general prompt. Reading a label, reviewing a week, suggesting a meal and spotting a plateau need different context and different output rules, and separate schemas let me test each one.",
+                 "Next on the list: meal planning, estimating food from a photo, an Apple Watch companion and faster logging from the Home Screen."],
+    ),
+    dict(
+        file="FitForm.html", model="figure", og="fitform", demo="reps", name="FitForm",
+        title="FitForm",
+        desc="FitForm counts exercise reps from a webcam with MediaPipe and OpenCV, and counts a rep only after the full range of motion. Its patent application was published in 2025.",
+        h1="FitForm: a camera that checks your reps",
+        lede="It watches 33 points on your body and counts a rep only after the joint moves through its full range, so half reps don't count.",
+        facts=[("Role", "Builder and patent co-applicant"), ("When", "2024"), ("Status", "Indian patent application 202421099595, published January 17, 2025"),
+               ("Built with", "Python, MediaPipe, OpenCV, Pandas")],
+        code="https://github.com/AdityaSidham/FitformAPP",
+        try_text="Pick an exercise, then drag the wrist or use the slider. Half a curl doesn't count. Turn on your camera and the same rules count your own reps.",
+        why_title="The problem",
+        why=["A rep counter tells you how much you moved, not whether the movement counted. If it counts every bounce, a set of half squats looks the same as a set of full ones.",
+             "FitForm tracks 33 body landmarks from an ordinary webcam, turns the right three into a joint angle, and runs a small state machine for each exercise. The count goes up only after a full cycle."],
+        flow=[("Webcam frame", "An ordinary laptop camera, 25 frames a second."),
+              ("Pose landmarks", "MediaPipe finds 33 points on the body."),
+              ("Joint angle", "Shoulder, elbow and wrist for a curl. Hip, knee and ankle for a squat."),
+              ("Stage", "For a curl: down above 160°, up below 30°."),
+              ("Rep count", "Goes up only after a full down and up.")],
+        flow_caption="From a webcam frame to a counted rep.",
+        decisions=[("A state machine for each exercise", "Each exercise has its own joint and its own two thresholds. The stage flips between down and up, and a rep counts only on a full cycle."),
+                   ("Feedback on the video", "OpenCV draws the skeleton, the stage, the angle and the counters over the video, so you can fix your form in the middle of a set."),
+                   ("Steady on a laptop", "Confidence filtering and smoothing across frames kept it at 25 frames per second on a laptop CPU, including fast and partly hidden movements."),
+                   ("A log after the workout", "Counts for each exercise are collected with Pandas, so you can look back at a session.")],
+        stats=[("33", "body landmarks in every frame"), ("25 fps", "on a laptop CPU"), ("30%", "fewer false rep counts across 120 clips")],
+        stats_note="The 30% was measured on clips we annotated ourselves.",
+        photos_title="Screenshots",
+        photos=[("fitform-curl.jpg", 638, 508, "Bicep curls with a skeleton over the body and rep counters for each arm", "Curls, with both arms tracked"),
+                ("fitform-press.jpg", 640, 505, "A shoulder press at the top of the rep with the stage readouts", "A shoulder press at the top of the rep"),
+                ("fitform-squat.jpg", 640, 505, "A squat at full depth with the squat counter", "A squat at full depth")],
+        photos_note="Screenshots from the original Python app, raw angle readouts and all.",
+        learned=["Detecting a body was the easy part. The useful part was turning landmarks into feedback someone can act on in the middle of a movement.",
+                 "Thresholds are a design decision. Too strict and honest reps go uncounted. Too loose and the counter stops meaning anything."],
+    ),
+    dict(
+        file="ChatDB.html", model="terminal", og="chatdb", demo="query", name="Chat-DB",
+        title="Chat-DB",
+        desc="Chat-DB turns plain-English questions into MySQL and MongoDB queries with Gemini and Streamlit, and shows the query next to the answer.",
+        h1="Chat-DB: ask a database in plain English",
+        lede="Load a MySQL or MongoDB dataset, type a question, and get the query Gemini wrote next to the answer it returned.",
+        facts=[("Role", "Team lead of four"), ("When", "March to May 2025, at USC"), ("Status", "Graduate team project"),
+               ("Built with", "Python, Streamlit, Gemini, MySQL, MongoDB, pytest")],
+        code="https://github.com/AdityaSidham/Chat-DB",
+        try_text="Pick a question to see the query and then the answer, worked out from the project's sample store: 100 customers, 50 products and 300 orders.",
+        why_title="The problem",
+        why=["Plenty of people know exactly what they want to ask a database and still get stuck on joins, field names or MongoDB's aggregation syntax.",
+             "Chat-DB takes that step off their hands. You upload CSV or JSON files, ask in ordinary language, and see the generated query beside its result, so you can check one against the other.",
+             "I led the four-person team, set the architecture and the plan, and worked with teammates on prompting and the API integration."],
+        flow=[("Your data", "CSV files for MySQL, or JSON for MongoDB."),
+              ("Schema", "Tables, collections and fields, read when you connect."),
+              ("Prompt", "Your question plus the schema, with separate rules for SQL and MongoDB."),
+              ("Gemini", "Writes the query."),
+              ("Result", "The query runs, and you see it beside the table it returned.")],
+        flow_caption="A question on its way to an answer.",
+        decisions=[("Ground it in the real schema", "On connect, the app reads the tables, collections and fields and compresses them into the prompt, so Gemini writes against real names instead of guessing."),
+                   ("Two dialects, two prompts", "SQL and MongoDB's aggregation pipeline need different syntax and different reasoning, so each has its own prompt path."),
+                   ("Show the query with the answer", "The generated query sits next to its result table, so anyone can compare the two."),
+                   ("Test against labeled questions", "A pytest suite of 150 labeled questions checked whether each result was correct and caught regressions before each release.")],
+        stats=[("92%", "of 150 labeled test questions answered correctly"), ("~60%", "less time to write a query"), ("12", "regressions caught before release")],
+        stats_note="All three come from our own testing. The test suite isn't public.",
+        photos_title="Screenshots",
+        photos=[("chatdb-upload.jpg", 291, 701, "Chat-DB upload panel with MySQL selected and three CSV files added", "Uploading CSV files into MySQL"),
+                ("chatdb-sql.jpg", 711, 701, "Chat-DB with an English question, the SQL it generated and the result table", "An English question, the SQL Gemini wrote and its result"),
+                ("chatdb-mongo.jpg", 481, 701, "Chat-DB with a MongoDB aggregation pipeline and its results", "A MongoDB $lookup written from an English question")],
+        photos_note="Screenshots of the Streamlit app.",
+        learned=["Language models need structure before they're trustworthy near a database. Real schema context and separate instructions for each dialect did more for the output than any amount of prompt polish.",
+                 "Leading the team taught me to split a vague brief into pieces each person could own and review."],
+    ),
+    dict(
+        file="FireandSmokeDetectionPage.html", model="house", og="safesense", demo="house", name="SafeSense",
+        title="SafeSense",
+        desc="SafeSense is an ESP8266 fire and smoke alarm that sounds on site and sends GSM and Wi-Fi alerts at the same time. CIIA exhibition finalist.",
+        h1="SafeSense: a fire alarm that reaches you anywhere",
+        lede="When smoke or flame crosses a threshold, it sounds an alarm on site and texts you over GSM at the same time, so the alert still gets out when the Wi-Fi is down.",
+        facts=[("Role", "Team lead of four"), ("When", "2023"), ("Status", "Working prototype, CIIA exhibition finalist"),
+               ("Built with", "ESP8266 (NodeMCU), smoke and flame sensors, GSM module, Arduino IDE")],
+        try_text="Light a match and watch the smoke reading climb until the alarm trips. Tick Wi-Fi is down to see which alerts still get out.",
+        why_title="The problem",
+        why=["A smoke alarm only helps if someone hears it. If you're at work, asleep two rooms away, or the building is empty, it goes off for nobody.",
+             "SafeSense raises the alarm on site and reaches the people on its contact list at the same time, over GSM as well as Wi-Fi, so a dropped internet connection doesn't stop the alert.",
+             "We put the sensors in separate zones of a scale model home so the judges could set off detection themselves. The project was a finalist at the Creative Ideas &amp; Innovations in Action exhibition."],
+        flow=[("Sensors", "An MQ smoke sensor and IR flame sensors."),
+              ("ESP8266", "Filters the readings and checks them against calibrated thresholds."),
+              [("Buzzer, LEDs and LCD", "Warn anyone nearby."), ("GSM module", "Texts every registered number."), ("Wi-Fi", "Sends a notification at the same time.")]],
+        flow_caption="One reading, three ways out.",
+        decisions=[("Two paths, neither waiting on the other", "GSM and Wi-Fi fire at the same time instead of one falling back to the other, because a safety alert can't assume any one network is up."),
+                   ("Thresholds tuned for real kitchens", "Readings are filtered and compared with calibrated thresholds, so ordinary cooking smoke doesn't set it off."),
+                   ("A warning on site", "A buzzer and indicator LEDs warn anyone nearby right away."),
+                   ("A model the judges could test", "Separate sensor zones in the scale model home let us set off one room at a time in front of the judges.")],
+        stats=[("3", "alert paths: alarm, SMS and Wi-Fi"), ("4", "people on the team I led"), ("Finalist", "at the CIIA exhibition")],
+        photos_title="Photos",
+        photos=[("safesense-model.jpg", 1000, 551, "The SafeSense scale model home on artificial turf, with an LCD on its wall, a toy fire truck and a laptop beside it", "The scale model home at the CIIA exhibition"),
+                ("safesense-front.jpg", 470, 330, "Close up of the model home's front wall with the blue LCD on top", "Close up: the LCD on the model's front wall")],
+        learned=["A safety system can't assume one network will always be there, which is why GSM and Wi-Fi fire side by side instead of as a fallback chain.",
+                 "Leading four people through a build and a live demo taught me to plan for the worst demo conditions, not the best."],
+    ),
+    dict(
+        file="FaceandHanddetection.html", model="hand", og="facehand", demo="hand", name="Face and Hand",
+        title="Face and Hand Recognition",
+        desc="A webcam counts raised fingers with MediaPipe, and an Arduino lights the same number of LEDs in real time.",
+        h1="Raise a finger, light an LED",
+        lede="A webcam counts the fingers you hold up, and an Arduino lights the same number of LEDs on a breadboard.",
+        facts=[("When", "November 2021"), ("Status", "College mini-project"), ("Built with", "Python, OpenCV, MediaPipe, PyFirmata, Arduino UNO")],
+        try_text="Choose how many fingers are up. The hand follows, and the same number of LEDs light on the breadboard.",
+        why_title="Why I built it",
+        why=["I'd been doing computer vision and Arduino work separately, and I wanted one project that needed both.",
+             "MediaPipe finds 21 points on the hand. The Python app compares fingertip and knuckle positions to count raised fingers, then sends the count over USB with PyFirmata, and the Arduino lights that many LEDs.",
+             "It was small, but it was the first time I closed the loop from seeing something to making something happen. FitForm and FitandFine have the same shape."],
+        flow=[("Webcam", "A face check confirms someone is in front of it."),
+              ("Hand landmarks", "MediaPipe finds 21 points on the hand."),
+              ("Finger count", "Each fingertip is compared with its knuckle."),
+              ("USB serial", "PyFirmata sets the Arduino's pins from Python."),
+              ("LEDs", "One lights up for each raised finger.")],
+        flow_caption="From a raised finger to a lit LED.",
+        decisions=[("No custom firmware", "PyFirmata talks to the Arduino UNO over USB, so Python sets the digital pins directly."),
+                   ("Check for a face first", "A face model confirms a person is in front of the camera before the system acts."),
+                   ("Count with geometry", "Comparing each fingertip with its knuckle gives a steady count from the landmarks MediaPipe already returns.")],
+        stats=[("21", "hand landmarks tracked"), ("0 to 5", "LEDs lit, one for each raised finger")],
+        photos_title="Photos",
+        photos=[("facehand-live.jpg", 638, 508, "The live detection window with hand landmarks, a face box and the number five, with lit LEDs in front", "The live window: hand landmarks, a face box and the count, with the LEDs lit in front")],
+        photos_class="one",
+    ),
+    dict(
+        file="RoboticArm.html", model="arm", og="roboticarm", demo="arm", name="the Robotic Arm",
+        title="Gesture-Controlled Robotic Arm",
+        desc="A servo robotic arm I built and programmed on an Arduino, later controlled by hand tilt through a gyroscope. SP Robotics Maker of the Month, September 2018.",
+        h1="The robotic arm that got me started",
+        lede="A servo arm I built on an Arduino, later controlled by the tilt of my hand through a gyroscope.",
+        facts=[("Role", "Built, wired and programmed it"), ("When", "September 2018"), ("Status", "SP Robotic Works Maker of the Month"),
+               ("Built with", "Arduino, C++, servos, a servo controller, a gyroscope")],
+        try_text="Drag the hand tile or use the sliders to tilt it, close the grip over the box, and set the box down on the dashed square.",
+        why_title="Why I built it",
+        why=["This was the project that made engineering feel real to me. I assembled the arm, wired the servos and programmed the base, shoulder, elbow and gripper in the Arduino IDE.",
+             "Mistakes showed up right away. Weak power, a bad angle or a loose wire turned into motion that was slow, shaky or plain wrong.",
+             "A later version added a gyroscope that read the tilt of my hand, so the arm could mirror it."],
+        flow=[("Gyroscope", "Reads the pitch and roll of your hand."),
+              ("Arduino", "Scales the tilt into servo angles and smooths them."),
+              ("Servo controller", "Supplies power and PWM to the servos."),
+              ("Servos", "Base, shoulder, elbow and gripper.")],
+        flow_caption="From the tilt of a hand to the arm's joints.",
+        decisions=[("Clean power for the servos", "A dedicated servo controller supplies power and PWM, so the Arduino only has to send target angles."),
+                   ("Smooth the motion", "Target angles are interpolated between readings, which removes the jerk and is easier on the gears."),
+                   ("Three axes and a grip", "The base, shoulder and elbow give three axes of motion, and the gripper closes on command.")],
+        photos_title="Photos",
+        photos=[("arm.webp", 500, 500, "The black servo robotic arm with its base, shoulder, elbow and gripper", "The arm, with its base, shoulder, elbow and gripper servos")],
+        photos_class="one",
+    ),
+]

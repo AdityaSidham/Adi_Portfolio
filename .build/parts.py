@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261209d"  # bump after any CSS or JS change
+V = "20261209f"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -20,14 +20,27 @@ def art(name):
     return (OUT / (name + ".svg")).read_text(encoding="utf-8")
 
 
-HEAD = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+def head(fly=True, root=""):
+    """Icons, the light or dark setting before first paint, fonts and the stylesheet. fly: the homepage's WebGL fly-in.
+    root: "/" on pages that can be served from any path, like the 404."""
+    s = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#E9EAF5">
-  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))d.classList.add('fly','over');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');FLYif(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
   <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%s">""" % V
+    s = s.replace("FLY", "if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))d.classList.add('fly','over');" if fly else "")
+    return s.replace('href="assets/', 'href="%sassets/' % root)
+
+
+HEAD = head()
+
+
+def imports(names):
+    """An import map that gives every module the same cache key, so a deploy never mixes old and new files."""
+    return '<script type="importmap">{"imports": {%s}}</script>' % ", ".join('"/assets/js/%s.js": "/assets/js/%s.js?v=%s"' % (n, n, V) for n in names)
 
 
 def header(home=""):
@@ -121,22 +134,27 @@ def query():
         </div>""" % ("".join(tabs), "".join(panes))
 
 
-def tray(name, page, title, year, says, controls):
-    """One thing on the pegboard shelf: the drawing, then a card with its story and its controls."""
+CONTROLS = {
+    "house": """<div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label></div>
+            <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div>""",
+    "hand": '<div class="controls">%s</div>' % radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2),
+    "arm": """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button>
+            <p class="say" role="status">Pick up the box and set it on the dashed square.</p></div>""",
+}
+SHELF = [
+    ("house", "FireandSmokeDetectionPage.html", "SafeSense", 2023, "A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition."),
+    ("hand", "FaceandHanddetection.html", "Face and Hand Recognition", 2021, "A webcam counts your raised fingers and an Arduino lights the same number of LEDs."),
+    ("arm", "RoboticArm.html", "Gesture-Controlled Robotic Arm", 2018, "A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month."),
+]
+
+
+def tray(name, page="", title="", year="", says=""):
+    """One thing on the pegboard shelf: the drawing, then a card with its controls. On the homepage the card
+    also tells its story and links to the case study; on the case study itself it holds only the controls."""
+    story = '<h3><a href="%s">%s</a> <span>%s</span></h3>\n            <p>%s</p>\n            ' % (page, title, year, says) if title else ""
     return """<article class="tray" data-demo="%s">%s
-          <div class="tag"><h3><a href="%s">%s</a> <span>%s</span></h3>
-            <p>%s</p>
-            %s</div>
-        </article>""" % (name, art("tray-" + name), page, title, year, says, controls)
+          <div class="tag">%s%s</div>
+        </article>""" % (name, art("tray-" + name), story, CONTROLS[name])
 
 
-TRAYS = "\n        ".join([
-    tray("house", "FireandSmokeDetectionPage.html", "SafeSense", 2023, "A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition.",
-         """<div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label></div>
-            <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div>"""),
-    tray("hand", "FaceandHanddetection.html", "Face and Hand Recognition", 2021, "A webcam counts your raised fingers and an Arduino lights the same number of LEDs.",
-         '<div class="controls">%s</div>' % radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2)),
-    tray("arm", "RoboticArm.html", "Gesture-Controlled Robotic Arm", 2018, "A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.",
-         """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button>
-            <p class="say" role="status">Pick up the box and set it on the dashed square.</p></div>"""),
-])
+TRAYS = "\n        ".join(tray(*t) for t in SHELF)

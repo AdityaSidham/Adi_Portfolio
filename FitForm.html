@@ -1,184 +1,105 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FitForm | Aditya Sidham</title>
-  <meta name="description" content="FitForm is a patent-pending computer-vision system that counts repetitions and checks exercise form in real time using MediaPipe and OpenCV.">
-  <meta name="theme-color" content="#0D1424">
+  <meta name="description" content="FitForm counts exercise reps from a webcam with MediaPipe and OpenCV, and counts a rep only after the full range of motion. Its patent application was published in 2025.">
   <link rel="canonical" href="https://adityasidham.site/FitForm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Sidham">
   <meta property="og:title" content="FitForm | Aditya Sidham">
-  <meta property="og:description" content="FitForm is a patent-pending computer-vision system that counts repetitions and checks exercise form in real time using MediaPipe and OpenCV.">
+  <meta property="og:description" content="FitForm counts exercise reps from a webcam with MediaPipe and OpenCV, and counts a rep only after the full range of motion. Its patent application was published in 2025.">
   <meta property="og:url" content="https://adityasidham.site/FitForm.html">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-fitform.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://adityasidham.site/assets/img/og/og-fitform.jpg">
+  <script type="importmap">{"imports": {"/assets/js/demos.js": "/assets/js/demos.js?v=20261209f", "/assets/js/iso.js": "/assets/js/iso.js?v=20261209f", "/assets/js/main.js": "/assets/js/main.js?v=20261209f", "/assets/js/models.js": "/assets/js/models.js?v=20261209f", "/assets/js/pose-demo.js": "/assets/js/pose-demo.js?v=20261209f", "/assets/js/rules.js": "/assets/js/rules.js?v=20261209f"}}</script>
+  <link rel="modulepreload" href="/assets/js/iso.js?v=20261209f">
+  <link rel="modulepreload" href="/assets/js/models.js?v=20261209f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
-  <script>document.documentElement.className = 'js';</script>
+  <meta name="theme-color" content="#E9EAF5">
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209f">
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7.1 8.2L21.8 21h-6.4l-5-6.4L4.6 21h-3l7.6-8.7L1.5 3H8l4.5 5.9L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
-    <symbol id="i-patent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/><circle cx="9.5" cy="9.5" r="1.25"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3 7-7 0-3.5-2-5.6-3.5-7.5-.4 2-1.4 3-2.5 3.5 0-3-1-6-4-8 0 3-1.5 4.5-3 6.5S5 13 5 15c0 4 2.6 7 7 7Z"/><path d="M12 22c-1.7 0-3-1.4-3-3 0-1.7 1.3-2.6 3-4.5 1.7 1.9 3 2.8 3 4.5 0 1.6-1.3 3-3 3Z"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 13h2M20 13h2"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2ZM5 3l.5 1.5L7 5l-1.5.5L5 7l-.5-1.5L3 5l1.5-.5L5 3Z"/></symbol>
-    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/><circle cx="17" cy="6" r="2"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 9.9A6 6 0 0 1 13.1 3L14.7 6.3ZM10.5 13.5 3.8 20.2a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></symbol>
-  </defs>
-</svg>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Aditya Sidham, home"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#work" class="is-active">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#training">Training</a>
-    <a href="index.html#experience">Experience</a>
-    <a href="index.html#highlights">Highlights</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <div class="p-hero-media" aria-hidden="true"><img src="assets/img/web/atmo-fitform.jpg" alt="" width="1920" height="1072" fetchpriority="high"></div>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html" aria-label="Aditya Sidham, home"><svg class="monogram draw" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><defs><mask id="as-m-h"><path class="as-pen" pathLength="1" d="M241 885 518 474 609 700 640.3 778Q657.9 822 700 822H887A83.25 83.25 0 0 0 970.25 739A83.25 83.25 0 0 0 887 655.75H746.5A77.25 77.25 0 0 1 669.25 578.25A77.25 77.25 0 0 1 746.5 501H1065"/><path class="as-pen as-bar" pathLength="1" d="M335 730.5H628"/></mask><clipPath id="as-c-h"><path clip-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></clipPath><linearGradient id="as-g-h"><stop offset="0" stop-color="#FFB31F" stop-opacity="0"/><stop offset=".5" stop-color="#FFB31F"/><stop offset="1" stop-color="#FFB31F" stop-opacity="0"/></linearGradient></defs><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><path class="as-glow" fill-rule="evenodd" mask="url(#as-m-h)" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><g clip-path="url(#as-c-h)"><path class="as-sheen" fill="url(#as-g-h)" d="M0 440H170L60 900H-110Z"/></g></svg><span>Aditya Sidham</span></a>
+  <button class="lights" type="button" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="core" cx="12" cy="12" r="4.3"/><path d="M12 2.3v2.3M12 19.4v2.3M2.3 12h2.3M19.4 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.7 6.7 0 0 0 10 10z"/><circle cx="18.6" cy="4.6" r="1.25"/></svg><span class="sr-only">Switch to dark mode</span></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#recognition">Recognition</a><a href="index.html#contact">Contact</a><a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main id="main">
+  <section class="cs-hero" aria-labelledby="cs-title">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
-      <p class="p-kicker">Computer vision. Patent application published.</p>
-      <h1 class="p-title" id="p-title">FitForm: a camera-based coach for exercise form.</h1>
-      <p class="p-lede">Pose estimation that counts repetitions and evaluates form while a person trains. It started with a personal question: could the same computer-vision tools used for detection become useful feedback during an ordinary workout?</p>
-      <dl class="meta-grid">
-        <div><dt>Category</dt><dd>Computer vision, health tech</dd></div>
-        <div><dt>Stack</dt><dd>Python, MediaPipe, BlazePose, OpenCV, TensorFlow</dd></div>
-        <div><dt>Timeline</dt><dd>2024</dd></div>
-        <div><dt>Recognition</dt><dd><span class="pill">Patent application</span><br>No. 202421099595, published 17 Jan 2025, co-applicant</dd></div>
-      </dl>
-      <figure class="p-cover"><img src="assets/img/web/fitform-1.jpg" alt="FitForm interface showing the live webcam feed with per-exercise repetition counters" width="1400" height="788" fetchpriority="high"></figure>
+      <div class="cs-intro">
+        <p class="crumb"><a href="index.html#work">All work</a></p>
+        <h1 id="cs-title">FitForm: a camera that checks your reps</h1>
+        <p class="cs-lede">It watches 33 points on your body and counts a rep only after the joint moves through its full range, so half reps don't count.</p>
+      </div>
+      <div class="cs-card">
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Builder and patent co-applicant</dd></div><div><dt>When</dt><dd>2024</dd></div><div><dt>Status</dt><dd>Indian patent application 202421099595, published January 17, 2025</dd></div><div><dt>Built with</dt><dd>Python, MediaPipe, OpenCV, Pandas</dd></div></dl>
+        <p class="cs-go"><a class="btn" href="#fitform-demo" data-cam><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h4l1.700-2.500h6.600L17 8h4v11.500H3zM12 17a3.600 3.600 0 1 0 0-7.200 3.600 3.600 0 0 0 0 7.200z"/><circle cx="18" cy="10.800" r="1.200"/></svg><span>Try it with your camera</span></a> <a class="btn quiet" href="#try">Use the drag demo</a> <a class="btn quiet" href="https://github.com/AdityaSidham/FitformAPP"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6.500 2.800 12 8 17.500M16 6.500l5.200 5.500L16 17.500M13.600 4.500l-3.200 15"/><circle cx="12" cy="12" r="1.700"/></svg><span>View the code</span></a></p>
+      </div>
     </div>
   </section>
-
-  <div class="wrap p-body">
-    <aside class="p-side">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#impact">Results</a></li>
-        <li><a href="#learned">What I learned</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-      </ol>
-    </aside>
-    <div class="p-main">
-      <section id="overview" data-reveal>
-        <h2>Overview</h2>
-        <div class="prose"><p>A repetition counter can tell someone how much they moved, but not whether the movement was safe or effective. <strong>FitForm follows 33 body landmarks from a standard camera, turns them into joint relationships for each exercise, and checks those measurements against form rules while the user trains.</strong></p>
-<p>It supports posture-aware counting for movements such as squats, curls and presses. A repetition only counts when the motion completes the required range, so a half-squat or a swinging curl does not inflate the number. The work led to Indian patent application 202421099595, published on 17 January 2025, with me as a co-applicant.</p></div>
-      </section>
-      <section id="how" data-reveal>
-        <h2>How it works</h2>
-        <ul class="bullets"><li><strong>Pose estimation.</strong> MediaPipe's BlazePose returns 33 body landmarks per frame from an ordinary webcam, fast enough to run on CPU.</li>
-<li><strong>Joint angles.</strong> Relevant landmark triplets become angles every frame: hip-knee-ankle for squats, shoulder-elbow-wrist for curls.</li>
-<li><strong>State machine per exercise.</strong> Angles drive an up/down stage detector, and a rep counts only on a full cycle that stays inside the posture thresholds.</li>
-<li><strong>Live correction.</strong> OpenCV overlays the skeleton, stage, angle and counters directly on the video so form can be fixed mid-set.</li>
-<li><strong>Steady under real conditions.</strong> Confidence filtering and temporal smoothing keep it at 25 FPS on a laptop CPU and cut false rep counts by 30% across 120 clips we annotated ourselves, including fast and partly hidden movements.</li>
-<li><strong>Session logging.</strong> Counts per exercise are collected with Pandas for review after the workout.</li></ul>
-      </section>
-      <section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">33</div><div class="lbl">body landmarks per frame</div></div><div class="stat"><div class="num">25 FPS</div><div class="lbl">on a laptop CPU</div></div><div class="stat"><div class="num">−30%</div><div class="lbl">false rep counts across 120 annotated clips</div></div></div></section>
-      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>FitForm changed how I think about applied computer vision. <strong>Detection alone was not the product.</strong> The useful part was translating landmarks into feedback a person can act on in the middle of a movement.</p><p>It also taught me that thresholds are a design decision, not a constant. Too strict and honest reps go uncounted; too loose and the counter stops meaning anything.</p></div></section>
-      <section id="gallery" data-reveal>
-        <h2>Gallery</h2>
-        <div class="gallery"><figure><img src="assets/img/web/fitform-cover.jpg" alt="Overhead press with skeleton overlay and rep counters" loading="lazy"><figcaption>Overhead press, both arms tracked</figcaption></figure><figure class="is-contain"><img src="assets/img/web/fitform-2.jpg" alt="Flow diagram of the FitForm pipeline from camera feed to rep estimation" loading="lazy"><figcaption>Pipeline: feed to estimation</figcaption></figure><figure><img src="assets/img/web/fitform-3.jpg" alt="Bicep curl start position with counters reading 4 up and 1 down" loading="lazy"><figcaption>Curl start, arms down</figcaption></figure><figure><img src="assets/img/web/fitform-4.jpg" alt="Shoulder press at the top of the rep with stage readouts" loading="lazy"><figcaption>Shoulder press, rep counted</figcaption></figure><figure><img src="assets/img/web/fitform-5.jpg" alt="Squat at full depth with the squat counter reading 5 down" loading="lazy"><figcaption>Squat depth, 5 down</figcaption></figure></div>
-      </section>
-    </div>
+  <section class="mat-table cs-try" id="try" aria-labelledby="try-title">
+    <div class="mat"><div class="wrap">
+      <article class="work work-b">
+        <div class="work-copy"><h2 id="try-title">Try it</h2><p>Pick an exercise, then drag the wrist or use the slider. Half a curl doesn't count. Turn on your camera and the same rules count your own reps.</p>
+          <a class="try-cam" href="#fitform-demo" data-cam><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h4l1.700-2.500h6.600L17 8h4v11.500H3zM12 17a3.600 3.600 0 1 0 0-7.200 3.600 3.600 0 0 0 0 7.200z"/><circle cx="18" cy="10.800" r="1.200"/></svg><span><b>Try it with your camera</b><small>Runs on your device. Nothing is uploaded or saved.</small></span></a>
+        </div>
+        <div class="demo demo-reps" data-demo="reps" id="fitform-demo">
+          <div class="stage"><div class="cam"><div class="cam-in"><video playsinline muted aria-label="Your camera"></video><canvas aria-hidden="true"></canvas><p class="cam-say" role="status"></p></div></div><svg class="art figure" viewBox="-12 -32 27 37" aria-hidden="true" focusable="false"><ellipse class="shadow" cx="2.62" cy="0.17" rx="5.7" ry="3.02"/><g class="ply"><path class="f" d="M-4.81 -0.76V0.1A5.34 2.83 0 0 0 5.86 0.1V-0.76Z"/><path class="s" d="M3.19 1.69V2.54A5.34 2.83 0 0 0 5.86 0.1V-0.76Z"/><ellipse class="t" cx="0.52" cy="-0.76" rx="5.34" ry="2.83"/></g><g data-part="figure"><g class="wood far"><path class="rf" stroke-width="1.93" d="M0.75 -19.1L0.14 -14.68"/><path class="rs" stroke-width="0.66" d="M1.38 -19.01L0.77 -14.6"/></g><g class="wood far"><path class="rf" stroke-width="1.69" d="M0.14 -14.68L0.23 -10.45"/><path class="rs" stroke-width="0.58" d="M0.7 -14.7L0.79 -10.47"/></g><circle class="joint" cx="0.14" cy="-14.68" r="0.78"/><g class="wood far"><path class="rf" stroke-width="2.48" d="M0.31 -11.87L0.79 -7.16"/><path class="rs" stroke-width="0.84" d="M1.13 -11.96L1.6 -7.24"/></g><g class="wood far"><path class="rf" stroke-width="2.02" d="M0.79 -7.16L0.52 -2.84"/><path class="rs" stroke-width="0.69" d="M1.45 -7.12L1.19 -2.79"/></g><g class="wood far"><path class="rf" stroke-width="1.56" d="M0.18 -2.35L2.79 -1.88"/><path class="rs" stroke-width="0.53" d="M0.08 -1.84L2.69 -1.37"/></g><circle class="joint" cx="0.79" cy="-7.16" r="0.87"/><g class="wood mid"><path class="rf" stroke-width="3.86" d="M0 -11.52L0 -12.05"/><path class="rs" stroke-width="1.31" d="M1.28 -11.52L1.28 -12.05"/></g><circle class="joint" cx="0" cy="-13.75" r="1.38"/><g class="wood mid"><path class="rf" stroke-width="5.06" d="M0 -15.45L0 -17.29"/><path class="rs" stroke-width="1.72" d="M1.67 -15.45L1.67 -17.29"/></g><g class="wood far"><path class="rf" stroke-width="1.38" d="M0 -17.94L0.43 -21.45"/><path class="rs" stroke-width="0.47" d="M0.45 -17.89L0.89 -21.4"/></g><g class="wood"><path class="rf" stroke-width="3.68" d="M0.43 -21.22L0.65 -22.12"/><path class="rs" stroke-width="1.25" d="M1.62 -20.93L1.83 -21.83"/></g><g class="wood"><path class="rf" stroke-width="2.48" d="M-0.31 -10.91L-0.26 -5.54"/><path class="rs" stroke-width="0.84" d="M0.51 -10.91L0.56 -5.55"/></g><g class="wood"><path class="rf" stroke-width="2.02" d="M-0.26 -5.54L-0.52 -1.22"/><path class="rs" stroke-width="0.69" d="M0.4 -5.5L0.14 -1.18"/></g><g class="wood"><path class="rf" stroke-width="1.56" d="M-0.87 -0.74L1.74 -0.26"/><path class="rs" stroke-width="0.53" d="M-0.96 -0.23L1.64 0.24"/></g><circle class="joint" cx="-0.26" cy="-5.54" r="0.87"/><g transform="matrix(0.8699 0.1587 0 0.7802 0.41 -10.73)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -0.13 -9.9)"><circle class="dk-s" r="1.75"/></g><g class="wood"><path class="rf" stroke-width="1.93" d="M-0.75 -16.79L-1.36 -12.38"/><path class="rs" stroke-width="0.66" d="M-0.12 -16.71L-0.73 -12.29"/></g><g class="wood"><path class="rf" stroke-width="1.69" d="M-1.36 -12.38L-1.27 -8.15"/><path class="rs" stroke-width="0.58" d="M-0.8 -12.39L-0.71 -8.16"/></g><circle class="joint" cx="-1.36" cy="-12.38" r="0.78"/><circle class="joint" cx="-0.75" cy="-16.79" r="1.06"/><g transform="matrix(0.8699 0.1587 0 0.7802 -1.15 -8.33)"><circle class="dk-s" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="dk-f" r="1.75"/></g><g transform="matrix(0.8699 0.1587 0 0.7802 -1.63 -7.6)"><circle class="steel" r=".5"/></g><path class="pose-line" d="M-1.14 -16.19L-1.75 -11.78L-1.66 -7.55"/><circle class="pose-dot" cx="-1.14" cy="-16.19" r="0.57"/><circle class="pose-dot" cx="-1.75" cy="-11.78" r="0.57"/><circle class="pose-dot" cx="-1.66" cy="-7.55" r="0.57"/><circle class="pose-dot" cx="-0.91" cy="-9.99" r="0.39"/><circle class="pose-dot" cx="-0.65" cy="-4.94" r="0.39"/><circle class="pose-dot" cx="-0.91" cy="-0.62" r="0.39"/></g><circle class="handle" r="1.75"/></svg></div>
+          <div class="reps-side">
+            <fieldset class="seg"><legend>Exercise</legend><label><input type="radio" name="exercise" value="curl" checked><span>Curl</span></label><label><input type="radio" name="exercise" value="press"><span>Press</span></label><label><input type="radio" name="exercise" value="squat"><span>Squat</span></label></fieldset>
+            <dl class="read-big"><div><dt>Reps</dt><dd data-out="reps">0</dd></div><div><dt data-out="joint">Elbow</dt><dd data-out="angle">172°</dd></div></dl>
+            <label class="slide">Move the arm <input type="range" min="20" max="175" value="172"></label>
+            <p class="say" role="status">Drag the wrist or use the slider.</p>
+            <button class="btn" type="button" data-do="cam" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h4l1.700-2.500h6.600L17 8h4v11.500H3zM12 17a3.600 3.600 0 1 0 0-7.200 3.600 3.600 0 0 0 0 7.200z"/><circle cx="18" cy="10.800" r="1.200"/></svg><span>Use your camera</span></button>
+          </div>
+          <p class="note">It uses the same thresholds as the original Python code. The camera demo downloads about 10 MB once. Your video stays on your device.</p>
+        </div>
+      </article>
+    </div></div>
+  </section>
+  <div class="cs-body wrap">
+    <section class="cs-sec" aria-labelledby="why">
+      <h2 id="why">The problem</h2>
+      <div class="cs-sec-body"><div class="cs-prose"><p>A rep counter tells you how much you moved, not whether the movement counted. If it counts every bounce, a set of half squats looks the same as a set of full ones.</p><p>FitForm tracks 33 body landmarks from an ordinary webcam, turns the right three into a joint angle, and runs a small state machine for each exercise. The count goes up only after a full cycle.</p></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <div class="cs-sec-body"><figure class="circuit"><ol class="wiring"><li><div class="chip"><b>Webcam frame</b><span>An ordinary laptop camera, 25 frames a second.</span></div></li><li><div class="chip"><b>Pose landmarks</b><span>MediaPipe finds 33 points on the body.</span></div></li><li><div class="chip"><b>Joint angle</b><span>Shoulder, elbow and wrist for a curl. Hip, knee and ankle for a squat.</span></div></li><li><div class="chip"><b>Stage</b><span>For a curl: down above 160°, up below 30°.</span></div></li><li><div class="chip out"><b>Rep count</b><span>Goes up only after a full down and up.</span></div></li></ol><figcaption>From a webcam frame to a counted rep.</figcaption></figure><div class="cs-decide"><div><h3>A state machine for each exercise</h3><p>Each exercise has its own joint and its own two thresholds. The stage flips between down and up, and a rep counts only on a full cycle.</p></div><div><h3>Feedback on the video</h3><p>OpenCV draws the skeleton, the stage, the angle and the counters over the video, so you can fix your form in the middle of a set.</p></div><div><h3>Steady on a laptop</h3><p>Confidence filtering and smoothing across frames kept it at 25 frames per second on a laptop CPU, including fast and partly hidden movements.</p></div><div><h3>A log after the workout</h3><p>Counts for each exercise are collected with Pandas, so you can look back at a session.</p></div></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <div class="cs-sec-body"><dl class="cs-stats"><div><dt>body landmarks in every frame</dt><dd>33</dd></div><div><dt>on a laptop CPU</dt><dd>25 fps</dd></div><div><dt>fewer false rep counts across 120 clips</dt><dd>30%</dd></div></dl><p class="note">The 30% was measured on clips we annotated ourselves.</p></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="photos">
+      <h2 id="photos">Screenshots</h2>
+      <div class="cs-sec-body"><div class="cs-photos "><figure style="--r:1.256"><img src="assets/img/case/fitform-curl.jpg" width="638" height="508" loading="lazy" alt="Bicep curls with a skeleton over the body and rep counters for each arm"><figcaption>Curls, with both arms tracked</figcaption></figure><figure style="--r:1.267"><img src="assets/img/case/fitform-press.jpg" width="640" height="505" loading="lazy" alt="A shoulder press at the top of the rep with the stage readouts"><figcaption>A shoulder press at the top of the rep</figcaption></figure><figure style="--r:1.267"><img src="assets/img/case/fitform-squat.jpg" width="640" height="505" loading="lazy" alt="A squat at full depth with the squat counter"><figcaption>A squat at full depth</figcaption></figure></div><p class="note">Screenshots from the original Python app, raw angle readouts and all.</p></div>
+    </section>
+    <section class="cs-sec" aria-labelledby="learned">
+      <h2 id="learned">What I learned</h2>
+      <div class="cs-sec-body"><div class="cs-prose"><p>Detecting a body was the easy part. The useful part was turning landmarks into feedback someone can act on in the middle of a movement.</p><p>Thresholds are a design decision. Too strict and honest reps go uncounted. Too loose and the counter stops meaning anything.</p></div></div>
+    </section>
   </div>
-
-  <section class="next-project">
+  <section class="cs-next" aria-labelledby="next-title">
     <div class="wrap">
-      <a href="ChatDB.html">
-        <span>Next project</span>
-        <span class="next-title">Chat-DB <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </a>
+      <div><h2 id="next-title">Next: Chat-DB</h2><p>Ask a database a question in plain English.</p><a class="btn" href="ChatDB.html">See Chat-DB</a></div>
+      <a class="cs-next-art" href="ChatDB.html" tabindex="-1" aria-hidden="true"><svg class="art terminal" viewBox="-6.5 -15.5 40.2 28.3" aria-hidden="true" focusable="false"><path class="shadow" d="M0 0L15.75 2.87L19.91 2.86L16.71 7.77L12.56 7.78L-3.19 4.91Z"/><path class="shadow" d="M18.21 3.87L26.55 5.39L30.71 5.38L27.83 9.8L23.68 9.81L15.34 8.29Z"/><g class="crt"><path class="t" d="M2.76 0.16L12.03 1.86L9.48 5.78L0.21 4.09Z"/><path class="f" d="M0.21 4.09L9.48 5.78L9.48 6.95L0.21 5.26Z"/><path class="s" d="M9.48 5.78L12.03 1.86L12.03 3.02L9.48 6.95Z"/></g><g class="crt"><path class="t" d="M0 -12.47L15.75 -9.59L12.24 -4.19L-3.51 -7.07Z"/><path class="f" d="M-3.51 -7.07L12.24 -4.19L12.24 7.11L-3.51 4.24Z"/><path class="s" d="M12.24 -4.19L15.75 -9.59L15.75 1.71L12.24 7.11Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 -3.51 -7.07)"><rect class="dk-f" x="1" y="1" width="15" height="10.4" rx="1"/><rect class="crt-glass" x="1.7" y="1.7" width="13.6" height="9" rx="0.7"/><rect class="bar5" x="3" y="2.93" width="1.5" height="6.67"/><rect class="bar5" x="5.3" y="3.88" width="1.5" height="5.72"/><rect class="bar5" x="7.6" y="4.33" width="1.5" height="5.27"/><rect class="bar5" x="9.899999999999999" y="5.54" width="1.5" height="4.06"/><rect class="bar5" x="12.2" y="6.69" width="1.5" height="2.91"/><rect class="bar5-axis" x="2.6" y="9.6" width="11.8" height="0.25"/><circle class="turf-f" cx="14.6" cy="12.6" r="0.4"/><rect class="crt-line" x="1.4" y="12.3" width="4" height="0.5" rx="0.2"/></g><g class="ply"><path class="t" d="M18.21 -6.1L26.55 -4.58L23.68 -0.16L15.34 -1.68Z"/><path class="f" d="M15.34 -1.68L23.68 -0.16L23.68 9.81L15.34 8.29Z"/><path class="s" d="M23.68 -0.16L26.55 -4.58L26.55 5.39L23.68 9.81Z"/></g><g class="ply"><path class="t" d="M15.71 5.2L23.31 6.59L23.12 6.88L15.52 5.5Z"/><path class="f" d="M15.52 5.5L23.12 6.88L23.12 9.46L15.52 8.07Z"/><path class="s" d="M23.12 6.88L23.31 6.59L23.31 9.16L23.12 9.46Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 7.48)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cx="0" cy="0.85" r="0.42"/></g><g class="ply"><path class="t" d="M15.71 1.96L23.31 3.35L23.12 3.64L15.52 2.25Z"/><path class="f" d="M15.52 2.25L23.12 3.64L23.12 6.22L15.52 4.83Z"/><path class="s" d="M23.12 3.64L23.31 3.35L23.31 5.92L23.12 6.22Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 4.24)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cx="0" cy="0.85" r="0.42"/></g><g data-part="drawer"><g class="ply"><path class="t" d="M15.71 -1.28L23.31 0.11L23.12 0.4L15.52 -0.99Z"/><path class="f" d="M15.52 -0.99L23.12 0.4L23.12 2.98L15.52 1.59Z"/><path class="s" d="M23.12 0.4L23.31 0.11L23.31 2.68L23.12 2.98Z"/></g><g transform="matrix(0.9266 0.1691 0 0.8311 19.32 0.99)"><rect class="card" x="-1.9" y="-1" width="3.8" height="1.1"/><circle class="steel" cy=".85" r=".42"/></g></g></svg></a>
     </div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Image preview">
-  <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img src="" alt="">
-</dialog>
-<script src="assets/js/main.js?v=20261208a" defer></script>
+<footer class="foot"><div class="wrap"><svg class="monogram" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></svg><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>
+<script type="module" src="assets/js/main.js?v=20261209f"></script>
+<script type="module" src="assets/js/demos.js?v=20261209f"></script>
 </body>
 </html>

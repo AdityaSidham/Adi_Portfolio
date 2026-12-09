@@ -495,3 +495,93 @@ html:not(.fly) .desk { --w: 1; } :root[data-lights="off"] .desk::before { --beam
 @media (max-width: 1000px) { .honors-g { grid-template-columns: minmax(0, 1fr); } .honors-h { position: static; } }
 @media (max-width: 600px) { .honor { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; } .honor .honor-mark { grid-area: 1 / 1; width: 96px; height: 42px; } .honor .when { grid-area: 1 / 2; align-self: center; padding: 0; } .honor-c { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* FitForm's camera demo, the one link on the page that opens your camera */
+.try-cam { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin: 26px 0 20px; padding: 13px 24px 13px 18px; border-radius: 6px; background: #FFF; color: #0A3F3B; text-decoration: none; box-shadow: 0 3px 0 rgba(0, 24, 22, .35); transition: transform .2s ease, box-shadow .2s ease; }
+.try-cam:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0, 24, 22, .35); } .try-cam:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0, 24, 22, .35); }
+.try-cam .ico { width: 30px; height: 30px; stroke-width: 1.6; } .try-cam .ico circle { fill: #C2187A; }
+.try-cam b { display: block; font: 600 1.1875rem/1.2 var(--body); } .try-cam small { display: block; margin-top: 3px; color: #31615B; font-size: .9375rem; line-height: 1.35; }
+.try-cam:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .try-cam .ico circle { animation: rec 1.6s steps(1) infinite; } }
+@keyframes rec { 50% { opacity: .2; } }
+@media (max-width: 640px) { .try-cam { padding: 12px 18px 12px 14px; gap: 12px; } .try-cam b { font-size: 1.0625rem; } }
+
+/* Case studies. The same bench, one project at a time: what it is, the working model, then how it works. */
+:root { --pcb: #17513B; --pcb-dot: rgba(255, 255, 255, .1); --copper: #E7AE45; --chip: #1C1E30; --chip-2: #BFC3DC; --pin: #C9CDE0; }
+:root[data-lights="off"] { --pcb: #133B37; --pcb-dot: rgba(255, 255, 255, .07); --copper: #D9A043; --chip: #121325; --chip-2: #B5B1D8; --pin: #8C88B0; }
+.cs-hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 72px); align-items: end; padding-block: clamp(28px, 4.5vw, 64px) clamp(36px, 5vw, 64px); }
+.crumb { margin-bottom: clamp(14px, 2vw, 24px); font-weight: 600; } .crumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+.cs-hero h1 { font-size: clamp(1.9rem, 3.7vw, 3.3rem); max-width: 17ch; }
+.cs-lede { margin-top: 20px; max-width: 54ch; color: var(--ink-2); font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.5; }
+.cs-card { padding: 8px 26px 26px; background: var(--surface); border-radius: 10px; box-shadow: 0 2px 0 var(--line); }
+.cs-facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1rem; line-height: 1.45; }
+.cs-facts dt { color: var(--ink-2); } .cs-facts dd { font-weight: 600; }
+.cs-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .cs-go .btn { min-height: 46px; padding-inline: 18px; }
+.cs-try.mat-table { margin-top: 0; } .cs-try .work { margin-top: 0; } .cs-try h2 { color: inherit; } .cs-try .work-copy > p, .cs-try .work-copy > div > p { margin-top: 14px; max-width: 52ch; }
+.cs-try .work-c .work-copy { display: block; margin-bottom: 8px; } .cs-try .note { color: var(--ink-2); }
+.cs-peg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px clamp(32px, 6vw, 96px); align-items: center; padding-bottom: clamp(36px, 5vw, 72px); }
+.cs-peg-copy { max-width: 440px; padding: 24px 28px 26px; background: var(--surface); border-radius: 6px; box-shadow: 0 2px 0 rgba(60, 34, 12, .35), 0 12px 20px -10px rgba(60, 34, 12, .5); }
+.cs-peg-copy p { margin-top: 12px; } .cs-peg .tray { width: 100%; max-width: 540px; justify-self: center; }
+
+.cs-body { padding-bottom: var(--gap); }
+.cs-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 18px 48px; padding-top: clamp(56px, 8vw, 112px); }
+.cs-sec.wide { grid-template-columns: minmax(0, 1fr); }
+.cs-prose { max-width: 64ch; } .cs-prose p + p { margin-top: 1em; } .cs-prose p { font-size: 1.125rem; line-height: 1.65; }
+.cs-decide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(32px, 5vw, 72px); margin-top: clamp(32px, 4vw, 48px); max-width: 1080px; }
+.cs-decide h3 { font-size: 1.1875rem; } .cs-decide p { margin-top: 8px; max-width: 54ch; }
+.cs-sec > .cs-sec-body > .note { max-width: 64ch; }
+
+/* the system as chips on a board, wired left to right */
+.circuit { margin-top: 26px; padding: clamp(30px, 4vw, 52px) clamp(18px, 3vw, 44px) clamp(20px, 2.6vw, 30px); border-radius: 10px; background: radial-gradient(circle, var(--pcb-dot) 1.4px, transparent 1.9px) 0 0 / 18px 18px, var(--pcb); color: #FFF; }
+.wiring { display: flex; align-items: center; }
+.wiring > li { position: relative; flex: 1 1 0; min-width: 0; }
+.wiring > li + li { padding-left: clamp(26px, 3vw, 44px); }
+.wiring > li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: calc(clamp(26px, 3vw, 44px) - 6px); height: 3px; margin-top: -1.5px; background: var(--copper); }
+.wiring > li + li::after { content: ""; position: absolute; left: calc(clamp(26px, 3vw, 44px) - 10px); top: 50%; width: 9px; height: 11px; margin-top: -5.5px; background: var(--copper); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.wiring > .fork { flex-grow: 1.2; } .fork > ol { display: flex; flex-direction: column; }
+.branch { position: relative; padding: 14px 0 14px 22px; }
+.branch::before { content: ""; position: absolute; left: 0; top: 50%; width: 22px; height: 3px; margin-top: -1.5px; background: var(--copper); }
+.branch::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--copper); }
+.branch:first-child::after { top: 50%; } .branch:last-child::after { bottom: 50%; }
+.chip { position: relative; padding: 14px 14px 15px; border-radius: 4px; background: radial-gradient(circle at 11px 11px, rgba(255, 255, 255, .22) 0 2.4px, transparent 3px), var(--chip); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.chip::before, .chip::after { content: ""; position: absolute; left: 12px; right: 12px; height: 6px; background: repeating-linear-gradient(90deg, var(--pin) 0 4px, transparent 4px 12px); }
+.chip::before { top: -6px; } .chip::after { bottom: -6px; }
+.chip b { display: block; padding-left: 10px; font-weight: 600; font-size: 1rem; line-height: 1.25; } .chip span { display: block; margin-top: 6px; color: var(--chip-2); font-size: .875rem; line-height: 1.4; }
+.chip.out { background: radial-gradient(circle at calc(100% - 13px) 13px, #FFB31F 0 4px, rgba(255, 179, 31, .32) 4.5px 9px, transparent 9.5px), radial-gradient(circle at 11px 11px, rgba(255, 255, 255, .22) 0 2.4px, transparent 3px), var(--chip); }
+.chip.out b { padding-right: 18px; }
+.circuit figcaption { margin-top: clamp(22px, 2.6vw, 32px); color: rgba(255, 255, 255, .8); font-size: .9375rem; }
+
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; margin-top: 8px; }
+.cs-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 18px 0 4px; border-top: 2px solid var(--ink); }
+.cs-stats dd { font: 400 clamp(2.1rem, 3.6vw, 3.1rem)/1 var(--display); letter-spacing: -.02em; } .cs-stats dt { max-width: 22ch; color: var(--ink-2); }
+
+.cs-photos { display: flex; align-items: flex-start; gap: clamp(16px, 2vw, 28px); margin-top: 8px; }
+.cs-photos figure { flex: var(--r) 1 0; min-width: 0; } .cs-photos img { width: 100%; background: var(--surface); }
+.cs-photos figcaption { margin-top: 10px; color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.cs-photos.phones { max-width: 780px; } .cs-photos.phones img { border-radius: 22px; box-shadow: 0 0 0 1px var(--line); }
+.cs-photos.one { max-width: 520px; }
+
+.cs-next { background: var(--surface); }
+.cs-next .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 340px); gap: 24px 48px; align-items: center; padding-block: clamp(48px, 6vw, 84px); }
+.cs-next p { margin: 12px 0 22px; color: var(--ink-2); font-size: 1.125rem; } .cs-next-art { display: block; } .cs-next-art .art { max-width: 300px; margin-inline: auto; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .cs-next-art:hover .art { transform: translateY(-3%); } }
+
+body.case { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; } body.case main { flex: 1 0 auto; }
+.cs-plain .wrap { display: block; padding-block: clamp(48px, 9vw, 120px); } .cs-plain .cs-intro > p { margin-top: 16px; max-width: 56ch; font-size: 1.125rem; }
+.cs-list { display: grid; gap: 4px; margin-top: 22px; } .cs-list li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .cs-list a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; } .cs-list span { color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .cs-hero .wrap, .cs-peg { grid-template-columns: minmax(0, 1fr); } .cs-card { max-width: 640px; } .cs-peg-copy { max-width: 640px; }
+  .cs-sec { grid-template-columns: minmax(0, 1fr); }
+  .wiring { flex-direction: column; align-items: stretch; } .wiring > li + li { padding: 34px 0 0; }
+  .wiring > li + li::before { left: 26px; top: 0; width: 3px; height: 26px; margin: 0; } .wiring > li + li::after { left: 23px; top: 24px; width: 9px; height: 9px; margin: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .fork > ol { margin-left: 26px; } .wiring > li + .fork::before { height: 36px; } .wiring > li + .fork::after { display: none; } .fork .branch:first-child::after { top: 0; }
+  .chip span { max-width: 52ch; }
+}
+@media (max-width: 760px) {
+  .cs-decide { grid-template-columns: minmax(0, 1fr); gap: 22px; } .cs-card { padding: 4px 18px 20px; } .cs-facts div { grid-template-columns: 5.6rem 1fr; }
+  .cs-photos:not(.phones) { flex-direction: column; align-items: stretch; } .cs-photos:not(.phones) figure { flex: none; width: min(100%, calc(var(--r) * 440px)); }
+  .cs-photos.phones { gap: 10px; } .cs-photos.phones img { border-radius: 12px; } .cs-photos.phones figcaption { font-size: .875rem; }
+  .cs-next .wrap { grid-template-columns: minmax(0, 1fr); } .cs-next-art { order: -1; } .cs-next-art .art { max-width: 200px; margin-inline: 0; }
+  .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } .cs-stats div { padding-top: 14px; padding-bottom: 14px; }
+}
+

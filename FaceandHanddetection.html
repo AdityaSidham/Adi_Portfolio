@@ -1,182 +1,89 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Face & Hand Recognition | Aditya Sidham</title>
-  <meta name="description" content="A webcam vision system that detects a face, counts raised fingers and controls LEDs through an Arduino in real time.">
-  <meta name="theme-color" content="#0D1424">
+  <title>Face and Hand Recognition | Aditya Sidham</title>
+  <meta name="description" content="A webcam counts raised fingers with MediaPipe, and an Arduino lights the same number of LEDs in real time.">
   <link rel="canonical" href="https://adityasidham.site/FaceandHanddetection.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Sidham">
-  <meta property="og:title" content="Face & Hand Recognition | Aditya Sidham">
-  <meta property="og:description" content="A webcam vision system that detects a face, counts raised fingers and controls LEDs through an Arduino in real time.">
+  <meta property="og:title" content="Face and Hand Recognition | Aditya Sidham">
+  <meta property="og:description" content="A webcam counts raised fingers with MediaPipe, and an Arduino lights the same number of LEDs in real time.">
   <meta property="og:url" content="https://adityasidham.site/FaceandHanddetection.html">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-facehand.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://adityasidham.site/assets/img/og/og-facehand.jpg">
+  <script type="importmap">{"imports": {"/assets/js/demos.js": "/assets/js/demos.js?v=20261209f", "/assets/js/iso.js": "/assets/js/iso.js?v=20261209f", "/assets/js/main.js": "/assets/js/main.js?v=20261209f", "/assets/js/models.js": "/assets/js/models.js?v=20261209f", "/assets/js/pose-demo.js": "/assets/js/pose-demo.js?v=20261209f", "/assets/js/rules.js": "/assets/js/rules.js?v=20261209f"}}</script>
+  <link rel="modulepreload" href="/assets/js/iso.js?v=20261209f">
+  <link rel="modulepreload" href="/assets/js/models.js?v=20261209f">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
-  <script>document.documentElement.className = 'js';</script>
+  <meta name="theme-color" content="#E9EAF5">
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209f">
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<div class="env" aria-hidden="true"><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7.1 8.2L21.8 21h-6.4l-5-6.4L4.6 21h-3l7.6-8.7L1.5 3H8l4.5 5.9L17.5 3Zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5Z"/></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
-    <symbol id="i-patent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/><circle cx="9.5" cy="9.5" r="1.25"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3 7-7 0-3.5-2-5.6-3.5-7.5-.4 2-1.4 3-2.5 3.5 0-3-1-6-4-8 0 3-1.5 4.5-3 6.5S5 13 5 15c0 4 2.6 7 7 7Z"/><path d="M12 22c-1.7 0-3-1.4-3-3 0-1.7 1.3-2.6 3-4.5 1.7 1.9 3 2.8 3 4.5 0 1.6-1.3 3-3 3Z"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 13h2M20 13h2"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2ZM5 3l.5 1.5L7 5l-1.5.5L5 7l-.5-1.5L3 5l1.5-.5L5 3Z"/></symbol>
-    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/><circle cx="17" cy="6" r="2"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 9.9A6 6 0 0 1 13.1 3L14.7 6.3ZM10.5 13.5 3.8 20.2a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></symbol>
-  </defs>
-</svg>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Aditya Sidham, home"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Aditya Sidham</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#work" class="is-active">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn--ghost btn--sm" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#training">Training</a>
-    <a href="index.html#experience">Experience</a>
-    <a href="index.html#highlights">Highlights</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <div class="mm-foot">
-    <a class="btn" href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Open my résumé <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-    <a class="icon-btn" href="https://www.linkedin.com/in/adityasidham/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="icon-btn" href="https://github.com/adityasidham" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-  </div>
-</div>
-
-<main id="main" tabindex="-1">
-  <section class="p-hero" aria-labelledby="p-title">
-    <div class="p-hero-media" aria-hidden="true"><img src="assets/img/web/atmo-facehand.jpg" alt="" width="1920" height="1072" fetchpriority="high"></div>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html" aria-label="Aditya Sidham, home"><svg class="monogram draw" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><defs><mask id="as-m-h"><path class="as-pen" pathLength="1" d="M241 885 518 474 609 700 640.3 778Q657.9 822 700 822H887A83.25 83.25 0 0 0 970.25 739A83.25 83.25 0 0 0 887 655.75H746.5A77.25 77.25 0 0 1 669.25 578.25A77.25 77.25 0 0 1 746.5 501H1065"/><path class="as-pen as-bar" pathLength="1" d="M335 730.5H628"/></mask><clipPath id="as-c-h"><path clip-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></clipPath><linearGradient id="as-g-h"><stop offset="0" stop-color="#FFB31F" stop-opacity="0"/><stop offset=".5" stop-color="#FFB31F"/><stop offset="1" stop-color="#FFB31F" stop-opacity="0"/></linearGradient></defs><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><path class="as-glow" fill-rule="evenodd" mask="url(#as-m-h)" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/><g clip-path="url(#as-c-h)"><path class="as-sheen" fill="url(#as-g-h)" d="M0 440H170L60 900H-110Z"/></g></svg><span>Aditya Sidham</span></a>
+  <button class="lights" type="button" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="core" cx="12" cy="12" r="4.3"/><path d="M12 2.3v2.3M12 19.4v2.3M2.3 12h2.3M19.4 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4A8.6 8.6 0 1 1 10.6 3.4a6.7 6.7 0 0 0 10 10z"/><circle cx="18.6" cy="4.6" r="1.25"/></svg><span class="sr-only">Switch to dark mode</span></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#recognition">Recognition</a><a href="index.html#contact">Contact</a><a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main id="main">
+  <section class="cs-hero" aria-labelledby="cs-title">
     <div class="wrap">
-      <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
-      <p class="p-kicker">Computer vision meets physical computing.</p>
-      <h1 class="p-title" id="p-title">Turning a hand gesture into a physical output.</h1>
-      <p class="p-lede">A webcam-based vision system that detects a face, counts raised fingers, and drives LEDs through an Arduino in real time. My first complete sensing-to-actuation loop.</p>
-      <dl class="meta-grid">
-        <div><dt>Category</dt><dd>Computer vision, physical computing</dd></div>
-        <div><dt>Stack</dt><dd>Python, OpenCV, MediaPipe, PyFirmata, Arduino UNO</dd></div>
-        <div><dt>Timeline</dt><dd>November 2021</dd></div>
-        <div><dt>Recognition</dt><dd>College mini-project</dd></div>
-      </dl>
-      <figure class="p-cover"><img src="assets/img/web/face-hand-cover.jpg" alt="Webcam frame with hand landmarks and a face bounding box, wired LEDs in the foreground" width="1400" height="788" fetchpriority="high"></figure>
+      <div class="cs-intro">
+        <p class="crumb"><a href="index.html#work">All work</a></p>
+        <h1 id="cs-title">Raise a finger, light an LED</h1>
+        <p class="cs-lede">A webcam counts the fingers you hold up, and an Arduino lights the same number of LEDs on a breadboard.</p>
+      </div>
+      <div class="cs-card">
+        <dl class="cs-facts"><div><dt>When</dt><dd>November 2021</dd></div><div><dt>Status</dt><dd>College mini-project</dd></div><div><dt>Built with</dt><dd>Python, OpenCV, MediaPipe, PyFirmata, Arduino UNO</dd></div></dl>
+        <p class="cs-go"><a class="btn" href="#try">Try the demo</a></p>
+      </div>
     </div>
   </section>
-
-  <div class="wrap p-body">
-    <aside class="p-side">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#impact">Results</a></li>
-        
-        <li><a href="#gallery">Gallery</a></li>
-      </ol>
-    </aside>
-    <div class="p-main">
-      <section id="overview" data-reveal>
-        <h2>Overview</h2>
-        <div class="prose"><p>This project connected two kinds of computing I had been exploring separately. MediaPipe identifies 21 landmarks on the hand; the Python application compares fingertip and joint positions to work out how many fingers are raised, then passes that count through PyFirmata to an Arduino, which lights the same number of LEDs on a breadboard.</p>
-<p>It was a small project, but the loop was complete: <strong>observe the real world, interpret the signal, make a decision, drive a physical response.</strong> That pattern shows up again in everything I have built since, FitForm and FitandFine included.</p></div>
-      </section>
-      <section id="how" data-reveal>
-        <h2>How it works</h2>
-        <ul class="bullets"><li><strong>Hand landmarks.</strong> MediaPipe Hands returns 21 keypoints per hand; comparing fingertip and knuckle positions gives a reliable finger count.</li>
-<li><strong>Face detection.</strong> A face model draws a bounding box and confirms a person is present before the system acts.</li>
-<li><strong>Serial bridge.</strong> PyFirmata talks to the Arduino UNO over USB, so Python sets digital pins directly with no custom firmware.</li>
-<li><strong>Actuation.</strong> Each finger count maps to a pin pattern that lights one to five LEDs in real time.</li></ul>
-      </section>
-      <section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">21</div><div class="lbl">hand landmarks tracked</div></div><div class="stat"><div class="num">1-5</div><div class="lbl">LEDs driven by finger count</div></div><div class="stat"><div class="num">Real time</div><div class="lbl">vision to actuation</div></div></div></section>
-      
-      <section id="gallery" data-reveal>
-        <h2>Gallery</h2>
-        <div class="gallery"><figure><img src="assets/img/web/face-hand-cover.jpg" alt="Live detection output with hand landmarks and a face box" loading="lazy"><figcaption>Live detection</figcaption></figure><figure class="is-contain"><img src="assets/img/web/face-hand-diagram.jpg" alt="Block diagram of the vision-to-Arduino pipeline" loading="lazy"><figcaption>Block diagram</figcaption></figure><figure class="is-contain"><img src="assets/img/web/face-hand-arduino.jpg" alt="Arduino UNO and LED breadboard wiring" loading="lazy"><figcaption>Arduino wiring</figcaption></figure></div>
-      </section>
+  <section class="band peg cs-try" id="try" aria-labelledby="try-title">
+    <div class="wrap cs-peg">
+      <div class="cs-peg-copy"><h2 id="try-title">Try it</h2><p>Choose how many fingers are up. The hand follows, and the same number of LEDs light on the breadboard.</p></div>
+      <article class="tray" data-demo="hand"><svg class="art hand" viewBox="-11.7 -22 70.3 53.3" aria-hidden="true" focusable="false"><g class="laminate"><path class="t" d="M0 0L58.62 10.7L46.9 28.73L-11.72 18.04Z"/><path class="f" d="M-11.72 18.04L46.9 28.73L46.9 31.28L-11.72 20.58Z"/><path class="s" d="M46.9 28.73L58.62 10.7L58.62 13.24L46.9 31.28Z"/></g><g transform="translate(11.48 7.89) scale(1.5)"><ellipse class="shadow" cx="11.0" cy="1.9" rx="6.6" ry="3"/><g class="ply"><path class="f" d="M4.6 0.55V1.58A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><path class="s" d="M10.72 2.42V3.46A4.08 2.16 0 0 0 12.76 1.58V0.55Z"/><ellipse class="t" cx="8.68" cy="0.55" rx="4.08" ry="2.16"/></g><g class="wood"><path class="rf" stroke-width="3.06" d="M8.68 0.37L8.68 -2.74"/><path class="rs" stroke-width="1.04" d="M9.69 0.37L9.69 -2.74"/></g><g data-part="fingers"><g transform="matrix(0.9644 0.176 0 0.865 8.68 -2.74)"><path class="finger" d="M4 -6.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="finger" d="M1.3 -7.199999999999999L1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="finger" d="M-1.4 -7L-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="finger" d="M-4 -5.9L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="finger" d="M3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="palm" d="M-2 0H2L4.4 -3.4L4.2 -7.6L1.3 -8.6L-1.4 -8.4L-4 -7.2L-3.4 -3Z"/><path class="bone" d="M0 -0.4L4 -8.4L4.9 -12.2L5.5 -15.4"/><path class="bone" d="M1.3 -9.2L1.5 -13.6L1.6 -17.4"/><path class="bone" d="M-1.4 -9L-1.5 -10L-1.4 -9.4"/><path class="bone" d="M0 -0.4L-4 -7.9L-4.2 -8.8L-4 -8.2"/><path class="bone" d="M0 -0.4L3.6 -2.8L5 -4.2L3.4 -5.6"/><path class="bone" d="M4 -8.4L1.3 -9.2L-1.4 -9L-4 -7.9"/><circle class="pose-dot" cx="0" cy="-0.4" r=".46"/><circle class="pose-dot" cx="4" cy="-8.4" r=".46"/><circle class="pose-dot" cx="4.9" cy="-12.2" r=".46"/><circle class="pose-dot" cx="5.5" cy="-15.4" r=".46"/><circle class="pose-dot" cx="1.3" cy="-9.2" r=".46"/><circle class="pose-dot" cx="1.5" cy="-13.6" r=".46"/><circle class="pose-dot" cx="1.6" cy="-17.4" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9" r=".46"/><circle class="pose-dot" cx="-1.5" cy="-10" r=".46"/><circle class="pose-dot" cx="-1.4" cy="-9.4" r=".46"/><circle class="pose-dot" cx="-4" cy="-7.9" r=".46"/><circle class="pose-dot" cx="-4.2" cy="-8.8" r=".46"/><circle class="pose-dot" cx="-4" cy="-8.2" r=".46"/><circle class="pose-dot" cx="3.6" cy="-2.8" r=".46"/><circle class="pose-dot" cx="5" cy="-4.2" r=".46"/><circle class="pose-dot" cx="3.4" cy="-5.6" r=".46"/></g></g><path class="shadow" d="M-1.99 3.07L17.3 6.59L19.03 6.58L16.7 10.16L14.97 10.16L-4.32 6.64Z"/><g class="bread"><path class="t" d="M-1.99 1.94L17.3 5.46L14.97 9.04L-4.32 5.52Z"/><path class="f" d="M-4.32 5.52L14.97 9.04L14.97 10.16L-4.32 6.64Z"/><path class="s" d="M14.97 9.04L17.3 5.46L17.3 6.59L14.97 10.16Z"/></g><g transform="matrix(0.9644 0.176 -0.3321 0.5111 -1.99 1.94)"><rect class="bread-line" x="0.8" y="3.25" width="18.4" height="0.5"/><rect class="rail-r" x="0.8" y="0.7" width="18.4" height="0.25"/><rect class="rail-b" x="0.8" y="6" width="18.4" height="0.25"/></g><path class="leg" d="M-0.82 3.87L-0.82 2.4"/><path class="leg" d="M-0.14 3.99L-0.14 2.52"/><g class="led amber on"><circle class="halo" cx="-0.5" cy="1.1" r="3.3"/><circle class="halo" cx="-0.5" cy="1.1" r="2.0"/><path class="bulb" d="M-1.45 2.73V1.08a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M2.75 4.52L2.75 3.05"/><path class="leg" d="M3.42 4.65L3.42 3.17"/><g class="led green on"><circle class="halo" cx="3.1" cy="1.7" r="3.3"/><circle class="halo" cx="3.1" cy="1.7" r="2.0"/><path class="bulb" d="M2.12 3.38V1.73a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M6.32 5.17L6.32 3.7"/><path class="leg" d="M6.99 5.3L6.99 3.83"/><g class="led amber"><circle class="halo" cx="6.7" cy="2.4" r="3.3"/><circle class="halo" cx="6.7" cy="2.4" r="2.0"/><path class="bulb" d="M5.69 4.03V2.38a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M9.89 5.82L9.89 4.35"/><path class="leg" d="M10.56 5.95L10.56 4.48"/><g class="led green"><circle class="halo" cx="10.2" cy="3.0" r="3.3"/><circle class="halo" cx="10.2" cy="3.0" r="2.0"/><path class="bulb" d="M9.25 4.68V3.03a0.97 0.97 0 0 1 1.94 0v1.65z"/></g><path class="leg" d="M13.45 6.48L13.45 5"/><path class="leg" d="M14.13 6.6L14.13 5.13"/><g class="led amber"><circle class="halo" cx="13.8" cy="3.7" r="3.3"/><circle class="halo" cx="13.8" cy="3.7" r="2.0"/><path class="bulb" d="M12.82 5.33V3.68a0.97 0.97 0 0 1 1.94 0v1.65z"/></g></g></svg>
+          <div class="tag"><div class="controls"><fieldset class="seg"><legend>Raised fingers</legend><label><input type="radio" name="fingers" value="0"><span>0</span></label><label><input type="radio" name="fingers" value="1"><span>1</span></label><label><input type="radio" name="fingers" value="2" checked><span>2</span></label><label><input type="radio" name="fingers" value="3"><span>3</span></label><label><input type="radio" name="fingers" value="4"><span>4</span></label><label><input type="radio" name="fingers" value="5"><span>5</span></label></fieldset></div></div>
+        </article>
     </div>
+  </section>
+  <div class="cs-body wrap">
+    <section class="cs-sec" aria-labelledby="why">
+      <h2 id="why">Why I built it</h2>
+      <div class="cs-sec-body"><div class="cs-prose"><p>I'd been doing computer vision and Arduino work separately, and I wanted one project that needed both.</p><p>MediaPipe finds 21 points on the hand. The Python app compares fingertip and knuckle positions to count raised fingers, then sends the count over USB with PyFirmata, and the Arduino lights that many LEDs.</p><p>It was small, but it was the first time I closed the loop from seeing something to making something happen. FitForm and FitandFine have the same shape.</p></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <div class="cs-sec-body"><figure class="circuit"><ol class="wiring"><li><div class="chip"><b>Webcam</b><span>A face check confirms someone is in front of it.</span></div></li><li><div class="chip"><b>Hand landmarks</b><span>MediaPipe finds 21 points on the hand.</span></div></li><li><div class="chip"><b>Finger count</b><span>Each fingertip is compared with its knuckle.</span></div></li><li><div class="chip"><b>USB serial</b><span>PyFirmata sets the Arduino's pins from Python.</span></div></li><li><div class="chip out"><b>LEDs</b><span>One lights up for each raised finger.</span></div></li></ol><figcaption>From a raised finger to a lit LED.</figcaption></figure><div class="cs-decide"><div><h3>No custom firmware</h3><p>PyFirmata talks to the Arduino UNO over USB, so Python sets the digital pins directly.</p></div><div><h3>Check for a face first</h3><p>A face model confirms a person is in front of the camera before the system acts.</p></div><div><h3>Count with geometry</h3><p>Comparing each fingertip with its knuckle gives a steady count from the landmarks MediaPipe already returns.</p></div></div></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <div class="cs-sec-body"><dl class="cs-stats"><div><dt>hand landmarks tracked</dt><dd>21</dd></div><div><dt>LEDs lit, one for each raised finger</dt><dd>0 to 5</dd></div></dl></div>
+    </section>
+    <section class="cs-sec wide" aria-labelledby="photos">
+      <h2 id="photos">Photos</h2>
+      <div class="cs-sec-body"><div class="cs-photos one"><figure style="--r:1.256"><img src="assets/img/case/facehand-live.jpg" width="638" height="508" loading="lazy" alt="The live detection window with hand landmarks, a face box and the number five, with lit LEDs in front"><figcaption>The live window: hand landmarks, a face box and the count, with the LEDs lit in front</figcaption></figure></div></div>
+    </section>
   </div>
-
-  <section class="next-project">
+  <section class="cs-next" aria-labelledby="next-title">
     <div class="wrap">
-      <a href="RoboticArm.html">
-        <span>Next project</span>
-        <span class="next-title">Gesture-Controlled Robotic Arm <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-      </a>
+      <div><h2 id="next-title">Next: Gesture-Controlled Robotic Arm</h2><p>It copies the tilt of your hand.</p><a class="btn" href="RoboticArm.html">See the Robotic Arm</a></div>
+      <a class="cs-next-art" href="RoboticArm.html" tabindex="-1" aria-hidden="true"><svg class="art arm" viewBox="-23.7 -17.3 37.5 25.1" aria-hidden="true" focusable="false"><path class="shadow" d="M-3.16 -3.44L6.48 -1.68L10.81 -1.69L7.48 3.42L3.16 3.44L-6.48 1.68Z"/><g class="black"><path class="t" d="M-3.48 -4.38L7.13 -2.45L3.48 3.17L-7.13 1.24Z"/><path class="f" d="M-7.13 1.24L3.48 3.17L3.48 3.78L-7.13 1.84Z"/><path class="s" d="M3.48 3.17L7.13 -2.45L7.13 -1.84L3.48 3.78Z"/></g><g class="black"><path class="t" d="M-2.02 -6.35L4.15 -5.22L2.02 -1.95L-4.15 -3.08Z"/><path class="f" d="M-4.15 -3.08L2.02 -1.95L2.02 1.59L-4.15 0.47Z"/><path class="s" d="M2.02 -1.95L4.15 -5.22L4.15 -1.68L2.02 1.59Z"/></g><g transform="matrix(0.9644 0.176 0 0.865 -4.15 -3.08)"><circle class="steel" cx="1" cy="1" r="0.35"/><circle class="steel" cx="1" cy="3.1" r="0.35"/><circle class="steel" cx="5.4" cy="1" r="0.35"/><circle class="steel" cx="5.4" cy="3.1" r="0.35"/></g><g data-part="arm"><g class="black"><path class="f" d="M-2.96 -5.1V-4.15A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><path class="s" d="M1.48 -3.75V-2.79A2.96 1.57 0 0 0 2.96 -4.15V-5.1Z"/><ellipse class="t" cx="0" cy="-5.1" rx="2.96" ry="1.57"/></g><g class="black"><path class="rf" stroke-width="3.47" d="M0 -5.54L0 -6.57"/><path class="rs" stroke-width="1.18" d="M1.14 -5.54L1.14 -6.57"/></g><g class="black"><path class="rf" stroke-width="2.75" d="M0 -6.57L2.39 -14.34"/><path class="rs" stroke-width="0.94" d="M0.87 -6.31L3.26 -14.07"/></g><circle class="steel" cx="0" cy="-6.57" r="1.27"/><circle class="dark" cx="0" cy="-6.57" r="0.51"/><g class="black"><path class="rf" stroke-width="2.45" d="M2.39 -14.34L8.15 -7.21"/><path class="rs" stroke-width="0.83" d="M3.02 -14.85L8.77 -7.72"/></g><circle class="steel" cx="2.39" cy="-14.34" r="1.33"/><circle class="dark" cx="2.39" cy="-14.34" r="0.51"/><path class="servo-wire" d="M-0.86,-5.97Q-0.4,-9.85 1.29,-14.08T7.66,-6.87"/><g class="black"><path class="rf" stroke-width="0.86" d="M8.15 -5.14L10.17 -5.52"/><path class="rs" stroke-width="0.29" d="M8.2 -4.86L10.22 -5.25"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M10.17 -5.52L9.81 -2.5"/><path class="rs" stroke-width="0.25" d="M10.41 -5.5L10.05 -2.47"/></g><g class="black"><path class="rf" stroke-width="1.94" d="M8.15 -7.21L8.15 -5.14"/><path class="rs" stroke-width="0.66" d="M8.79 -7.21L8.79 -5.14"/></g><circle class="steel" cx="8.15" cy="-7.21" r="0.87"/><g class="black"><path class="rf" stroke-width="0.86" d="M8.15 -5.14L6.12 -2.68"/><path class="rs" stroke-width="0.29" d="M8.36 -4.96L6.34 -2.5"/></g><g class="black"><path class="rf" stroke-width="0.73" d="M6.12 -2.68L6.49 -0.16"/><path class="rs" stroke-width="0.25" d="M6.36 -2.71L6.72 -0.2"/></g></g><path class="shadow" d="M-17.74 -0.09L-10.99 1.14L-9.26 1.13L-11.58 4.71L-13.31 4.72L-20.06 3.48Z"/><g class="black"><path class="t" d="M-17.11 -0.27L-12.29 0.61L-13.95 3.16L-18.77 2.28Z"/><path class="f" d="M-18.77 2.28L-13.95 3.16L-13.95 4.03L-18.77 3.15Z"/><path class="s" d="M-13.95 3.16L-12.29 0.61L-12.29 1.47L-13.95 4.03Z"/></g><g data-part="tile"><g class="black"><path class="rf" stroke-width="1.12" d="M-15.53 1.45L-15.53 -1.67"/><path class="rs" stroke-width="0.38" d="M-15.16 1.45L-15.16 -1.67"/></g><path class="pcb-edge" d="M-18.06 -4.67L-10.34 -3.27L-13 0.82L-20.71 -0.59Z"/><path class="pcb-top" d="M-18.06 -5.11L-10.34 -3.7L-13 0.39L-20.71 -1.02Z"/><path class="dark" d="M-16.41 -3.41L-13.71 -2.91L-14.64 -1.48L-17.34 -1.98Z"/><circle class="bulb-on" cx="-17.3" cy="-4.46" r="0.46"/><path class="mark" d="M-16.22 -1.37L-16.66 -0.71"/><path class="mark" d="M-13.5 -2.08L-12.25 -1.85"/></g></svg></a>
     </div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>© <span data-year>2026</span> Designed and built by Aditya Sidham in Los Angeles. Photos and screenshots are real. Scene imagery made with Runway.</p>
-    <span class="clock chip" data-clock>Los Angeles</span>
-    <nav aria-label="Footer">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="assets/resume/Aditya_Sidham_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-  </div>
-</footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Image preview">
-  <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img src="" alt="">
-</dialog>
-<script src="assets/js/main.js?v=20261208a" defer></script>
+<footer class="foot"><div class="wrap"><svg class="monogram" viewBox="205 458 852 408" aria-hidden="true" focusable="false"><path class="as-ink" fill-rule="evenodd" d="M219 859L286 859Q291.7 859 294.5 855L357.5 765Q360.3 761 366 761L593.8 761L610.5 803.5C622.2 833.3 665 858 705 858L887 858C949.7 858 1010 796.75 1010 733C1010 661.8 964.5 620 887 620L747 620A43.25 43.25 0 0 1 703.75 577.25A43.25 43.25 0 0 1 747 534L1008.5 534Q1013.7 534 1016.2 529.7L1049.4 471.5Q1052.9 465.5 1046 465.5L746.5 465.5A113.5 113.5 0 0 0 633 579A113.5 113.5 0 0 0 746.5 692.5L887 691.5A45 47.25 0 0 1 932 738.75A45 47.25 0 0 1 887 786L716 786C694 786 678.5 774.4 675.5 767L564.4 496.6A54.25 54.25 0 0 0 469.9 486.1L217.5 845Q207.7 859 219 859ZM509.6 546L569.3 698.5L405.1 698.5Z"/></svg><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>
+<script type="module" src="assets/js/main.js?v=20261209f"></script>
+<script type="module" src="assets/js/demos.js?v=20261209f"></script>
 </body>
 </html>
