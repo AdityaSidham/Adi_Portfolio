@@ -25,7 +25,7 @@ function run(ms, draw, done = () => {}) {
   raf = requestAnimationFrame(tick);
 }
 
-let set = newSet();
+let set = newSet(), touched = false;
 const PLAY = {
   phone(el) {
     const line = el.querySelector('.scan'), kcal = el.querySelector('.kcal'), bar = el.querySelector('.bar');
@@ -93,6 +93,7 @@ if (bench) {
     b.append(...a.childNodes);
     const name = a.dataset.model, art = b.querySelector('svg'), says = a.dataset.says, href = a.getAttribute('href'), link = a.dataset.link;
     b.addEventListener('click', () => {
+      touched = true;
       bench.querySelectorAll('.model.is-picked').forEach(m => m.classList.remove('is-picked'));
       b.classList.add('is-picked');
       placard.innerHTML = `<p>${says}</p><a href="${href}">${link}</a>`;
@@ -101,4 +102,18 @@ if (bench) {
     a.replaceWith(b);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish?.(); });
+}
+
+// The first time the bench is on screen, each model takes a turn. Touch one and they stop.
+let shownOff = false;
+export async function showOff() {
+  if (shownOff || touched || still.matches) return;
+  shownOff = true;
+  for (const name of ['house', 'phone', 'figure', 'terminal', 'arm', 'hand']) {
+    await new Promise(r => setTimeout(r, name === 'house' ? 700 : 2150));
+    const box = bench.getBoundingClientRect();
+    if (touched || document.hidden || box.bottom < 80 || box.top > innerHeight) return;
+    const art = bench.querySelector(`.art.${name}`);
+    if (art) PLAY[name](art);
+  }
 }

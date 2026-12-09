@@ -120,3 +120,20 @@ export function tile(k, { pitch = 0, roll = 0 } = {}, x = -13, y = 9) {
   return rod(k, [x, y, 1], [x, y, 4.6], .55, 'black') + q(4, -.5, 'pcb-edge') + q(4, 0, 'pcb-top') + q(1.4, .1, 'dark')
     + ball(k, c(-2.8, -2.8, .2), .45, 'bulb-on') + k.line([c(0, 2.1, .1), c(0, 3.4, .1)], 'mark') + k.line([c(2.1, 0, .1), c(3.4, 0, .1)], 'mark');
 }
+
+/* ---------- the runner: the same mannequin, side-on, one stride per 2π ---------- */
+const flat = { scale: 1, at: (x, y, z) => [x + y * .22, -z + y * .1] };
+export function runner(phase, speed = 1) {
+  const L = [6.4, 6.3], s = speed, lean = .05 + .11 * s, limb = (a, b) => [[L[0] * Math.sin(a), -L[0] * Math.cos(a)], [L[0] * Math.sin(a) + L[1] * Math.sin(b), -L[0] * Math.cos(a) - L[1] * Math.cos(b)]];
+  const leg = f => { const a = (.14 + .66 * Math.sin(f)) * s, bend = .06 + s * (.16 + 1.45 * Math.max(0, Math.cos(f + .4)) ** 1.25); return { pts: limb(a, a - bend), toe: a - bend * .55 }; };
+  const near = leg(phase), far = leg(phase + Math.PI), hop = s * .55 * (1 - Math.cos(phase * 2 + .6)), hz = 2.3 + hop - Math.min(near.pts[1][1], far.pts[1][1]);
+  const hip = [0, hz], sh = [8.4 * Math.sin(lean), hz + 8.4 * Math.cos(lean)], head = [sh[0] + .9, sh[1] + 4.5], o = [], p = (q, y) => [q[0], y, q[1]], add = (q, d) => [q[0] + d[0], q[1] + d[1]];
+  const drawLeg = (g, y, m) => { const k1 = add(hip, g.pts[0]), an = add(hip, g.pts[1]), to = [an[0] + 2.7 * Math.cos(g.toe * .8), an[1] - .55 + 2.7 * Math.sin(g.toe * .8)]; o.push(rod(flat, p(hip, y * .5), p(k1, y), 1.4, m), rod(flat, p(k1, y), p(an, y), 1.12, m), rod(flat, p([an[0] - .3, an[1] - .6], y), p(to, y), .85, 'red'), ball(flat, p(k1, y), .95, 'joint')); return [k1, an]; };
+  const drawArm = (f, y, m) => { const a = (-.12 - .72 * Math.sin(f)) * s, b = a + .12 + 1.45 * s, e = [sh[0] + 5.6 * Math.sin(a), sh[1] - 5.6 * Math.cos(a)], w = [e[0] + 5.2 * Math.sin(b), e[1] - 5.2 * Math.cos(b)]; o.push(rod(flat, p(sh, y), p(e, y), 1.05, m), rod(flat, p(e, y), p(w, y), .92, m), ball(flat, p(e, y), .85, 'joint')); return [e, w]; };
+  const mid = t => [hip[0] + (sh[0] - hip[0]) * t, 0, hip[1] + (sh[1] - hip[1]) * t];
+  drawArm(phase + Math.PI, -2.4, 'wood far'); drawLeg(far, -1.7, 'wood far');
+  o.push(rod(flat, mid(.02), mid(.12), 2.1, 'wood mid'), ball(flat, mid(.36), 1.5, 'joint'), rod(flat, mid(.62), mid(.9), 2.75, 'wood mid'), rod(flat, p(sh, 0), p(head, 0), .75, 'wood far'), rod(flat, [head[0], 0, head[1] - .3], [head[0] + .35, 0, head[1] + .9], 2, 'wood'));
+  const [kn, an] = drawLeg(near, 1.7, 'wood'), [el, wr] = drawArm(phase, 2.4, 'wood'), dots = [[sh, 2.4], [el, 2.4], [wr, 2.4], [hip, 1.7], [kn, 1.7], [an, 1.7]];
+  o.push(ball(flat, p(sh, 2.4), 1.15, 'joint'), `<path class="pose-line" d="M${[hip, kn, an].map(q => flat.at(...p(q, 1.9)).map(f2)).join('L')}"/>`, ...dots.map(([q, y]) => ball(flat, p(q, y + .2), .5, 'pose-dot')));
+  return `<ellipse class="run-shadow" cx=".8" cy="-.6" rx="${f2(6.2 - hop)}" ry="1"/>` + o.join('');
+}

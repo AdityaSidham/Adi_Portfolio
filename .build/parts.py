@@ -5,7 +5,7 @@ import json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261208b"  # bump after any CSS or JS change
+V = "20261208e"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -21,7 +21,7 @@ HEAD = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#E9EAF5">
-  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))d.classList.add('fly','over');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
   <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%s">""" % V
@@ -50,6 +50,12 @@ MODELS = [
     ("hand", "FaceandHanddetection.html", "Face and Hand", "Face and Hand. Raise a finger, light an LED.", "See Face and Hand"),
     ("arm", "RoboticArm.html", "Robotic Arm", "Robotic Arm. It copies the tilt of your hand.", "See the Robotic Arm"),
 ]
+
+
+def words(line):
+    """One span per word, so a line can switch on like windows at dusk."""
+    w = line.split()
+    return " ".join('<span style="--i:%.2f">%s</span>' % (i / len(w), x) for i, x in enumerate(w))
 
 
 def bench():

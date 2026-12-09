@@ -1,11 +1,26 @@
 // The demos. Native controls hold the state; the drawings follow them.
 import { kit, UX, UZ } from './iso.js';
-import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile } from './models.js';
+import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile, runner } from './models.js';
 import { EXERCISES, newSet, step, angleAt, labelTier, alerts, TRIP } from './rules.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const each = (name, fn) => document.querySelectorAll(`[data-demo="${name}"]`).forEach(el => fn(el, s => el.querySelector(s), s => [...el.querySelectorAll(s)]));
 const put = (el, html) => { el.innerHTML = html; };
+const wait = ms => new Promise(r => setTimeout(r, ms)), ease = t => (t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+
+// Each demo plays itself once when it's first on screen, quietly for screen readers. Any touch or focus stops it.
+function firstLook(el, play, at = .6, watch = el) {
+  if (still.matches) return;
+  let mine = true; const live = el.querySelector('[role=status]');
+  const stop = () => { if (mine) { mine = false; live?.removeAttribute('aria-live'); } };
+  for (const ev of ['pointerdown', 'focusin', 'keydown']) el.addEventListener(ev, stop, { once: true });
+  new IntersectionObserver(async ([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect(); if (!mine) return;
+    live?.setAttribute('aria-live', 'off'); await play(() => mine && !document.hidden); stop();
+  }, { threshold: at }).observe(watch);
+}
+// Run draw(0 to 1) for ms, for as long as ok() holds.
+const tween = (ms, draw, ok) => new Promise(done => { let t0 = 0; const f = now => { if (!ok()) return done(); t0 ||= now; const t = Math.min(1, (now - t0) / ms); draw(t); t < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
 
 /* FitandFine: scan a label */
 each('label', (el, $, $$) => {
@@ -25,7 +40,7 @@ each('label', (el, $, $$) => {
   const show = stage => { scan.hidden = stage !== 'idle'; log.hidden = stage !== 'read'; reset.hidden = stage === 'idle'; fields.hidden = stage !== 'read'; };
   const idle = () => { clearTimeout(timer); photo.classList.remove('is-scanning'); scan.disabled = false; el.dataset.tier = ''; say.textContent = 'Pick a photo, then scan it.'; show('idle'); };
   el.addEventListener('change', e => { if (e.target.name === 'photo') { photo.dataset.photo = e.target.value; idle(); } });
-  scan.addEventListener('click', () => {
+  const read = mine => {
     const s = SCANS[photo.dataset.photo];
     scan.disabled = true; say.textContent = 'Reading the label…'; photo.classList.add('is-scanning');
     timer = setTimeout(() => {
@@ -33,9 +48,11 @@ each('label', (el, $, $$) => {
       el.dataset.tier = labelTier(s.score);
       say.textContent = SAY[el.dataset.tier](s.score);
       $$('input[inputmode]').forEach(i => { i.value = s[i.name]; });
-      show('read'); log.focus({ preventScroll: true });
+      show('read'); if (mine) log.focus({ preventScroll: true });
     }, still.matches ? 0 : 900);
-  });
+  };
+  scan.addEventListener('click', () => read(true));
+  firstLook(el, async ok => { await wait(500); if (ok()) read(false); });
   log.addEventListener('click', () => {
     const cal = Math.max(0, parseInt($('[name=cal]').value, 10) || 0);
     el.dataset.tier = 'high'; show('done');
@@ -94,14 +111,26 @@ each('reps', (el, $) => {
   handle.addEventListener('pointermove', e => { if (handle.hasPointerCapture(e.pointerId)) range.value = move(angleFrom(e)); });
   ['pointerup', 'pointercancel'].forEach(t => handle.addEventListener(t, () => handle.classList.remove('is-held')));
   pick((el.querySelector('[name=exercise]:checked') || { value: 'curl' }).value);
+  // one full curl, then a half one, to show the difference
+  firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } });
 });
 
-/* Chat-DB: ask a question */
+/* Chat-DB: ask a question, watch the query get written, then the answer */
 each('query', (el, $, $$) => {
+  let turn = 0;
+  const write = async (box, ok = () => true) => {
+    const pre = box.querySelector('pre'), sql = pre.dataset.sql ||= pre.textContent, id = ++turn;
+    if (still.matches) return;
+    const on = document.createElement('span'), rest = document.createElement('span'); rest.className = 'unwritten'; rest.textContent = sql; pre.replaceChildren(on, rest);
+    box.classList.add('is-asking'); let n = -1;
+    await tween(Math.min(1300, sql.length * 8), t => { const m = Math.round(sql.length * t); if (m !== n) { n = m; on.textContent = sql.slice(0, m); rest.textContent = sql.slice(m); } }, () => ok() && id === turn);
+    pre.textContent = sql; box.classList.remove('is-asking');
+  };
   $$('[data-q]').forEach(b => b.addEventListener('click', () => {
     $$('[data-q]').forEach(o => o.setAttribute('aria-pressed', o === b));
-    $$('[data-a]').forEach(a => { a.hidden = a.dataset.a !== b.dataset.q; });
+    $$('[data-a]').forEach(a => { a.hidden = a.dataset.a !== b.dataset.q; if (!a.hidden) write(a); });
   }));
+  firstLook(el, () => write($('[data-a]:not([hidden])')), .5);
 });
 
 /* SafeSense: light a match */
@@ -115,7 +144,7 @@ each('house', (el, $) => {
     return a;
   };
   const tell = a => { say.textContent = a.wifi ? 'Buzzer on. Text sent. Wi-Fi alert sent.' : 'Buzzer on. Text sent. No Wi-Fi alert, but the text got through.'; };
-  btn.addEventListener('click', () => {
+  const strike = () => {
     lit = !lit; cancelAnimationFrame(raf);
     btn.textContent = lit ? 'Put it out' : 'Light a match';
     if (!lit) { paint(0); say.textContent = 'All clear.'; return; }
@@ -128,7 +157,9 @@ each('house', (el, $) => {
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-  });
+  };
+  btn.addEventListener('click', strike);
+  firstLook(el, async ok => { await wait(300); if (!ok()) return; strike(); await wait(4200); if (ok() && lit) strike(); });
   down.addEventListener('change', () => { if (art.classList.contains('is-alarm')) tell(paint(700)); });
 });
 
@@ -138,6 +169,7 @@ each('hand', (el, $, $$) => {
   const show = n => { put(g, fingers(k, n, 9, 0)); leds.forEach((l, i) => l.classList.toggle('on', i < n)); };
   el.addEventListener('change', e => show(+e.target.value));
   show(+$(':checked').value);
+  firstLook(el, async ok => { for (const n of [0, 1, 2, 3, 4, 5, 3]) { await wait(n ? 420 : 900); if (!ok()) return; $$('input').forEach(i => { i.checked = +i.value === n; }); show(n); } });
 });
 
 /* Robotic arm: tilt to move */
@@ -164,4 +196,33 @@ each('arm', (el, $) => {
   t.addEventListener('pointermove', e => { if (!from || !t.hasPointerCapture(e.pointerId)) return; roll.value = from[2] + (e.clientX - from[0]) * .8; pitch.value = from[3] + (e.clientY - from[1]) * .8; go(); });
   ['pointerup', 'pointercancel'].forEach(n => t.addEventListener(n, () => { from = null; }));
   go();
+  firstLook(el, async ok => { await wait(900); await tween(3600, t => { pitch.value = 40 * Math.sin(t * Math.PI * 2); roll.value = -38 * Math.sin(t * Math.PI * 4) * Math.sin(t * Math.PI); want.grip = t > .4 && t < .9 ? 1 : 0; go(); }, ok); want.grip = 0; grip.textContent = 'Close grip'; go(); });
 });
+
+/* Training: pick a distance and it gets run, past a skyline that scrolls by */
+each('run', (el, $, $$) => {
+  const road = $('.road'), man = $('[data-part=runner]'), km = $('[data-out=km]'), bar = $('.run-bar i'), picks = $$('[data-km]'), layers = $$('.sky-line');
+  let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  layers.forEach((g, n) => { // two copies of 1600 units, so the loop has no seam
+    let d = '', lit = '';
+    for (let x = 0; x < 1580;) { const w = (n ? 46 : 26) + rnd() * 44, core = n ? 1 : 1 + 2.1 * Math.exp(-(((x - 900) / 230) ** 2)), h = ((n ? 22 : 40) + rnd() * (n ? 34 : 46)) * core; d += `M${x | 0} 200V${200 - h | 0}h${w | 0}V200z`; for (let y = 200 - h + 7; y < 186; y += 9) for (let q = x + 5; q < x + w - 6; q += 8) if (rnd() < .3) lit += `M${q | 0} ${y | 0}h3v4h-3z`; x += w + (n ? rnd() * 60 : 2); }
+    g.innerHTML = [0, 1600].map(x => `<g transform="translate(${x})"><path class="sky-b" d="${d}"/><path class="sky-w" d="${lit}"/></g>`).join('');
+  });
+  let phase = 1.1, at = 0, goal = 0, from = 0, t0 = 0, ms = 0, speed = 0, x = 0, raf = 0, last = 0, seen = false;
+  const paint = () => { put(man, runner(phase, speed)); km.textContent = at.toFixed(1); bar.style.transform = `scaleX(${at / 30})`; layers.forEach((g, n) => { g.style.transform = `translate3d(${-((x * (n ? .62 : .24)) % 1600)}px,0,0)`; }); road.style.transform = `translate3d(${-(x % 120)}px,0,0)`; };
+  const tick = now => {
+    const dt = last ? Math.min(50, now - last) : 16; last = now; raf = 0;
+    const t = ms ? Math.min(1, (t0 += dt) / ms) : 1, want = t < 1 ? 1 : 0; at = from + (goal - from) * (t < 1 ? t * t * (3 - 2 * t) : 1);
+    speed += (want - speed) * (1 - Math.exp(-dt / 260)); if (speed < .02 && !want) speed = 0;
+    phase += dt * .0155 * (.35 + .65 * speed) * (speed ? 1 : 0); x += dt * .42 * speed; paint();
+    if (seen && (speed || want)) raf = requestAnimationFrame(tick); else last = 0;
+  };
+  const run = b => { picks.forEach(o => o.setAttribute('aria-pressed', o === b)); goal = +b.dataset.km; if (still.matches) { at = goal; return paint(); } from = 0; t0 = 0; ms = 2600 + goal * 150; raf ||= requestAnimationFrame(tick); };
+  picks.forEach(b => b.addEventListener('click', () => run(b)));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && ms && (speed || t0 < ms)) raf ||= requestAnimationFrame(tick); }).observe(el);
+  if (still.matches) run(picks[3]); else { paint(); firstLook(el, async () => run(picks[3]), .6, $('.track')); }
+});
+
+/* Strava's own card for the 30 km run, loaded only when it's nearly on screen */
+const card = document.querySelector('.strava-embed-placeholder');
+if (card) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); document.body.append(Object.assign(document.createElement('script'), { src: 'https://strava-embeds.com/embed.js', async: true })); }, { rootMargin: '700px' }).observe(card);

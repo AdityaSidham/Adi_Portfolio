@@ -25,20 +25,33 @@
 {{HEADER}}
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1 id="hero-title">I'm Aditya Sidham.<br> I build things you can try.</h1>
-        <div class="hero-side">
-          <p>Applied AI, iOS and backend engineer in Los Angeles. On this table are small working models of six projects I built between 2018 and 2026. Touch one.</p>
-          <div class="hero-actions"><a class="btn" href="#contact">Start a conversation</a><a class="btn quiet" href="#work">See the work</a></div>
+    <div class="stage-fly">
+      <div class="cap cap-1">
+        <picture class="poster"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.avif" type="image/avif"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.jpg"><source srcset="assets/img/web/la-dusk.avif" type="image/avif"><img src="assets/img/web/la-dusk.jpg" width="1920" height="1200" alt="" fetchpriority="high"></picture>
+        <div class="wrap">
+          <h1 id="hero-title">I'm Aditya Sidham.<br> I build things you can try.</h1>
+          <p>Applied AI, iOS and backend engineer in Los Angeles.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Start a conversation</a><button class="btn quiet fly-in" type="button" hidden>Fly in</button></div>
         </div>
       </div>
-      <div class="bench-area"><div class="bench" style="{{RATIOS}}">
-        {{TABLES}}
-        {{MODELS}}
+      <div class="cap cap-2"><div class="wrap"><p>{{LINE2}}</p></div></div>
+      <div class="cap cap-3"><div class="wrap"><p>What I've built is on a table behind that lit window.</p></div></div>
+      <div class="desk" id="table">
+        <div class="wrap">
+          <div class="desk-copy">
+            <h2>Here's the table. Touch something.</h2>
+            <div><p>Small working models of six projects I built between 2018 and 2026.</p>
+            <div class="hero-actions"><a class="btn" href="#contact">Start a conversation</a><a class="btn quiet" href="#work">See the work</a></div></div>
+          </div>
+          <div class="bench-area"><div class="bench" style="{{RATIOS}}">
+            {{TABLES}}
+            {{MODELS}}
+          </div>
+          <div class="placard" aria-live="polite"><p>Pick a model and it will show you what it does.</p></div></div>
+        </div>
       </div>
-      <div class="placard" aria-live="polite"><p>Pick a model and it will show you what it does.</p></div></div>
     </div>
+    <div class="run" aria-hidden="true"></div>
   </section>
 
   <section class="band band-surface" id="work" aria-labelledby="work-title">
@@ -134,9 +147,33 @@
         </ul>
         <div class="off-clock">
           <picture><source srcset="assets/img/site/aditya-climbing.avif" type="image/avif"><img src="assets/img/site/aditya-climbing.jpg" width="540" height="720" loading="lazy" alt="Aditya from behind on a hilltop road above a wide valley"></picture>
-          <div><h3>Off the clock</h3><p>I lift, climb stairs and run. On October 10, 2026, I ran 30 km in 3 hours 54 minutes. <a href="https://www.strava.com/athletes/186930143">See my runs on Strava</a></p></div>
+          <div><h3>Off the clock</h3><p>I lift, climb stairs and run. My longest run so far is below.</p></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="training" id="training" aria-labelledby="training-title" data-demo="run">
+    <div class="wrap training-grid">
+      <div>
+        <h2 id="training-title">Goals you have to earn, one session at a time</h2>
+        <p>Training made me patient with slow progress and honest about feedback. You can't talk your way around a missed workout or a weak system. You put in the work, measure what happened, and adjust. It's the same loop I run on code.</p>
+        <ul class="dist">
+          <li><button type="button" data-km="5" aria-pressed="false"><b>5K</b> Tempo</button></li>
+          <li><button type="button" data-km="10" aria-pressed="false"><b>10K</b> Threshold</button></li>
+          <li><button type="button" data-km="21.1" aria-pressed="false"><b>21.1K</b> Half marathon</button></li>
+          <li><button type="button" data-km="30" aria-pressed="false"><b>30K</b> Long run</button></li>
+        </ul>
+        <a class="strava-link" href="https://www.strava.com/athletes/186930143"><img src="assets/img/web/logos/strava.svg" alt="Strava" width="432" height="91" loading="lazy"> <span>Follow the training log</span></a>
+      </div>
+      <div class="strava-card"><p>30 km on October 10, 2026, in 3 hours 54 minutes.</p>
+        <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="20535783831" data-style="standard" data-from-embed="false" data-token="TU9Vz1-xBWii8xB62qCuWLX9Pn0pjeDvGRZipuWORAI"></div></div>
+    </div>
+    <div class="track" aria-hidden="true">
+      <svg class="sky" viewBox="0 0 1600 200" preserveAspectRatio="xMinYMax slice"><g class="sky-line back"></g><g class="sky-line front"></g></svg>
+      <div class="ground"><i class="road"></i></div>
+      <svg class="man" viewBox="-13 -33 28 34.5"><g data-part="runner"></g></svg>
+      <p class="run-km"><b data-out="km">0.0</b> km</p><div class="run-bar"><i></i></div>
     </div>
   </section>
 
@@ -161,7 +198,7 @@
 </main>
 {{FOOTER}}
 <script type="module" src="assets/js/main.js?v={{V}}"></script>
-<script type="module" src="assets/js/bench.js?v={{V}}"></script>
+<script type="module" src="assets/js/flight.js?v={{V}}"></script>
 <script type="module" src="assets/js/demos.js?v={{V}}"></script>
 </body>
 </html>

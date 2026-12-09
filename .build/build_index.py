@@ -11,7 +11,7 @@ def main():
     t = parts.read("index_template.html")
     for k, v in {
         "LD": parts.read("ld.json").replace("{{SITE}}", parts.SITE), "HEAD": parts.HEAD, "HEADER": parts.header(), "FOOTER": parts.FOOTER,
-        "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
+        "LINE2": parts.words("I moved from Mumbai to Los Angeles for a master's in applied data science at USC."), "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
         "DEMO_LABEL": parts.LABEL, "DEMO_REPS": parts.REPS, "DEMO_QUERY": parts.query(),
         "DEMO_HOUSE": parts.HOUSE, "DEMO_HAND": parts.HAND, "DEMO_ARM": parts.ARM, "V": parts.V, "SITE": parts.SITE,
     }.items():
