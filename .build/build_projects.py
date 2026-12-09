@@ -182,7 +182,7 @@ P["FitandFine.html"]["extra_sections"] = (
     + stats([("&lt;500ms", "barcode to food card"), ("50,000+", "USDA food records"), ("&gt;85%", "label-field accuracy in testing"), ("4", "AI features built on Gemini")])
 )
 P["FitandFine.html"]["learned"] = learned("What I learned", [
-    "The most useful lesson was that <strong>AI architecture is product architecture</strong>. Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.",
+    "Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.",
     "Four narrow features beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.",
     "Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.",
 ])
@@ -217,7 +217,7 @@ P["ChatDB.html"]["gallery"] = "".join([
 
 P["FireandSmokeDetectionPage.html"]["extra_sections"] = stats([("3", "alert paths: local, GSM, Wi-Fi"), ("4", "person team, led from build to demo"), ("Finalist", "CIIA exhibition")])
 P["FireandSmokeDetectionPage.html"]["learned"] = learned("What I learned", [
-    "Real-world systems live on redundancy, calibration and clear failure behavior. <strong>A safety system cannot assume one network path will always be available</strong>, which is why GSM and Wi-Fi fire in parallel rather than as a fallback chain.",
+    "<strong>A safety system cannot assume one network path will always be available</strong>, which is why GSM and Wi-Fi fire in parallel rather than as a fallback chain.",
     "Leading four people through a build and a live demo also taught me to design for the worst demo conditions, not the best ones.",
 ])
 P["FireandSmokeDetectionPage.html"]["gallery"] = "".join([

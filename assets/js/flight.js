@@ -20,7 +20,8 @@ async function start() {
   // caption: starts in, fully in, starts out, gone
   const caps = [[-1, 0, .13, .185], [.22, .275, .41, .455], [.50, .55, .685, .73]].map((at, i) => ({ at, el: $(`.cap-${i + 1}`), k: -1 }));
   const canvas = Object.assign(document.createElement('canvas'), { className: 'city' }); canvas.setAttribute('aria-hidden', 'true'); stage.prepend(canvas);
-  let city = null, shown = 0, target = 0, last = 0, raf = 0, seen = true, landed = false, over = null, nx = 0, ny = 0, mx = 0, my = 0, scale = 1, slow = 0, frames = 0, drawn = -1, auto = 0, first = true;
+  let city = null, shown = 0, target = 0, last = 0, raf = 0, seen = true, landed = false, over = null, nx = 0, ny = 0, mx = 0, my = 0, scale = 1, drawn = -1, auto = 0, first = true, born = 0, hz = 16.7, good = 0, rest = false, restAt = 0;
+  const ft = [];
   const range = () => hero.offsetHeight - stage.offsetHeight, top = () => hero.getBoundingClientRect().top + scrollY;
   let R = range(), T = top();
   const read = () => { target = clamp((scrollY - T) / R); };
@@ -48,8 +49,9 @@ async function start() {
     const k = a.toFixed(3); if (k !== pin) { pin = k; tag.style.opacity = k; }
   }
   function size() {
-    const w = stage.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 2), px = Math.min(1, Math.sqrt((innerWidth < 700 ? 1.5e6 : 4.2e6) / (w * h * dpr * dpr)));
-    city?.resize(Math.round(w * dpr * px * scale), Math.round(h * dpr * px * scale)); drawn = -1;
+    // native resolution on phones and laptops; only very large screens get a little less
+    const w = stage.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2), px = Math.min(1, Math.sqrt((innerWidth < 700 ? 2.6e6 : 8.4e6) / (w * h * dpr * dpr))), k = rest ? 1 : scale;
+    city?.resize(Math.round(w * dpr * px * k), Math.round(h * dpr * px * k)); drawn = -1;
   }
   const wake = () => { if (!dead && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
   function tick(now) {
@@ -57,8 +59,19 @@ async function start() {
     shown += (target - shown) * (1 - Math.pow(1 - .16, dt / 16.667)); if (Math.abs(target - shown) < .00008) shown = target;
     nx += (mx - nx) * (1 - Math.pow(.95, dt / 16.667)); ny += (my - ny) * (1 - Math.pow(.95, dt / 16.667));
     const p = Math.min(1, shown / .965); layout(shown);
-    if (city && !(p >= 1 && drawn === 1)) { city.draw(p, now / 1000, nx, ny); drawn = p; mark(p); if (first) { first = false; stage.classList.add('is-live'); } }
-    if (city && p < .95 && dt < 59 && ++frames > 20) { slow += dt; if (frames >= 65) { const avg = slow / 45; frames = 0; slow = 0; if (avg > 19.5 && scale > .5) { scale *= .82; size(); } } } // hold a steady frame rate on slower GPUs
+    if (city && !(p >= 1 && drawn === 1)) { city.draw(p, now / 1000, nx, ny); drawn = p; mark(p); if (first) { first = false; born = now; stage.classList.add('is-live'); } }
+    // hold a steady frame rate on slower GPUs: judge the median frame against the screen's own refresh, skip the load, and come back up when there's room
+    if (city && !rest && born && p < .95 && dt < 100 && now - born > 1500) {
+      ft.push(dt);
+      if (ft.length === 40) {
+        const med = ft.sort((a, b) => a - b)[20]; ft.length = 0; hz = Math.min(hz, med);
+        if (med > Math.max(hz * 1.45, 21) && scale > .6) { scale = Math.max(.6, scale * .85); good = 0; size(); }
+        else if (med < hz * 1.15 && scale < 1 && ++good >= 3) { scale = Math.min(1, scale / .85); good = 0; size(); }
+      }
+    }
+    // when the camera stops, draw at full size even if the GPU needed a smaller canvas while moving
+    if (shown === target) { if (!restAt) restAt = now; else if (!rest && scale < 1 && now - restAt > 450) { rest = true; size(); } }
+    else { restAt = 0; if (rest) { rest = false; size(); } }
     if (!(shown === target && p >= 1)) raf = requestAnimationFrame(tick); else last = 0;
   }
 

@@ -73,7 +73,7 @@ export function hillAt(narrow) {
 }
 
 export function buildCity({ narrow = false, small = false } = {}) {
-  const B = new Batch(small ? 170000 : 330000), R = rng(7), K = KIND, hill = hillAt(narrow);
+  const B = new Batch(small ? 220000 : 400000), R = rng(7), K = KIND, hill = hillAt(narrow);
   const P = []; // points of light: u v z, r g b, size, mode, phase, speed
   const light = (u, v, z, c, size, mode = 0, phase = R(), speed = 0) => P.push(u, v, z, c[0], c[1], c[2], size, mode, phase, speed);
   const SODIUM = [1, .56, .22], LED = [1, .83, .62], WHITE = [.92, .95, 1], RED = [1, .1, .06];
@@ -125,8 +125,9 @@ export function buildCity({ narrow = false, small = false } = {}) {
     const near = i < houses * .5, v = near ? 22 + R() * 900 : 600 + R() * 1750, span = 260 + v * .62, a = Math.round((R() - .5) * 2 * span / A), b = Math.floor(v / C);
     const edge = R() < .5 ? -1 : 1, u = a * A + A / 2 + edge * (14 + R() * 20), vv = b * C + 36 + R() * (C - 44); // stay inside the block
     if (Math.abs(u - freeway(vv)) < 46 || campus(u, vv, 14) || hill(u, vv) > GROUND + 4) continue;
-    const avenue = R() < .16, h = avenue ? 10 + R() * (Math.abs(u) < 70 ? 8 : 26) : 4.5 + R() * 5, w = avenue ? 18 + R() * 14 : 10 + R() * 8;
-    B.box(u, vv, GROUND, w, w * (.7 + R() * .5), h, { color: pick(STONE), kind: K.facade, seed: R(), lit: .16 + R() * .24 }, { color: pick([[.30, .24, .25], [.24, .23, .29], [.34, .29, .30], [.18, .18, .24]]) });
+    // mostly one- and two-storey houses; a few low commercial blocks along the avenues
+    const avenue = R() < .14, h = avenue ? 7 + R() * (Math.abs(u) < 70 ? 6 : 17) : 3.6 + R() * 3, w = avenue ? 18 + R() * 14 : 11 + R() * 7;
+    B.box(u, vv, GROUND, w, w * (.7 + R() * .5), h, { color: pick(STONE), kind: K.facade, seed: R(), lit: avenue ? .2 + R() * .2 : .1 + R() * .18 }, { color: pick([[.30, .24, .25], [.24, .23, .29], [.34, .29, .30], [.18, .18, .24]]) });
   }
 
   /* ---------- the hillside and Griffith Observatory ---------- */
@@ -172,6 +173,17 @@ export function buildCity({ narrow = false, small = false } = {}) {
   };
   for (const [u, v, h, s] of narrow ? [[30, 3146, 18, 1.1], [36, 3128, 15, 1], [-62, 3120, 15, 1]] : [[52, 3152, 21, 1.2], [59, 3134, 17, 1.1], [66, 3160, 19, 1.15], [-122, 3166, 17, 1.1], [-136, 3120, 18, 1.1]]) palm(u, v, hill(u, v) - .5, h, s);
   for (let i = 0; i < (small ? 14 : 44); i++) { const u = Math.round((R() - .5) * 9) * A + 11, v = 190 + R() * 800; if (!campus(u, v, 6)) palm(u, v, GROUND, 15 + R() * 8, 1.2, 11, 3); }
+  // what makes it LA from the air: boulevards lined with tall palms running toward downtown, and leafy blocks between them
+  const street = v => { const d = ((v - 18) % C + C) % C; return d < 13 || d > C - 13; };
+  for (const a of small ? [-1, 2] : [-2, -1, 1, 2]) for (const side of [-1, 1]) for (let v = 250 + R() * 20; v < 2280; v += small ? 44 : 34) {
+    const u = a * A + side * 11 + (R() - .5) * 1.4, vv = v + (R() - .5) * 5;
+    if (!street(vv) && !campus(u, vv, 8) && Math.abs(u - freeway(vv)) > 40 && hill(u, vv) < GROUND + 2) palm(u, vv, GROUND, 24 + R() * 6, 1.15, 9, 3);
+  }
+  for (let i = 0, n = 0; i < 5000 && n < (small ? 400 : 900); i++) {
+    const v = 150 + R() * 2150, span = 260 + v * .62, u = Math.round((R() - .5) * 2 * span / A) * A + A / 2 + (R() - .5) * 76, vv = Math.floor(v / C) * C + 38 + R() * (C - 48);
+    if (Math.abs(u - freeway(vv)) < 44 || campus(u, vv, 10) || hill(u, vv) > GROUND + 3) continue;
+    const r = 2.8 + R() * 2.6; n++; B.dome(u, vv, GROUND + r * .5 + R() * 1.5, r, { color: pick([[.055, .08, .065], [.065, .09, .06], [.05, .07, .068]]) }, 2, 4);
+  }
 
   /* ---------- USC ---------- */
   // Red brick, cast stone and clay tile, the way the old campus is built. The window we fly into is on the hall's main floor.

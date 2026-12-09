@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261209a"  # bump after any CSS or JS change
+V = "20261209b"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -87,7 +87,7 @@ REPS = """<div class="demo demo-reps" data-demo="reps" id="fitform-demo">
             <p class="say" role="status">Drag the wrist or use the slider.</p>
             <button class="btn" type="button" data-do="cam" aria-pressed="false">%s<span>Use your camera</span></button>
           </div>
-          <p class="note">Same thresholds as the original Python. The camera demo downloads about 10 MB once. Your video stays on your device.</p>
+          <p class="note">It uses the same thresholds as the original Python code. The camera demo downloads about 10 MB once. Your video stays on your device.</p>
         </div>""" % (art("figure-demo"), radios("exercise", "Exercise", [("curl", "Curl"), ("press", "Press"), ("squat", "Squat")]), icon("camera"))
 
 QUERIES = [

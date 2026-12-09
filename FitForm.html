@@ -141,7 +141,7 @@
 <li><strong>Joint angles.</strong> Relevant landmark triplets become angles every frame: hip-knee-ankle for squats, shoulder-elbow-wrist for curls.</li>
 <li><strong>State machine per exercise.</strong> Angles drive an up/down stage detector, and a rep counts only on a full cycle that stays inside the posture thresholds.</li>
 <li><strong>Live correction.</strong> OpenCV overlays the skeleton, stage, angle and counters directly on the video so form can be fixed mid-set.</li>
-<li><strong>Steady under real conditions.</strong> Confidence filtering and temporal smoothing keep it at 25 FPS on a laptop CPU and cut false rep counts by 30% across 120 annotated clips, including fast and partly hidden movements.</li>
+<li><strong>Steady under real conditions.</strong> Confidence filtering and temporal smoothing keep it at 25 FPS on a laptop CPU and cut false rep counts by 30% across 120 clips we annotated ourselves, including fast and partly hidden movements.</li>
 <li><strong>Session logging.</strong> Counts per exercise are collected with Pandas for review after the workout.</li></ul>
       </section>
       <section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">33</div><div class="lbl">body landmarks per frame</div></div><div class="stat"><div class="num">25 FPS</div><div class="lbl">on a laptop CPU</div></div><div class="stat"><div class="num">−30%</div><div class="lbl">false rep counts across 120 annotated clips</div></div></div></section>

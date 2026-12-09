@@ -107,7 +107,7 @@
       <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
       <p class="p-kicker">LLM application. Team lead.</p>
       <h1 class="p-title" id="p-title">Chat-DB: ask the question before you remember the syntax.</h1>
-      <p class="p-lede">A Gemini-powered application that turns plain-language questions into MySQL or MongoDB queries. It cut query-construction time by roughly 60% for people who were not comfortable writing database syntax by hand.</p>
+      <p class="p-lede">A Gemini-powered application that turns plain-language questions into MySQL or MongoDB queries. In our testing, it cut the time to write a query by about 60% for people who weren't comfortable with database syntax.</p>
       <dl class="meta-grid">
         <div><dt>Category</dt><dd>LLM application, data tooling</dd></div>
         <div><dt>Stack</dt><dd>Python, Streamlit, Google Gemini API, MySQL, MongoDB, pytest</dd></div>
@@ -133,14 +133,14 @@
       <section id="overview" data-reveal>
         <h2>Overview</h2>
         <div class="prose"><p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets the query and its result together.</p>
-<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration. The project also showed us where language models need structure: real schema context and dialect-specific instructions.</p></div>
+<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration.</p></div>
       </section>
       <section id="how" data-reveal>
         <h2>How it works</h2>
         <ul class="bullets"><li><strong>Schema grounding.</strong> On connect, the app reads available tables, collections and fields, then compresses that schema into the model context so Gemini generates against the real database instead of guessing names.</li>
 <li><strong>Dialect-aware prompting.</strong> Separate prompt paths handle SQL and MongoDB's aggregation pipeline, because the two engines need different syntax and reasoning.</li>
 <li><strong>Query and result together.</strong> The app shows the generated query next to its result table, so the two can be compared.</li>
-<li><strong>Measured, not assumed.</strong> A pytest evaluation suite of 150 labeled questions reached 92% result correctness and caught 12 regressions before release.</li></ul>
+<li><strong>Tested.</strong> Our pytest suite of 150 labeled questions reached 92% result correctness and caught 12 regressions before release. The suite isn't public.</li></ul>
       </section>
       <section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">~60%</div><div class="lbl">faster query construction</div></div><div class="stat"><div class="num">92%</div><div class="lbl">correct on 150 labeled test questions</div></div><div class="stat"><div class="num">12</div><div class="lbl">regressions caught before release</div></div></div></section>
       <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>Language models need structure to be trustworthy near a database. <strong>Real schema context and dialect-specific instructions</strong> did more for output quality than any amount of prompt polish.</p><p>Leading the team taught me to split an ambiguous brief into reviewable pieces.</p></div></section>
