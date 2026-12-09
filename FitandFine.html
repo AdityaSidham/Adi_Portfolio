@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FitandFine | Aditya Sidham</title>
-  <meta name="description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label OCR, Apple Health data and a four-agent Claude system behind a native SwiftUI app.">
+  <meta name="description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.">
   <meta name="theme-color" content="#0D1424">
   <link rel="canonical" href="https://adityasidham.site/FitandFine.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Sidham">
   <meta property="og:title" content="FitandFine | Aditya Sidham">
-  <meta property="og:description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label OCR, Apple Health data and a four-agent Claude system behind a native SwiftUI app.">
+  <meta property="og:description" content="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.">
   <meta property="og:url" content="https://adityasidham.site/FitandFine.html">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-fitandfine.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261012q">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -107,10 +107,10 @@
       <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
       <p class="p-kicker">Flagship. Applied AI and native iOS.</p>
       <h1 class="p-title" id="p-title">FitandFine: nutrition tracking that adapts to the person using it.</h1>
-      <p class="p-lede">A native iOS platform that combines fast food logging, nutrition-label OCR, Apple Health data and four specialized Claude agents. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.</p>
+      <p class="p-lede">A native iOS platform that combines fast food logging, nutrition-label reading, Apple Health data and four AI features built on Gemini. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.</p>
       <dl class="meta-grid">
         <div><dt>Category</dt><dd>Applied AI, native iOS, backend</dd></div>
-        <div><dt>Stack</dt><dd>Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Claude API, OpenCV, Tesseract, AWS S3, Lambda, API Gateway, CloudWatch</dd></div>
+        <div><dt>Stack</dt><dd>Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Gemini API, AWS</dd></div>
         <div><dt>Timeline</dt><dd>Apr 2026 – now</dd></div>
         <div><dt>Recognition</dt><dd><span class="pill">Solo build</span><br>Design, iOS, backend and AI layer</dd></div>
       </dl>
@@ -124,7 +124,7 @@
       <ol>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#agents">The four agents</a></li><li><a href="#impact">Results</a></li>
+        <li><a href="#agents">The four AI features</a></li><li><a href="#impact">Results</a></li>
         <li><a href="#learned">What I learned</a></li>
         <li><a href="#gallery">Gallery</a></li>
       </ol>
@@ -133,7 +133,7 @@
       <section id="overview" data-reveal>
         <h2>Overview</h2>
         <div class="prose"><p>Most nutrition apps are good at recording what happened. They are less useful when a routine changes, the initial calorie estimate is wrong, or logging becomes too slow to keep up. <strong>I built FitandFine to close the gap between tracking and adaptation.</strong></p>
-<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, asynchronous OCR, analytics and four specialized Claude agents.</p>
+<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, label reading, analytics and four AI features built on Gemini.</p>
 <p>It is the clearest expression of the kind of engineer I want to be: close to the user, comfortable across the stack, and willing to stay with a problem past the demo.</p></div>
       </section>
       <section id="how" data-reveal>
@@ -142,11 +142,10 @@
 <li><strong>Let AI interpret, not silently decide.</strong> The AI layer can parse a label, explain a weekly pattern, suggest a meal or propose a calorie change. It never moves a goal without confirmation.</li>
 <li><strong>Use personal context carefully.</strong> HealthKit supplies steps, active calories and sleep, which the analysis combines with food logs and weight trend rather than treating every day as identical.</li>
 <li><strong>Keep long work off the request path.</strong> Celery workers run OCR and the scheduled weekly analysis, so the interface never waits on an unpredictable model call.</li>
-<li><strong>Automate the slow pipeline.</strong> The food catalog refresh runs on S3, Lambda and API Gateway and dropped from 25 minutes to 8, with retries, CloudWatch alarms, and unit and integration tests covering 85% of the backend.</li>
 <li><strong>Close the loop.</strong> The calorie target re-fits against observed weight trend and activity instead of staying fixed to the formula it started with.</li></ul>
       </section>
-      <section id="agents" data-reveal><h2 class="display">The four agents</h2><ul class="bullets"><li><strong>Food Parser.</strong> After OpenCV and Tesseract pull text off a nutrition label, this agent turns noisy OCR into structured nutrition data and returns per-field confidence. High confidence flows into the log; anything uncertain goes to a review screen.</li><li><strong>Diet Analysis.</strong> Reads a seven-day summary of logs, weight direction and goal settings, then reports adherence patterns, macro imbalances and meal-timing issues in priority order.</li><li><strong>Recommendation.</strong> Uses remaining macros, dietary restrictions, allergies and budget to suggest realistic meals rather than a generic food list.</li><li><strong>Progress Evaluator.</strong> Compares four weeks of weight and calorie adherence and tries to tell a consistency problem apart from a genuine plateau before proposing a change.</li></ul><div class="prose" style="margin-top:20px"><p>A central orchestrator routes each request to the right agent. The agents never call one another, which keeps responsibilities clear and makes every output easy to validate on its own.</p></div></section><section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">&lt;500ms</div><div class="lbl">barcode to food card</div></div><div class="stat"><div class="num">50,000+</div><div class="lbl">USDA food records</div></div><div class="stat"><div class="num">&gt;85%</div><div class="lbl">label-field accuracy in testing</div></div><div class="stat"><div class="num">4</div><div class="lbl">specialized Claude agents</div></div><div class="stat"><div class="num">25 → 8 min</div><div class="lbl">catalog refresh on AWS Lambda</div></div><div class="stat"><div class="num">85%</div><div class="lbl">backend test coverage</div></div></div></section>
-      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>The most useful lesson was that <strong>AI architecture is product architecture</strong>. Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.</p><p>Specialized agents beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.</p><p>Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.</p></div></section>
+      <section id="agents" data-reveal><h2 class="display">The four AI features</h2><ul class="bullets"><li><strong>Food Parser.</strong> Gemini reads the label photo and returns structured nutrition data with one confidence score. When the score is low, the app asks you to check the numbers.</li><li><strong>Diet Analysis.</strong> Reads a seven-day summary of logs, weight direction and goal settings, then reports adherence patterns, macro imbalances and meal-timing issues in priority order.</li><li><strong>Recommendation.</strong> Uses remaining macros, dietary restrictions, allergies and budget to suggest realistic meals rather than a generic food list.</li><li><strong>Progress Evaluator.</strong> Compares four weeks of weight and calorie adherence and tries to tell a consistency problem apart from a genuine plateau before proposing a change.</li></ul><div class="prose" style="margin-top:20px"><p>Each feature has its own context and its own output format, which makes every result easy to check on its own.</p></div></section><section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">&lt;500ms</div><div class="lbl">barcode to food card</div></div><div class="stat"><div class="num">50,000+</div><div class="lbl">USDA food records</div></div><div class="stat"><div class="num">&gt;85%</div><div class="lbl">label-field accuracy in testing</div></div><div class="stat"><div class="num">4</div><div class="lbl">AI features built on Gemini</div></div></div></section>
+      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>The most useful lesson was that <strong>AI architecture is product architecture</strong>. Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.</p><p>Four narrow features beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.</p><p>Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.</p></div></section>
       <section id="gallery" data-reveal>
         <h2>Gallery</h2>
         <div class="gallery"><figure class="is-phone"><img src="assets/img/web/fitandfine-dashboard.jpg" alt="FitandFine dashboard with calorie ring, macro bars and streak tracker" loading="lazy"><figcaption>Dashboard: calories, macros, streak</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-foodlog.jpg" alt="FitandFine food log grouped into breakfast, lunch, dinner and snack" loading="lazy"><figcaption>Food log by meal, with macro chips</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-coach.jpg" alt="FitCoach answering a question about protein using the user's own logs" loading="lazy"><figcaption>FitCoach, grounded in your own logs</figcaption></figure><figure class="is-phone"><img src="assets/img/web/fitandfine-analytics.jpg" alt="FitandFine analytics with 30-day averages, calorie trend and macro split" loading="lazy"><figcaption>Analytics: trend and macro split</figcaption></figure></div>
@@ -180,6 +179,6 @@
   <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <img src="" alt="">
 </dialog>
-<script src="assets/js/main.js?v=20261012q" defer></script>
+<script src="assets/js/main.js?v=20261208a" defer></script>
 </body>
 </html>

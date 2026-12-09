@@ -5,23 +5,22 @@ P = {}
 
 P["FitandFine.html"] = dict(
     title="FitandFine", og="assets/img/web/fitandfine-dashboard.jpg",
-    desc="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label OCR, Apple Health data and a four-agent Claude system behind a native SwiftUI app.",
+    desc="FitandFine is a solo-built iOS nutrition platform with barcode scanning, label reading, Apple Health data and four Gemini features behind a native SwiftUI app.",
     kicker="Flagship. Applied AI and native iOS.",
     title_html="FitandFine: nutrition tracking that adapts to the person using it.",
-    lede="A native iOS platform that combines fast food logging, nutrition-label OCR, Apple Health data and four specialized Claude agents. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.",
-    category="Applied AI, native iOS, backend", stack="Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Claude API, OpenCV, Tesseract, AWS S3, Lambda, API Gateway, CloudWatch",
+    lede="A native iOS platform that combines fast food logging, nutrition-label reading, Apple Health data and four AI features built on Gemini. Instead of handing everyone the same static calorie formula, it compares the plan with real behavior and proposes adjustments the user can review.",
+    category="Applied AI, native iOS, backend", stack="Swift, SwiftUI, SwiftData, HealthKit, AVFoundation, FastAPI, PostgreSQL, Redis, Celery, Gemini API, AWS",
     when="Apr 2026 – now", recognition='<span class="pill">Solo build</span><br>Design, iOS, backend and AI layer',
     cover="assets/img/web/fitandfine-dashboard.jpg", cover_alt="FitandFine dashboard: calorie ring, macro bars and the daily streak", cover_class=" is-phone",
     overview="""<p>Most nutrition apps are good at recording what happened. They are less useful when a routine changes, the initial calorie estimate is wrong, or logging becomes too slow to keep up. <strong>I built FitandFine to close the gap between tracking and adaptation.</strong></p>
-<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, asynchronous OCR, analytics and four specialized Claude agents.</p>
+<p>The app handles barcode lookup, manual entry, nutrition-label scanning, daily logs, macro trends, weight tracking, and activity and sleep from Apple Health, with an AI coach grounded in the user's own history. Behind the interface, a FastAPI backend coordinates food data, label reading, analytics and four AI features built on Gemini.</p>
 <p>It is the clearest expression of the kind of engineer I want to be: close to the user, comfortable across the stack, and willing to stay with a problem past the demo.</p>""",
     how="""<li><strong>Make the frequent action fast.</strong> Barcode scanning returns a matching food card in under 500 ms against more than 50,000 USDA items. Redis caches repeat lookups; SwiftData keeps previously used foods available offline.</li>
 <li><strong>Let AI interpret, not silently decide.</strong> The AI layer can parse a label, explain a weekly pattern, suggest a meal or propose a calorie change. It never moves a goal without confirmation.</li>
 <li><strong>Use personal context carefully.</strong> HealthKit supplies steps, active calories and sleep, which the analysis combines with food logs and weight trend rather than treating every day as identical.</li>
 <li><strong>Keep long work off the request path.</strong> Celery workers run OCR and the scheduled weekly analysis, so the interface never waits on an unpredictable model call.</li>
-<li><strong>Automate the slow pipeline.</strong> The food catalog refresh runs on S3, Lambda and API Gateway and dropped from 25 minutes to 8, with retries, CloudWatch alarms, and unit and integration tests covering 85% of the backend.</li>
 <li><strong>Close the loop.</strong> The calorie target re-fits against observed weight trend and activity instead of staying fixed to the formula it started with.</li>""",
-    toc_extra='<li><a href="#agents">The four agents</a></li><li><a href="#impact">Results</a></li>',
+    toc_extra='<li><a href="#agents">The four AI features</a></li><li><a href="#impact">Results</a></li>',
     extra_sections=None,  # filled in build script
     gallery=None,
     next_href="FitForm.html", next_title="FitForm",
@@ -51,20 +50,18 @@ P["FitForm.html"] = dict(
 
 P["ChatDB.html"] = dict(
     title="Chat-DB", og="assets/img/web/chatdb-cover.svg?v=20261012",
-    desc="Chat-DB translates plain-language questions into reviewable MySQL and MongoDB queries using the Gemini API and Streamlit.",
+    desc="Chat-DB translates plain-language questions into MySQL and MongoDB queries using the Gemini API and Streamlit.",
     kicker="LLM application. Team lead.",
     title_html="Chat-DB: ask the question before you remember the syntax.",
-    lede="A Gemini-powered application that turns plain-language questions into reviewable MySQL or MongoDB queries. It cut query-construction time by roughly 60% for people who were not comfortable writing database syntax by hand.",
+    lede="A Gemini-powered application that turns plain-language questions into MySQL or MongoDB queries. It cut query-construction time by roughly 60% for people who were not comfortable writing database syntax by hand.",
     category="LLM application, data tooling", stack="Python, Streamlit, Google Gemini API, MySQL, MongoDB, pytest",
     when="Mar – May 2025, USC", recognition='<span class="pill">Team lead</span><br>Four-person graduate project',
     cover="assets/img/web/chatdb-cover.svg?v=20261012", cover_alt="Chat-DB converting an English question into a SQL query with a run button", cover_class="",
-    overview="""<p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets a query they can review, edit and run.</p>
-<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration. The project also showed us where language models need structure: real schema context, dialect-specific instructions and a human-controlled execution step.</p>""",
+    overview="""<p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets the query and its result together.</p>
+<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration. The project also showed us where language models need structure: real schema context and dialect-specific instructions.</p>""",
     how="""<li><strong>Schema grounding.</strong> On connect, the app reads available tables, collections and fields, then compresses that schema into the model context so Gemini generates against the real database instead of guessing names.</li>
 <li><strong>Dialect-aware prompting.</strong> Separate prompt paths handle SQL and MongoDB's aggregation pipeline, because the two engines need different syntax and reasoning.</li>
-<li><strong>Review before run.</strong> The generated query appears in an editable block. Nothing executes until the user confirms.</li>
-<li><strong>Results and explanation.</strong> After execution the app renders the result table and explains in plain language what the query did.</li>
-<li><strong>Guard rails.</strong> Potentially destructive statements are flagged and need an extra confirmation.</li>
+<li><strong>Query and result together.</strong> The app shows the generated query next to its result table, so the two can be compared.</li>
 <li><strong>Measured, not assumed.</strong> A pytest evaluation suite of 150 labeled questions reached 92% result correctness and caught 12 regressions before release.</li>""",
     toc_extra='<li><a href="#impact">Results</a></li>',
     extra_sections=None, gallery=None,

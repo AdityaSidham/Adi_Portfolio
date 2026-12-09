@@ -170,20 +170,20 @@ from projects_data import P
 
 # ---- per-project galleries, stats and reflections ----
 P["FitandFine.html"]["extra_sections"] = (
-    '<section id="agents" data-reveal><h2 class="display">The four agents</h2>'
+    '<section id="agents" data-reveal><h2 class="display">The four AI features</h2>'
     '<ul class="bullets">'
-    '<li><strong>Food Parser.</strong> After OpenCV and Tesseract pull text off a nutrition label, this agent turns noisy OCR into structured nutrition data and returns per-field confidence. High confidence flows into the log; anything uncertain goes to a review screen.</li>'
+    '<li><strong>Food Parser.</strong> Gemini reads the label photo and returns structured nutrition data with one confidence score. When the score is low, the app asks you to check the numbers.</li>'
     '<li><strong>Diet Analysis.</strong> Reads a seven-day summary of logs, weight direction and goal settings, then reports adherence patterns, macro imbalances and meal-timing issues in priority order.</li>'
     '<li><strong>Recommendation.</strong> Uses remaining macros, dietary restrictions, allergies and budget to suggest realistic meals rather than a generic food list.</li>'
     '<li><strong>Progress Evaluator.</strong> Compares four weeks of weight and calorie adherence and tries to tell a consistency problem apart from a genuine plateau before proposing a change.</li>'
     '</ul>'
-    '<div class="prose" style="margin-top:20px"><p>A central orchestrator routes each request to the right agent. The agents never call one another, which keeps responsibilities clear and makes every output easy to validate on its own.</p></div>'
+    '<div class="prose" style="margin-top:20px"><p>Each feature has its own context and its own output format, which makes every result easy to check on its own.</p></div>'
     '</section>'
-    + stats([("&lt;500ms", "barcode to food card"), ("50,000+", "USDA food records"), ("&gt;85%", "label-field accuracy in testing"), ("4", "specialized Claude agents"), ("25 → 8 min", "catalog refresh on AWS Lambda"), ("85%", "backend test coverage")])
+    + stats([("&lt;500ms", "barcode to food card"), ("50,000+", "USDA food records"), ("&gt;85%", "label-field accuracy in testing"), ("4", "AI features built on Gemini")])
 )
 P["FitandFine.html"]["learned"] = learned("What I learned", [
     "The most useful lesson was that <strong>AI architecture is product architecture</strong>. Confidence thresholds, review states, response streaming, background execution and user confirmation mattered as much as the prompts did.",
-    "Specialized agents beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.",
+    "Four narrow features beat one general-purpose prompt here. Parsing a label, analyzing a week, suggesting a meal and evaluating a plateau need different context and different output rules, and separate schemas make each one testable.",
     "Next: meal planning, food-photo estimation, an Apple Watch companion and faster logging from the Home Screen.",
 ])
 P["FitandFine.html"]["gallery"] = "".join([
@@ -204,16 +204,15 @@ P["FitForm.html"]["gallery"] = "".join([
     fig("assets/img/web/fitform-3.jpg", "Bicep curl start position with counters reading 4 up and 1 down", "Curl start, arms down"),
     fig("assets/img/web/fitform-4.jpg", "Shoulder press at the top of the rep with stage readouts", "Shoulder press, rep counted"),
     fig("assets/img/web/fitform-5.jpg", "Squat at full depth with the squat counter reading 5 down", "Squat depth, 5 down"),
-    fig("assets/img/web/patent.jpg", "Published patent application document for FitForm", "Published patent application", "is-contain"),
 ])
 
 P["ChatDB.html"]["extra_sections"] = stats([("~60%", "faster query construction"), ("92%", "correct on 150 labeled test questions"), ("12", "regressions caught before release")])
 P["ChatDB.html"]["learned"] = learned("What I learned", [
-    "Language models need structure to be trustworthy near a database. <strong>Real schema context, dialect-specific instructions and a human-controlled execution step</strong> did more for output quality than any amount of prompt polish.",
-    "Leading the team taught me to split an ambiguous brief into reviewable pieces, and to make the risky part, query execution, the most visible part of the interface.",
+    "Language models need structure to be trustworthy near a database. <strong>Real schema context and dialect-specific instructions</strong> did more for output quality than any amount of prompt polish.",
+    "Leading the team taught me to split an ambiguous brief into reviewable pieces.",
 ])
 P["ChatDB.html"]["gallery"] = "".join([
-    fig("assets/img/web/chatdb-cover.svg?v=20261012", "Chat-DB interface concept: English question above the generated SQL", "Question in, query out", "is-wide"),
+    fig("assets/img/web/chatdb-cover.svg?v=20261012", "Drawing of the Chat-DB idea: an English question above the generated SQL", "Illustration, not a screenshot", "is-wide"),
 ])
 
 P["FireandSmokeDetectionPage.html"]["extra_sections"] = stats([("3", "alert paths: local, GSM, Wi-Fi"), ("4", "person team, led from build to demo"), ("Finalist", "CIIA exhibition")])
@@ -222,7 +221,7 @@ P["FireandSmokeDetectionPage.html"]["learned"] = learned("What I learned", [
     "Leading four people through a build and a live demo also taught me to design for the worst demo conditions, not the best ones.",
 ])
 P["FireandSmokeDetectionPage.html"]["gallery"] = "".join([
-    fig("assets/img/web/fire-smoke-1.jpg", "Close-up of the SafeSense prototype circuit and sensors", "Prototype wiring", "is-tall"),
+    fig("assets/img/web/fire-smoke-1.jpg", "Aditya at the SafeSense booth with the model home", "At the CIIA booth", "is-tall"),
     fig("assets/img/web/fire-smoke-2.jpg", "SafeSense scale model home with sensor zones", "Scale model home"),
     fig("assets/img/web/fire-smoke-team.jpg", "The SafeSense team at the CIIA exhibition", "The team at CIIA", "is-tall"),
     fig("assets/img/web/ciia.jpg", "CIIA exhibition logo", "", "is-contain"),

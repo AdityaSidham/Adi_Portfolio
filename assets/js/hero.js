@@ -403,7 +403,7 @@
     canvas.height = off.height = Math.round(vh * dpr);
     dprNow = dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = 'low'; // 'high' costs ~130 ms a frame at 2x
     if (ready) draw(zoomAt(shown));
   }
 

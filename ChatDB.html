@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chat-DB | Aditya Sidham</title>
-  <meta name="description" content="Chat-DB translates plain-language questions into reviewable MySQL and MongoDB queries using the Gemini API and Streamlit.">
+  <meta name="description" content="Chat-DB translates plain-language questions into MySQL and MongoDB queries using the Gemini API and Streamlit.">
   <meta name="theme-color" content="#0D1424">
   <link rel="canonical" href="https://adityasidham.site/ChatDB.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aditya Sidham">
   <meta property="og:title" content="Chat-DB | Aditya Sidham">
-  <meta property="og:description" content="Chat-DB translates plain-language questions into reviewable MySQL and MongoDB queries using the Gemini API and Streamlit.">
+  <meta property="og:description" content="Chat-DB translates plain-language questions into MySQL and MongoDB queries using the Gemini API and Streamlit.">
   <meta property="og:url" content="https://adityasidham.site/ChatDB.html">
   <meta property="og:image" content="https://adityasidham.site/assets/img/og/og-chatdb.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..800&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261012q">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208a">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -107,7 +107,7 @@
       <p class="crumbs"><a href="index.html#work"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg> All work</a></p>
       <p class="p-kicker">LLM application. Team lead.</p>
       <h1 class="p-title" id="p-title">Chat-DB: ask the question before you remember the syntax.</h1>
-      <p class="p-lede">A Gemini-powered application that turns plain-language questions into reviewable MySQL or MongoDB queries. It cut query-construction time by roughly 60% for people who were not comfortable writing database syntax by hand.</p>
+      <p class="p-lede">A Gemini-powered application that turns plain-language questions into MySQL or MongoDB queries. It cut query-construction time by roughly 60% for people who were not comfortable writing database syntax by hand.</p>
       <dl class="meta-grid">
         <div><dt>Category</dt><dd>LLM application, data tooling</dd></div>
         <div><dt>Stack</dt><dd>Python, Streamlit, Google Gemini API, MySQL, MongoDB, pytest</dd></div>
@@ -132,23 +132,21 @@
     <div class="p-main">
       <section id="overview" data-reveal>
         <h2>Overview</h2>
-        <div class="prose"><p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets a query they can review, edit and run.</p>
-<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration. The project also showed us where language models need structure: real schema context, dialect-specific instructions and a human-controlled execution step.</p></div>
+        <div class="prose"><p>A person can understand the business question and still get blocked by joins, field names or MongoDB aggregation syntax. <strong>Chat-DB removes that first barrier.</strong> The user connects a database, asks in ordinary language, and gets the query and its result together.</p>
+<p>I led the four-person team, shaped the architecture, managed the delivery plan, and worked with teammates on prompting and API integration. The project also showed us where language models need structure: real schema context and dialect-specific instructions.</p></div>
       </section>
       <section id="how" data-reveal>
         <h2>How it works</h2>
         <ul class="bullets"><li><strong>Schema grounding.</strong> On connect, the app reads available tables, collections and fields, then compresses that schema into the model context so Gemini generates against the real database instead of guessing names.</li>
 <li><strong>Dialect-aware prompting.</strong> Separate prompt paths handle SQL and MongoDB's aggregation pipeline, because the two engines need different syntax and reasoning.</li>
-<li><strong>Review before run.</strong> The generated query appears in an editable block. Nothing executes until the user confirms.</li>
-<li><strong>Results and explanation.</strong> After execution the app renders the result table and explains in plain language what the query did.</li>
-<li><strong>Guard rails.</strong> Potentially destructive statements are flagged and need an extra confirmation.</li>
+<li><strong>Query and result together.</strong> The app shows the generated query next to its result table, so the two can be compared.</li>
 <li><strong>Measured, not assumed.</strong> A pytest evaluation suite of 150 labeled questions reached 92% result correctness and caught 12 regressions before release.</li></ul>
       </section>
       <section id="impact" data-reveal><h2>Results</h2><div class="stat-row"><div class="stat"><div class="num">~60%</div><div class="lbl">faster query construction</div></div><div class="stat"><div class="num">92%</div><div class="lbl">correct on 150 labeled test questions</div></div><div class="stat"><div class="num">12</div><div class="lbl">regressions caught before release</div></div></div></section>
-      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>Language models need structure to be trustworthy near a database. <strong>Real schema context, dialect-specific instructions and a human-controlled execution step</strong> did more for output quality than any amount of prompt polish.</p><p>Leading the team taught me to split an ambiguous brief into reviewable pieces, and to make the risky part, query execution, the most visible part of the interface.</p></div></section>
+      <section id="learned" data-reveal><h2>What I learned</h2><div class="prose"><p>Language models need structure to be trustworthy near a database. <strong>Real schema context and dialect-specific instructions</strong> did more for output quality than any amount of prompt polish.</p><p>Leading the team taught me to split an ambiguous brief into reviewable pieces.</p></div></section>
       <section id="gallery" data-reveal>
         <h2>Gallery</h2>
-        <div class="gallery"><figure class="is-wide"><img src="assets/img/web/chatdb-cover.svg?v=20261012" alt="Chat-DB interface concept: English question above the generated SQL" loading="lazy"><figcaption>Question in, query out</figcaption></figure></div>
+        <div class="gallery"><figure class="is-wide"><img src="assets/img/web/chatdb-cover.svg?v=20261012" alt="Drawing of the Chat-DB idea: an English question above the generated SQL" loading="lazy"><figcaption>Illustration, not a screenshot</figcaption></figure></div>
       </section>
     </div>
   </div>
@@ -179,6 +177,6 @@
   <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <img src="" alt="">
 </dialog>
-<script src="assets/js/main.js?v=20261012q" defer></script>
+<script src="assets/js/main.js?v=20261208a" defer></script>
 </body>
 </html>

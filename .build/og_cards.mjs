@@ -15,7 +15,7 @@ mkdirSync(join(ROOT, 'assets/img/og'), { recursive: true });
 
 const CARDS = [
   { out: 'og-home', bg: 'assets/img/hero/hero-poster.jpg', pos: '60% 50%', title: 'I build AI that sees.', lines: ['I build AI', 'that sees.'], line: 'Applied AI, iOS and backend engineer in Los Angeles.', chip: 'downtown_la 0.98', box: [800, 214, 228, 120] },
-  { out: 'og-fitandfine', bg: 'assets/img/web/atmo-fitandfine.jpg', pos: '70% 50%', title: 'FitandFine', line: 'A solo-built iOS nutrition app with four Claude agents.', chip: 'ios_app 0.99', box: [688, 300, 330, 210] },
+  { out: 'og-fitandfine', bg: 'assets/img/web/atmo-fitandfine.jpg', pos: '70% 50%', title: 'FitandFine', line: 'A solo-built iOS nutrition app that reads food labels.', chip: 'ios_app', box: [688, 300, 330, 210] },
   { out: 'og-fitform', bg: 'assets/img/web/atmo-fitform.jpg', pos: '70% 50%', title: 'FitForm', line: 'A patent-pending camera coach for exercise form.', chip: 'pose 33/33', box: [736, 70, 300, 440] },
   { out: 'og-chatdb', bg: 'assets/img/web/atmo-chatdb.jpg', pos: '60% 50%', title: 'Chat-DB', line: 'Ask a database in plain English. Check the query before it runs.', chip: 'sql 0.92', box: [720, 130, 270, 360] },
   { out: 'og-safesense', bg: 'assets/img/web/atmo-safesense.jpg', pos: '70% 50%', title: 'SafeSense', line: 'A fire alarm that reaches you when nobody is home.', chip: 'smoke 0.97', box: [744, 150, 340, 330] },
