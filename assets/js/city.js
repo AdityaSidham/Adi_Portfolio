@@ -1,4 +1,4 @@
-// Draws the flight: dusk over Los Angeles, down to one lit window, and in to the workbench.
+// Draws the flight: dusk over Los Angeles, down to one lit window at USC, and in to the classroom where the workbench is.
 // Plain WebGL2. Everything is computed on the visitor's GPU, so it moves at their screen's own speed.
 import { buildCity, GROUND, FV } from './city-geo.js';
 
@@ -9,7 +9,7 @@ const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 
 /* ---------- the camera move ---------- */
 // progress, distance to the bench, pitch, field of view, swing, then where the bench sits on screen
 const KEYS = [
-  [0, 3300, 3.2, 21, 0, .22, -.30], [.1, 3120, 3.2, 21.4, -.2, .21, -.29], [.3, 1350, 5.2, 29, -2.6, .12, -.18], [.46, 400, 9.5, 36, -3.2, .06, -.08],
+  [0, 3300, 3.5, 21, 0, .22, -.265], [.1, 3120, 3.5, 21.4, -.2, .21, -.26], [.3, 1350, 5.2, 29, -2.6, .12, -.18], [.46, 400, 9.5, 36, -3.2, .06, -.08],
   [.62, 70, 19, 40, -1.2, .02, 0], [.75, 15, 28, 42, 0, 0, .02], [.84, 4.4, 32, 43, 0, 0, 0], [.88, 2.7, 32, 43, 0, 0, 0],
 ];
 const IN = .88;
@@ -121,9 +121,22 @@ vec3 loft(){
   vec3 rd=reflect(normalize(P-eye),N),gl=sky(normalize(vec3(rd.xy,abs(rd.z)+.04)))*.40+.004,c=mix(gl,room(f,s,5.2,N,C.a,L)*.62+gl*.10,on);
   vec2 k=f*vec2(4.,4.),w=fwidth(k),g=abs(fract(k-.5)-.5); float bar=max(smoothstep(.045+w.x,.045-w.x,g.x),smoothstep(.045+w.y,.045-w.y,g.y)); return mix(c,lit(vec3(.13,.12,.15)),bar*(1.-smoothstep(.3,.9,max(w.x,w.y))));
 }
+vec3 clay(){ // barrel tiles in rows
+  vec2 t=Q/vec2(.26,.40),w=fwidth(t); float fl=smoothstep(.35,.9,max(w.x,w.y));
+  float b=sin(fract(t.x)*3.1416),row=smoothstep(0.,.14+w.y,fract(t.y)),r=h1(floor(t));
+  return lit(C.rgb*mix((.42+.62*b)*mix(.62,1.,row)*(.82+.36*r),.78,fl))*1.35;
+}
+vec3 turf(){ // lawn, or brick paving when X.y is set, with the lamps along the walk
+  vec2 p=P.xy; vec3 a;
+  if(X.y>.5){vec2 b=p/vec2(.24,.12);b.x+=.5*mod(floor(b.y),2.);vec2 w=fwidth(b),f=fract(b);float m=smoothstep(0.,.08+w.x,f.x)*smoothstep(0.,.16+w.y,f.y),fl=smoothstep(.3,.8,max(w.x,w.y));a=C.rgb*(.75+.4*mix(h1(floor(b)),.5,fl))*mix(mix(.55,1.,m),.85,fl);}
+  else a=C.rgb*(.5+.8*(n2(p*.45)*.6+n2(p*1.7)*.4));
+  float pool=0.; if(abs(p.x)<46.&&p.y>4.&&p.y<156.){vec2 d=vec2(abs(p.x)-5.6,mod(p.y-3.5,17.)-8.5);pool=exp(-dot(d,d)/26.);}
+  float door=exp(-p.x*p.x/70.-max(p.y-${FV.toFixed(1)},0.)*.2)*step(p.y,40.);
+  return lit(a)+a*vec3(1.,.62,.34)*(pool*2.2+door*.9);
+}
 void main(){
   int k=int(X.x+.5); vec3 c;
-  if(k==1)c=facade(); else if(k==5)c=ground(); else if(k==4)c=C.rgb*C.rgb*X.y*1.7; else if(k==3)c=loft();
+  if(k==1)c=facade(); else if(k==5)c=ground(); else if(k==6)c=clay(); else if(k==7)c=turf(); else if(k==4)c=C.rgb*C.rgb*X.y*1.7; else if(k==3)c=loft();
   else if(k==2){float r=n2(P.xy*.9),r2=n2(P.xy*.16),r3=n2(P.xy*3.1);c=lit(mix(vec3(.16,.13,.12),vec3(.055,.065,.055),smoothstep(.35,.65,r*.5+r2*.5))*(.6+.8*r3))*1.1;}
   else c=lit(C.rgb)+C.rgb*C.rgb*X.y*(.75+.25*N.y)*mix(1.,.55,N.z);
   o=vec4(tone(air(c,P))+(h1(gl_FragCoord.xy)-.5)/220.,1.);
@@ -145,7 +158,7 @@ const ROOM_V = COMMON + `layout(location=0) in vec3 p; layout(location=1) in vec
 const ROOM_F = COMMON + `in vec3 P; in vec2 Q; out vec4 o; uniform vec4 col; uniform sampler2D tex; uniform float mode,settle,dim,far;
 // mode 0 wall, 1 bench surface, 2 a model, 4 glass, 5 steel
 void main(){
-  vec4 c=mode>1.5&&mode<2.5?texture(tex,Q):vec4(col.rgb*col.a,col.a); if(c.a<.004)discard;
+  vec4 c=mode>1.5&&mode<2.5?texture(tex,Q)*col.a:vec4(col.rgb*col.a,col.a); if(c.a<.004)discard;
   if(mode>3.5&&mode<4.5){o=c;return;}
   vec3 d=P-vec3(0.,-.1,1.25); float l=.50+.95/(1.+dot(d,d)*.42); vec3 w=mix(vec3(1.06,.80,.54),vec3(1.10,.78,.50)*.95,dim)*l;
   float flatK=settle; if(mode<.5){w*=.86;if(mode>.1){vec2 b=vec2(P.x/.17,0.);float i=floor(b.x);b.y=P.y/1.5+h1(vec2(i,2.));float g=min(fract(b.x),1.-fract(b.x))*.17;w*=.80+.34*h1(vec2(i,floor(b.y)))-.22*smoothstep(.007,.002,g);}}
@@ -156,6 +169,44 @@ function program(gl, v, f) {
   const p = gl.createProgram(), s = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([t, src]) => { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(p, h); return h; });
   gl.linkProgram(p);
   return { p, s, u: new Proxy({}, { get: (o, k) => (k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k))) }) };
+}
+
+/* the classroom's chalkboard, clock and pennant, drawn once */
+function paintRoom(texture) {
+  const pad = (w, h, draw) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); draw(x, w, h); return texture(c); };
+  const chalk = (x, w, h) => { // rough it up the way chalk sits on a board
+    const d = x.getImageData(0, 0, w, h), p = d.data; let s = 9;
+    for (let i = 0; i < p.length; i += 4) { s = (s * 16807) % 2147483647; const r = s / 2147483647; if (p[i] > 90) { const k = .55 + .45 * r; p[i] = 38 + (p[i] - 38) * k; p[i + 1] = 56 + (p[i + 1] - 56) * k; p[i + 2] = 46 + (p[i + 2] - 46) * k; } }
+    x.putImageData(d, 0, 0);
+  };
+  return {
+    board: pad(1024, 342, (x, w, h) => {
+      const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#2A4034'); g.addColorStop(1, '#1F3329'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = 'rgba(255,255,255,.035)'; for (let i = 0; i < 9; i++) { x.beginPath(); x.ellipse(80 + i * 112, 120 + (i % 3) * 60, 120, 34, -.12, 0, 7); x.fill(); } // old erasing
+      x.strokeStyle = x.fillStyle = 'rgba(238,240,228,.92)'; x.lineWidth = 3; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(60, 50); x.lineTo(60, 290); x.lineTo(330, 290); x.stroke(); // a scatter plot and its fitted line
+      for (const [u, v] of [[92, 262], [110, 240], [128, 252], [150, 222], [168, 230], [184, 200], [204, 210], [222, 176], [240, 186], [258, 150], [276, 160], [296, 124], [312, 132], [140, 236], [232, 196]]) { x.beginPath(); x.arc(u, v, 4.5, 0, 7); x.fill(); }
+      x.lineWidth = 3.5; x.beginPath(); x.moveTo(78, 272); x.lineTo(324, 112); x.stroke();
+      x.font = '500 30px "Instrument Sans", sans-serif'; x.fillText('ŷ = β₀ + β₁x', 120, 84);
+      x.font = '600 34px "Instrument Sans", sans-serif'; x.fillText('Gradient descent', 392, 76); x.lineWidth = 2.5; x.beginPath(); x.moveTo(392, 88); x.lineTo(640, 86); x.stroke();
+      x.font = '500 30px "Instrument Sans", sans-serif'; x.fillText('θ ← θ − α ∇J(θ)', 392, 146); x.fillText('J(θ) = ½m Σ (h(xᵢ) − yᵢ)²', 392, 206); x.fillText('α = 0.01', 392, 266);
+      const L = [[730, [110, 190, 270]], [830, [80, 150, 220, 290]], [930, [150, 230]]]; x.lineWidth = 1.6; // a small network
+      for (let i = 0; i < 2; i++) for (const a of L[i][1]) for (const b of L[i + 1][1]) { x.beginPath(); x.moveTo(L[i][0], a); x.lineTo(L[i + 1][0], b); x.stroke(); }
+      x.lineWidth = 3; for (const [u, vs] of L) for (const v of vs) { x.fillStyle = '#24392E'; x.beginPath(); x.arc(u, v, 15, 0, 7); x.fill(); x.stroke(); }
+      x.fillStyle = 'rgba(255,170,160,.9)'; x.font = '600 26px "Instrument Sans", sans-serif'; x.fillText('Fight On!', 860, 40);
+      chalk(x, w, h);
+    }),
+    clock: pad(128, 128, x => {
+      x.fillStyle = '#2A2626'; x.beginPath(); x.arc(64, 64, 63, 0, 7); x.fill(); x.fillStyle = '#F4F1EA'; x.beginPath(); x.arc(64, 64, 55, 0, 7); x.fill();
+      x.strokeStyle = '#2A2626'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.lineWidth = i % 3 ? 2 : 4; x.beginPath(); x.moveTo(64 + Math.sin(a) * 44, 64 - Math.cos(a) * 44); x.lineTo(64 + Math.sin(a) * 52, 64 - Math.cos(a) * 52); x.stroke(); }
+      const hand = (a, l, w) => { x.lineWidth = w; x.beginPath(); x.moveTo(64, 64); x.lineTo(64 + Math.sin(a) * l, 64 - Math.cos(a) * l); x.stroke(); };
+      hand(6.67 / 12 * 2 * Math.PI, 28, 5); hand(40 / 60 * 2 * Math.PI, 42, 3); x.strokeStyle = '#B8281A'; hand(.4, 46, 1.5);
+    }),
+    pennant: pad(256, 104, x => {
+      x.fillStyle = '#990000'; x.beginPath(); x.moveTo(10, 2); x.lineTo(252, 52); x.lineTo(10, 102); x.closePath(); x.fill();
+      x.fillStyle = '#FFCC00'; x.fillRect(0, 0, 10, 104); x.font = '700 40px "Special Gothic Expanded One", "Instrument Sans", sans-serif'; x.fillText('USC', 26, 66);
+    }),
+  };
 }
 
 export async function createCity(canvas, { narrow, small, bench }) {
@@ -223,14 +274,14 @@ export async function createCity(canvas, { narrow, small, bench }) {
     // what's in the room on the way in; it all clears as the camera settles
     const deco = { fade: 1 }, up1 = (u, z, w, h, c, v = bk + .03, m = 0) => add([[u, v, z], [u + w, v, z], [u + w, v, z + h], [u, v, z + h]], c, m, deco), flat = (u, v, w, d, c, z = fl + .004, m = 0) => add([[u, v + d, z], [u + w, v + d, z], [u + w, v, z], [u, v, z]], c, m, deco);
     const block = (u, v, w, d, z, h, c) => { flat(u, v, w, d, c.map(x => x * 1.12), z + h); up1(u, z, w, h, c, v + d); const s = u > 0 ? u : u + w; add([[s, v + d, z], [s, v, z], [s, v, z + h], [s, v + d, z + h]], c.map(x => x * .72), 0, deco); };
-    flat(-1.75, -1.05, 3.5, 2.5, [.60, .27, .22]); flat(-1.63, -.93, 3.26, 2.26, [.86, .70, .50], fl + .006); flat(-1.55, -.85, 3.1, 2.1, [.24, .30, .52], fl + .008); // rug
-    block(-3, bk, 2.6, .46, fl, .74, [.58, .39, .25]); for (const u of [-2.14, -1.28]) up1(u, fl + .04, .012, .66, [.28, .18, .12], bk + .465); for (const u of [-2.24, -2.1, -1.2]) up1(u, fl + .36, .03, .1, [.9, .74, .42], bk + .47);
-    block(-2.8, bk + .12, .34, .2, fl + .74, .22, [.80, .30, .22]); up1(-2.72, fl + .8, .11, .1, [.18, .12, .12], bk + .325); block(-.86, bk + .14, .2, .2, fl + .74, .2, [.86, .80, .70]); // radio, pot
-    for (let i = 0; i < 9; i++) { const a = -1.15 + i * .29, L = .42 + (i % 3) * .1, x = -.76, z = fl + .92; add([[x - .02, bk + .26, z], [x + .02, bk + .26, z], [x + Math.sin(a) * L + .03, bk + .26, z + Math.cos(a) * L * .9], [x + Math.sin(a) * L * .55 - .06 * Math.cos(a), bk + .26, z + Math.cos(a) * L * .6 + .06 * Math.sin(a)]], i % 2 ? [.27, .52, .32] : [.20, .42, .28], 0, deco); }
-    for (const z of [.18, .62]) { block(.35, bk, 2.5, .24, z, .04, [.52, .35, .22]); for (let i = 0, u = .42; u < 2.65; i++) { const w = .045 + (i * 29 % 7) * .009, h = .2 + (i * 37 % 11) * .013; if ((i + (z > .5 ? 3 : 0)) % 9 < 7) up1(u, z + .04, w, h, [[.78, .28, .22], [.22, .36, .66], [.90, .72, .38], [.32, .54, .44], [.88, .85, .80], [.46, .28, .46]][(i * 7 + (z > .5 ? 2 : 0)) % 6], bk + .2); u += w + .006; } }
-    up1(-2.5, .42, .74, .96, [.16, .13, .18]); up1(-2.45, .47, .64, .86, [.93, .88, .78], bk + .035); up1(-2.37, .58, .48, .3, [.22, .34, .62], bk + .04); up1(-2.37, .9, .48, .34, [.90, .46, .26], bk + .04); // print
-    up1(-1.5, .5, .52, .7, [.16, .13, .18]); up1(-1.46, .54, .44, .62, [.30, .50, .46], bk + .035); up1(-1.36, .66, .24, .38, [.94, .78, .48], bk + .04);
-    block(1.35, .35, .36, .36, fl + .42, .05, [.72, .50, .31]); for (const x of [1.37, 1.65]) up1(x, fl, .035, .42, [.30, .22, .18], .7); // stool
+    const tex = (name, u0, u1, z0, z1, v = bk + .035) => q.push({ p: [[u0, v, z0], [u1, v, z0], [u1, v, z1], [u0, v, z1]], mode: 2, tex: name, fade: 1, uv: [0, 1, 1, 1, 1, 0, 0, 0] });
+    up1(-2.56, .4, 5.12, 1.86, [.38, .26, .17]); tex('board', -2.44, 2.44, .5, 2.14); block(-2.5, bk, 5, .09, .42, .05, [.42, .30, .20]); // the chalkboard and its tray
+    tex('clock', 3.3, 3.96, 2.3, 2.96); tex('pennant', -4.75, -3.15, 1.62, 2.26); // a clock at twenty to seven, and a pennant
+    for (const s of [-1, 1]) for (const v of [-2.2, -.7, .8]) { const u = s > 0 ? 3.3 : -4.7; // desks down both walls, each with a chair
+      block(u, v, 1.4, .62, fl + .72, .045, [.70, .55, .38]); for (const x of [u + .05, u + 1.31]) up1(x, fl, .04, .72, [.25, .24, .26], v + .58);
+      const cu = u + .45; block(cu, v + .78, .5, .46, fl + .44, .04, [.20, .30, .52]); up1(cu, fl + .48, .5, .44, [.20, .30, .52], v + 1.22); for (const x of [cu + .03, cu + .43]) up1(x, fl, .035, .44, [.25, .24, .26], v + 1.2); }
+    for (let i = 0; i < 9; i++) { const a = -1.15 + i * .29, L = .42 + (i % 3) * .1, x = 4.55, z = fl + .62; add([[x - .02, bk + .3, z], [x + .02, bk + .3, z], [x + Math.sin(a) * L + .03, bk + .3, z + Math.cos(a) * L * .9], [x + Math.sin(a) * L * .55 - .06 * Math.cos(a), bk + .3, z + Math.cos(a) * L * .6 + .06 * Math.sin(a)]], i % 2 ? [.27, .52, .32] : [.20, .42, .28], 0, deco); }
+    block(4.36, bk + .14, .38, .32, fl, .62, [.70, .36, .24]); // a plant in the corner
     if (tall) for (const x of [1, 75]) add([K(x, 1, -166), K(x + 2, 1, -166), K(x + 2, 1, 0), K(x, 1, 0)], [.42, .30, .22], 0, deco);
     if (!tall) slab(3, 3, -60, w - 6, d - 6, 57, col('--pan-f'), col('--pan-f'), col('--pan-s'));
     for (let r = 0; r < rows; r++) slab(0, 0, -3, w, d, 3, col('--lam-t'), col('--lam-f'), col('--lam-s'), r);
@@ -260,7 +311,7 @@ export async function createCity(canvas, { narrow, small, bench }) {
     const fov = path.fov(p) * (1 + port * .5 * (1 - smooth(.2, .8, p))), f = 1 / Math.tan(fov * RAD / 2) * (1 - port * .34 * smooth(.6, .85, p)), S = Math.exp(mix(Math.log(f / D), Math.log(land.S), e)), iD = (1 - e) / D;
     const px = mix(path.px(p) * (1 - port * .8), land.px, e), py = mix(path.py(p) + port * -.13 * wild, land.py, e);
     const cp = Math.cos(pit), sp = Math.sin(pit), cy = Math.cos(yaw), sy = Math.sin(yaw), B = [sy * cp, cy * cp, sp], R = [cy, -sy, 0], U = [R[1] * B[2] - R[2] * B[1], R[2] * B[0] - R[0] * B[2], R[0] * B[1] - R[1] * B[0]], eye = iD > 1e-5 ? B.map(v => v / iD) : B.map(v => v * 1e5);
-    const outside = p < IN - .002, near = clamp(D * .03, .04, 30), dn = outside ? D - near : Math.min(2.6, iD > 0 ? 1 / iD - .05 : 2.6), df = outside ? -24000 : -9, wn = 1 - dn * iD, wf = 1 - df * iD, b = (-wn - wf) / (dn - df), a = -wn - b * dn;
+    const outside = p < IN - .002, near = clamp(D * .03, .04, 12), dn = outside ? D - near : Math.min(2.6, iD > 0 ? 1 / iD - .05 : 2.6), df = outside ? -24000 : -9, wn = 1 - dn * iD, wf = 1 - df * iD, b = (-wn - wf) / (dn - df), a = -wn - b * dn;
     for (let i = 0; i < 3; i++) { m4[i * 4] = S / asp * R[i] - px * iD * B[i]; m4[i * 4 + 1] = S * U[i] - py * iD * B[i]; m4[i * 4 + 2] = b * B[i]; m4[i * 4 + 3] = -iD * B[i]; }
     m4[12] = px; m4[13] = py; m4[14] = a; m4[15] = 1;
     const hz = mix(4300, 7200, smooth(0, .4, p)), open = smooth(.66, .79, p);
@@ -276,23 +327,24 @@ export async function createCity(canvas, { narrow, small, bench }) {
       const k = smooth(.865, .95, p), warm = land.dim ? [.42, .30, .26] : [.78, .62, .48];
       quads.forEach((q, n) => {
         if (outside) gl.depthMask(n < 5); gl.uniform1f(o.u.mode, q.floor ? .25 : q.mode);
-        if (q.mode === 2) { const tx = cards.get(q.model); if (!tx) return; gl.bindTexture(gl.TEXTURE_2D, tx); }
+        if (q.mode === 2) { const tx = q.tex ? room[q.tex] : cards.get(q.model); if (!tx) return; gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform4f(o.u.col, 1, 1, 1, q.fade ? 1 - k : 1); }
         else { const c = q.mode === 0 ? (q.fade ? q.c.map((v, i) => mix(v, q.c[i], k)) : (q.floor || warm).map((v, i) => mix(v, q.c[i], k))) : q.c; gl.uniform4f(o.u.col, ...c, q.fade ? 1 - k : 1); }
         quad(q.p, q.uv);
       });
-      if (k < 1) { // the lamp over the table
-        gl.depthMask(false); gl.uniform1f(o.u.mode, 4); const a = 1 - k, L = (u0, u1, z0, z1, u2, u3, c, al) => { gl.uniform4f(o.u.col, ...c, al * a); quad([[u0, -.1, z0], [u1, -.1, z0], [u3, -.1, z1], [u2, -.1, z1]]); };
-        L(-.008, .008, 1.5, 3.3, -.008, .008, [.12, .10, .12], 1); L(-.3, .3, 1.26, 1.52, -.07, .07, land.dim ? [.50, .16, .12] : [.80, .25, .18], 1); L(-.27, .27, 1.215, 1.26, -.3, .3, [1, .90, .66], 1); L(-1.15, 1.15, 0, 1.215, -.27, .27, [1, .80, .50], .07);
+      if (k < 1) { // the ceiling lights
+        gl.depthMask(false); gl.uniform1f(o.u.mode, 4); const a = 1 - k, z = 3.27;
+        for (const [v0, v1] of [[-2.3, -2.08], [-.2, .02]]) { gl.uniform4f(o.u.col, .30, .28, .26, a); quad([[-1.45, v0 - .05, z], [1.45, v0 - .05, z], [1.45, v1 + .05, z], [-1.45, v1 + .05, z]]); gl.uniform4f(o.u.col, 1, .97, .88, a); quad([[-1.35, v0, z - .01], [1.35, v0, z - .01], [1.35, v1, z - .01], [-1.35, v1, z - .01]]); }
       }
       if (outside) {
         // the two window leaves swing in as you get close
         const an = open * 1.75, leaf = (s) => {
           const at = (x, z, off = 0) => [s * (1.7 - x * Math.cos(an)) - s * off * Math.sin(an) * 0, FV - .2 - x * Math.sin(an) + off, .1 + z], G = (x0, x1, z0, z1, off) => [at(x0, z0, off), at(x1, z0, off), at(x1, z1, off), at(x0, z1, off)];
-          gl.uniform1f(o.u.mode, 4); gl.uniform4f(o.u.col, .85, .62, .60, .10 * (1 - open * .6)); quad(G(0, 1.7, 0, 2.6, 0));
+          gl.uniform1f(o.u.mode, 4); gl.uniform4f(o.u.col, .85, .62, .60, .10 * (1 - open * .6)); quad(G(0, 1.7, 0, 2.5, 0));
           gl.uniform1f(o.u.mode, 5); gl.uniform4f(o.u.col, .20, .17, .19, 1);
-          for (const x of [0, .83, 1.63]) quad(G(x, x + (x === .83 ? .04 : .07), 0, 2.6, .01)); for (const z of [0, .84, 1.7, 2.53]) quad(G(0, 1.7, z, z + (z === 0 || z > 2.5 ? .07 : .04), .012));
+          for (const x of [0, .83, 1.63]) quad(G(x, x + (x === .83 ? .04 : .07), 0, 2.5, .01)); for (const z of [0, .82, 1.64, 2.43]) quad(G(0, 1.7, z, z + (z === 0 || z > 2.4 ? .07 : .04), .012));
         };
-        if (D < 260) { leaf(1); leaf(-1); gl.uniform4f(o.u.col, .20, .17, .19, 1); quad([[-1.7, FV - .18, 2.7], [1.7, FV - .18, 2.7], [1.7, FV - .18, 2.78], [-1.7, FV - .18, 2.78]]); }
+        if (D < 260) { leaf(1); leaf(-1); gl.uniform4f(o.u.col, .20, .17, .19, 1); const y = FV - .18; quad([[-1.7, y, 2.6], [1.7, y, 2.6], [1.7, y, 2.68], [-1.7, y, 2.68]]);
+          for (const [x, z] of [[-.95, 3.03], [0, 3.2], [.95, 3.03]]) quad([[-.02, y, 2.68], [.02, y, 2.68], [x + .02, y, z], [x - .02, y, z]]); }
       }
     }
     if (outside) {
@@ -301,6 +353,8 @@ export async function createCity(canvas, { narrow, small, bench }) {
     }
     gl.bindVertexArray(null);
   }
+  const where = P => { const c = [0, 1, 2, 3].map(r => m4[r] * P[0] + m4[4 + r] * P[1] + m4[8 + r] * P[2] + m4[12 + r]); return [c[0] / c[3], c[1] / c[3], c[3]]; };
+  const room = paintRoom(texture);
   await paintCards(); measure();
-  return { draw, measure, relight: async () => { await paintCards(); measure(); }, resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }, gl, stats: { verts: geo.count, tris: nIdx / 3, lights: nDots } };
+  return { draw, measure, where, relight: async () => { await paintCards(); measure(); }, resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }, gl, stats: { verts: geo.count, tris: nIdx / 3, lights: nDots } };
 }

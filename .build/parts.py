@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261208j"  # bump after any CSS or JS change
+V = "20261209a"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -32,7 +32,7 @@ HEAD = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
 def header(home=""):
     links = "".join('<a href="%s#%s">%s</a>' % (home, i, t) for i, t in
-                    [("work", "Work"), ("about", "About"), ("experience", "Experience"), ("contact", "Contact")])
+                    [("work", "Work"), ("about", "About"), ("experience", "Experience"), ("recognition", "Recognition"), ("contact", "Contact")])
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="name" href="%s" aria-label="Aditya Sidham, home">%s<span>Aditya Sidham</span></a>

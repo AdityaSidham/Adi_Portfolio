@@ -1,7 +1,7 @@
 // The demos. Native controls hold the state; the drawings follow them.
 import { kit, UX, UZ } from './iso.js';
 import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile, runner } from './models.js';
-import { EXERCISES, newSet, step, angleAt, labelTier, alerts, TRIP } from './rules.js';
+import { EXERCISES, newSet, step, angleAt, alerts, TRIP } from './rules.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const each = (name, fn) => document.querySelectorAll(`[data-demo="${name}"]`).forEach(el => fn(el, s => el.querySelector(s), s => [...el.querySelectorAll(s)]));
@@ -29,11 +29,11 @@ const onSeen = (el, fn, at = .5) => el && new IntersectionObserver(([e], o) => {
 
 /* FitandFine: a phone with four screens. Scanning a label adds it to the day. */
 each('phone', (el, $, $$) => {
-  const LABEL = { kcal: 180, p: 9, c: 26, f: 4 }, SCORE = { clear: 94, blur: 78, dark: 55 }, GOAL = 2000, ORDER = ['home', 'log', 'coach', 'stats'];
-  const TIER = { high: s => `High confidence (${s}%). Ready to log.`, review: s => `Moderate confidence (${s}%). Please review.`, verify: s => `Low confidence (${s}%). Please check every number.` };
+  // USDA FoodData Central, SR Legacy 171688, apples, raw, with skin: one medium apple is 182 g
+  const APPLE = { kcal: 95, c: 25, p: .5, f: .3, fib: 4.4, sug: 19 }, GOAL = 2000, ORDER = ['home', 'log', 'coach', 'stats'];
   const day = { kcal: 990, p: 69, c: 129, f: 22 }, seen = { ...day }, live = $('[role=status]'), tabs = $$('[role=tab]'), list = $('.tabs-x');
-  const sheet = $('.sheet-s'), photo = $('.photo'), score = $('.score b'), bar = $('.score i i'), fields = $$('.read-fields input'), [open, add, close] = ['open', 'add', 'close'].map(d => $(`[data-do="${d}"]`));
-  let at = 0, scans = 0, dinner = null, asks = 0;
+  const sheet = $('.sheet-s'), cam = $('.cam-v'), facts = $$('[data-f]'), [open, read, add, close] = ['open', 'read', 'add', 'close'].map(d => $(`[data-do="${d}"]`));
+  let at = 0, scans = 0, snack = null, asks = 0;
 
   const paint = () => $$('[data-n]').forEach(n => { n.textContent = num(n.dataset.n === 'left' ? Math.max(0, GOAL - seen.kcal) : seen[n.dataset.n]); });
   const total = () => {
@@ -55,32 +55,30 @@ each('phone', (el, $, $$) => {
     if (to !== undefined) { e.preventDefault(); go(ORDER[(to + 4) % 4], true); }
   });
 
+  const show = (f, v) => { f.textContent = f.dataset.f === 'kcal' ? num(v) : `${(+v).toFixed(APPLE[f.dataset.f] % 1 ? 1 : 0)} g`; };
+  const reset = () => { scans++; cam.dataset.state = 'ready'; facts.forEach(f => { f.textContent = ''; }); add.disabled = true; read.disabled = false; read.textContent = 'Read the nutrition values'; };
+  // the brackets close in, a line passes over the apple twice, its outline is traced, then the numbers come up
   const scan = async () => {
-    const id = ++scans, s = SCORE[photo.dataset.photo];
-    el.dataset.tier = ''; add.disabled = true; score.textContent = 'Reading the label…'; bar.style.setProperty('--v', 0); fields.forEach(f => { f.value = ''; });
-    photo.classList.remove('is-scanning'); void photo.offsetWidth; photo.classList.add('is-scanning');
-    await wait(still.matches ? 0 : 1000); if (id !== scans) return;
-    photo.classList.remove('is-scanning'); el.dataset.tier = labelTier(s); live.textContent = score.textContent = TIER[el.dataset.tier](s); bar.style.setProperty('--v', s / 100);
-    // every photo reads the same numbers; a worse one is only less sure of them
-    for (const f of fields) { f.value = LABEL[f.name]; if (!still.matches) await wait(90); if (id !== scans) return; }
-    add.disabled = false;
+    const id = ++scans; reset(); scans = id; read.disabled = true; read.textContent = 'Reading…'; live.textContent = 'Reading the nutrition values.';
+    cam.dataset.state = 'scan'; await wait(still.matches ? 0 : 1500); if (id !== scans) return;
+    cam.dataset.state = 'found'; facts.forEach(f => { if (still.matches) show(f, APPLE[f.dataset.f]); else tween(900, t => show(f, APPLE[f.dataset.f] * ease(t)), () => id === scans); });
+    await wait(still.matches ? 0 : 900); if (id !== scans) return;
+    add.disabled = false; read.disabled = false; read.textContent = 'Read it again'; live.textContent = 'One medium apple: 95 kcal, 25 g carbs, 0.5 g protein, 0.3 g fat, 4.4 g fiber, 19 g sugar.';
   };
-  const lift = (up, mine) => { sheet.classList.toggle('is-up', up); sheet.inert = !up; open.inert = up; if (up) scan(); else scans++; if (mine) (up ? sheet.querySelector(':checked') : open).focus({ preventScroll: true }); };
+  const lift = (up, mine) => { sheet.classList.toggle('is-up', up); sheet.inert = !up; open.inert = up; reset(); if (mine) (up ? read : open).focus({ preventScroll: true }); };
   const log = mine => {
-    const got = Object.fromEntries(fields.map(f => [f.name, Math.max(0, parseInt(f.value, 10) || 0)]));
-    for (const k in day) day[k] += got[k] - (dinner ? dinner[k] : 0);
-    dinner = got; $('.meals .new')?.remove();
-    const li = document.createElement('li'); li.className = 'new'; li.innerHTML = `<h4>Dinner</h4><p><span>Lentil soup</span><b>${got.kcal} kcal</b></p><small>P ${got.p}, C ${got.c}, F ${got.f}</small>`;
-    $('.meals').append(li); lift(false, mine); open.textContent = 'Scan it again'; total(); live.textContent = `Logged ${got.kcal} kcal. Today: ${num(day.kcal)} of 2,000.`;
+    for (const k in day) day[k] += APPLE[k] - (snack ? snack[k] : 0);
+    snack = APPLE; $('.meals .new')?.remove();
+    const li = document.createElement('li'); li.className = 'new'; li.innerHTML = '<h4>Snack</h4><p><span>Apple</span><b>95 kcal</b></p><small>P 0.5, C 25, F 0.3</small>';
+    $('.meals').append(li); lift(false, mine); open.textContent = 'Scan it again'; total(); live.textContent = `Logged 95 kcal. Today: ${num(day.kcal)} of 2,000.`;
   };
-  el.addEventListener('change', e => { if (e.target.name === 'photo') { photo.dataset.photo = e.target.value; scan(); } });
-  open.addEventListener('click', () => lift(true, true)); close.addEventListener('click', () => lift(false, true)); add.addEventListener('click', () => log(true));
+  open.addEventListener('click', () => lift(true, true)); read.addEventListener('click', scan); close.addEventListener('click', () => lift(false, true)); add.addEventListener('click', () => log(true));
   sheet.addEventListener('keydown', e => { if (e.key === 'Escape') lift(false, true); });
 
   const COACH = [
-    ['Am I getting enough protein?', () => (day.p < 175 ? `Not yet. You've had ${day.p} of 175 g today. A chicken and lentil bowl would add about 50 g.` : `Yes. You've had ${day.p} g today, and your goal is 175.`)],
+    ['Am I getting enough protein?', () => (day.p < 175 ? `Not yet. You've had ${num(day.p)} of 175 g today. A chicken and lentil bowl would add about 50 g.` : `Yes. You've had ${num(day.p)} g today, and your goal is 175.`)],
     ['How was my week?', () => 'You averaged 1,932 kcal a day, just under your 2,000 goal. Protein came to about 155 g a day, 20 g short.'],
-    ["What's for dinner?", () => (dinner ? `You logged lentil soup. You have ${num(Math.max(0, GOAL - day.kcal))} kcal left, so grilled chicken on the side would fit.` : 'Try a chicken and lentil bowl: about 620 kcal and 50 g of protein. That leaves 390 kcal for the night.')],
+    ["What's for dinner?", () => (snack ? `You had an apple, so you have ${num(Math.max(0, GOAL - day.kcal))} kcal left. A chicken and lentil bowl, about 620 kcal, would fit.` : 'Try a chicken and lentil bowl: about 620 kcal and 50 g of protein. That leaves 390 kcal for the night.')],
   ];
   $$('[data-ask]').forEach(b => b.addEventListener('click', async () => {
     const id = ++asks, [q, a] = COACH[b.dataset.ask], me = $('[data-q-out]'), ai = $('[data-a-out]');
@@ -92,8 +90,8 @@ each('phone', (el, $, $$) => {
 
   onSeen($('.stats-x'), () => countUp($$('.stats-x [data-up]')));
   onSeen($('.phone-x'), () => el.classList.add('is-live'), .35);
-  // the tour: scan the soup, log it, watch the day add up
-  firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [2700, () => log()], [1900, () => go('home')]]) { await wait(ms); if (!ok()) return; act(); } }, .55, $('.phone-x'));
+  // the tour: read the apple, log it, watch the day add up
+  firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [800, () => scan()], [3300, () => log()], [1900, () => go('home')]]) { await wait(ms); if (!ok()) return; act(); } }, .55, $('.phone-x'));
 });
 
 /* FitForm: count a rep */

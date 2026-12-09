@@ -3,7 +3,9 @@ import { showOff } from './bench.js';
 
 const root = document.documentElement, $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-const hero = $('.hero'), stage = $('.stage-fly'), desk = $('.desk'), bench = $('.bench'), fly = $('.fly-in');
+const hero = $('.hero'), stage = $('.stage-fly'), desk = $('.desk'), bench = $('.bench'), fly = $('.fly-in'), tag = $('.usc-tag');
+// where the camera is, from the middle of Los Angeles to USC's University Park campus, and the top of the bell tower the label points at
+const FROM = [34.0522, 118.2437], TO = [34.0206, 118.2848], TOWER = [-28.6, -.6, 37.6], spot = $('.coords'), [place, lat, lon] = ['place', 'lat', 'lon'].map(k => spot?.querySelector(`[data-${k}]`));
 
 let dead = false; // true once we've fallen back to the still
 if (root.classList.contains('fly') && hero) start().catch(e => { console.warn(e); stop(); });
@@ -11,7 +13,7 @@ else if (hero) watchDesk();
 
 function stop() {
   dead = true; stage.classList.remove('is-live', 'is-landed'); bench.style.opacity = ''; fly.hidden = true; desk.classList.remove('is-off');
-  root.classList.remove('fly', 'over'); stage.querySelector('canvas')?.remove(); desk.style.cssText = ''; document.querySelectorAll('.cap').forEach(c => { c.style.cssText = ''; }); watchDesk(); }
+  root.classList.remove('fly', 'over'); stage.querySelector('canvas')?.remove(); if (spot) { place.textContent = 'Los Angeles, CA'; lat.textContent = '34.0522° N'; lon.textContent = '118.2437° W'; } desk.style.cssText = ''; document.querySelectorAll('.cap').forEach(c => { c.style.cssText = ''; }); watchDesk(); }
 function watchDesk() { new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); showOff(); } }, { threshold: .6 }).observe(bench); }
 
 async function start() {
@@ -36,6 +38,15 @@ async function start() {
     if (p > .985 && !landed) { landed = true; showOff(); }
   }
 
+  let pin = -1, ll = -1;
+  function mark(p) { // the coordinates count down to USC; the label rides on the bell tower while it's in view
+    const t = smooth(.28, .8, p), key = Math.round(t * 2000);
+    if (spot && key !== ll) { ll = key; lat.textContent = (FROM[0] + (TO[0] - FROM[0]) * t).toFixed(4) + '° N'; lon.textContent = (FROM[1] + (TO[1] - FROM[1]) * t).toFixed(4) + '° W'; place.textContent = t > .3 ? 'USC, Los Angeles, CA' : 'Los Angeles, CA'; }
+    let a = smooth(.2, .32, p) * (1 - smooth(.64, .72, p)); const [x, y, w] = a > 0 ? city.where(TOWER) : [0, 0, 0];
+    if (w <= 0 || Math.abs(x) > 1.08 || Math.abs(y) > 1.08) a = 0;
+    if (a > 0) tag.style.transform = `translate(${((x * .5 + .5) * canvas.clientWidth).toFixed(1)}px, ${((.5 - y * .5) * canvas.clientHeight).toFixed(1)}px)`;
+    const k = a.toFixed(3); if (k !== pin) { pin = k; tag.style.opacity = k; }
+  }
   function size() {
     const w = stage.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 2), px = Math.min(1, Math.sqrt((innerWidth < 700 ? 1.5e6 : 4.2e6) / (w * h * dpr * dpr)));
     city?.resize(Math.round(w * dpr * px * scale), Math.round(h * dpr * px * scale)); drawn = -1;
@@ -46,7 +57,7 @@ async function start() {
     shown += (target - shown) * (1 - Math.pow(1 - .16, dt / 16.667)); if (Math.abs(target - shown) < .00008) shown = target;
     nx += (mx - nx) * (1 - Math.pow(.95, dt / 16.667)); ny += (my - ny) * (1 - Math.pow(.95, dt / 16.667));
     const p = Math.min(1, shown / .965); layout(shown);
-    if (city && !(p >= 1 && drawn === 1)) { city.draw(p, now / 1000, nx, ny); drawn = p; if (first) { first = false; stage.classList.add('is-live'); } }
+    if (city && !(p >= 1 && drawn === 1)) { city.draw(p, now / 1000, nx, ny); drawn = p; mark(p); if (first) { first = false; stage.classList.add('is-live'); } }
     if (city && p < .95 && dt < 59 && ++frames > 20) { slow += dt; if (frames >= 65) { const avg = slow / 45; frames = 0; slow = 0; if (avg > 19.5 && scale > .5) { scale *= .82; size(); } } } // hold a steady frame rate on slower GPUs
     if (!(shown === target && p >= 1)) raf = requestAnimationFrame(tick); else last = 0;
   }
