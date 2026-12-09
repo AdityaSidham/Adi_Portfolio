@@ -273,7 +273,7 @@ for name, d in P.items():
         d["cover_inner"] = f'<img src="{d["cover"]}" alt="{d["cover_alt"]}" width="1400" height="788" fetchpriority="high">'
     d["learned"] = d.get("learned") or ""
     d["toc_learned"] = '<li><a href="#learned">What I learned</a></li>' if d["learned"] else ""
-    d["og"] = "assets/img/og/og-" + ATMO[name][len("atmo-"):]  # social card, see .build/og_cards.py
+    d["og"] = "assets/img/og/og-" + ATMO[name][len("atmo-"):]  # social card, see .build/cards.py
     out = HEAD.format(sprite=sprite, site=SITE, name=name, v=V, atmo=ATMO[name], mobile=mobile_links("index.html"), **d)
     assert "—" not in out, name
     (ROOT / name).write_text(out, encoding="utf-8")

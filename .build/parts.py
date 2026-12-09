@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
 """Pieces shared by every page: head, header, footer, the bench models and the demos.
 Run `node .build/bench.mjs` first; it draws everything in .build/out/."""
-import json, pathlib
+import json, pathlib, re
+from brand import icon, mark
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261208e"  # bump after any CSS or JS change
+V = "20261208g"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
 def read(name):
-    return (HERE / name).read_text(encoding="utf-8").strip()
+    t = (HERE / name).read_text(encoding="utf-8").strip()
+    return re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), t)
 
 
 def art(name):
@@ -22,8 +24,8 @@ HEAD = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#E9EAF5">
   <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))d.classList.add('fly','over');if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
-  <link rel="preload" href="assets/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%s">""" % V
 
 
@@ -32,14 +34,14 @@ def header(home=""):
                     [("work", "Work"), ("about", "About"), ("experience", "Experience"), ("contact", "Contact")])
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="name" href="%s">Aditya Sidham</a>
-  <button class="lights" type="button" hidden>Lights off</button>
+  <a class="name" href="%s" aria-label="Aditya Sidham, home">%s<span>Aditya Sidham</span></a>
+  <button class="lights" type="button" hidden>%s<span>Lights off</span></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
   <nav id="nav" aria-label="Main">%s<a href="assets/resume/Aditya_Sidham_Resume.pdf">Résumé</a></nav>
-</div></header>""" % (home or "#main", links)
+</div></header>""" % (home or "#main", mark(), icon("lamp"), links)
 
 
-FOOTER = """<footer class="foot"><div class="wrap"><p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>"""
+FOOTER = """<footer class="foot"><div class="wrap">""" + mark() + """<p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>"""
 
 # name: page, label on the bench, placard, link text
 MODELS = [
@@ -127,10 +129,21 @@ def query():
         </div>""" % ("".join(tabs), "".join(panes))
 
 
-HOUSE = """<div class="tray" data-demo="house">%s
-            <div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label></div>
-            <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div></div>""" % art("tray-house")
-HAND = """<div class="tray" data-demo="hand">%s
-            <div class="controls">%s</div></div>""" % (art("tray-hand"), radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2))
-ARM = """<div class="tray" data-demo="arm">%s
-            <div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button></div></div>""" % art("tray-arm")
+def tray(name, page, title, year, says, controls):
+    """One thing on the pegboard shelf: the drawing, then a card with its story and its controls."""
+    return """<article class="tray" data-demo="%s">%s
+          <div class="tag"><h3><a href="%s">%s</a> <span>%s</span></h3>
+            <p>%s</p>
+            %s</div>
+        </article>""" % (name, art("tray-" + name), page, title, year, says, controls)
+
+
+TRAYS = "\n        ".join([
+    tray("house", "FireandSmokeDetectionPage.html", "SafeSense", 2023, "A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition.",
+         """<div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label></div>
+            <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div>"""),
+    tray("hand", "FaceandHanddetection.html", "Face and Hand Recognition", 2021, "A webcam counts your raised fingers and an Arduino lights the same number of LEDs.",
+         '<div class="controls">%s</div>' % radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2)),
+    tray("arm", "RoboticArm.html", "Gesture-Controlled Robotic Arm", 2018, "A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.",
+         """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button></div>"""),
+])

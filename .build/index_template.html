@@ -54,8 +54,8 @@
     <div class="run" aria-hidden="true"></div>
   </section>
 
-  <section class="band band-surface" id="work" aria-labelledby="work-title">
-    <div class="wrap">
+  <section class="mat-table" id="work" aria-labelledby="work-title">
+    <div class="mat"><div class="wrap">
       <h2 id="work-title">Start with these three</h2>
 
       <article class="work work-a">
@@ -63,7 +63,7 @@
           <h3>FitandFine reads the label so you don't have to type it</h3>
           <p>I designed and built all of it: the SwiftUI app, the FastAPI backend and the AI features that read labels, review your week and suggest meals. When a label photo is hard to read, the app says so and asks you to check it.</p>
           <dl class="facts"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>When</dt><dd>April 2026 to now</dd></div><div><dt>Built with</dt><dd>SwiftUI, FastAPI, PostgreSQL, Gemini</dd></div></dl>
-          <p class="links"><a href="FitandFine.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitandFine">View the code</a></p>
+          <p class="links"><a href="FitandFine.html">{{icon:book}}Read the case study</a> <a href="https://github.com/AdityaSidham/FitandFine">{{icon:code}}View the code</a></p>
         </div>
         {{DEMO_LABEL}}
       </article>
@@ -73,7 +73,7 @@
           <h3>FitForm counts a rep only when you finish it</h3>
           <p>A webcam tracks 33 points on your body and measures the angle at each joint. Swing through half a curl and the number doesn't move. It ran at 25 frames per second on a laptop CPU, and it's the subject of a published patent application.</p>
           <dl class="facts"><div><dt>Role</dt><dd>Builder and patent co-applicant</dd></div><div><dt>When</dt><dd>2024</dd></div><div><dt>Built with</dt><dd>Python, MediaPipe, OpenCV</dd></div></dl>
-          <p class="links"><a href="FitForm.html">Read the case study</a> <a href="https://github.com/AdityaSidham/FitformAPP">View the code</a> <a href="FitForm.html#try">Try it with your camera</a></p>
+          <p class="links"><a href="FitForm.html">{{icon:book}}Read the case study</a> <a href="https://github.com/AdityaSidham/FitformAPP">{{icon:code}}View the code</a> <a href="FitForm.html#try">{{icon:camera}}Try it with your camera</a></p>
         </div>
         {{DEMO_REPS}}
       </article>
@@ -83,32 +83,18 @@
           <div><h3>Chat-DB turns a question into a query</h3>
           <p>I led a team of four at USC that built a tool for people who know what they want to ask but not how to write SQL. It works with MySQL and MongoDB, and shows you the query next to the answer.</p></div>
           <div><dl class="facts"><div><dt>Role</dt><dd>Team lead of four</dd></div><div><dt>When</dt><dd>March to May 2025</dd></div><div><dt>Built with</dt><dd>Python, Streamlit, Gemini, MySQL, MongoDB</dd></div></dl>
-          <p class="links"><a href="ChatDB.html">Read the case study</a> <a href="https://github.com/AdityaSidham/Chat-DB">View the code</a></p></div>
+          <p class="links"><a href="ChatDB.html">{{icon:book}}Read the case study</a> <a href="https://github.com/AdityaSidham/Chat-DB">{{icon:code}}View the code</a></p></div>
         </div>
         {{DEMO_QUERY}}
       </article>
-    </div>
+    </div></div>
   </section>
 
-  <section class="band" aria-labelledby="hardware-title">
+  <section class="band peg" aria-labelledby="hardware-title">
     <div class="wrap">
-      <h2 id="hardware-title">Before that, I built hardware</h2>
+      <div class="peg-top"><h2 id="hardware-title">Before that, I&nbsp;built hardware</h2>{{TOOLS}}</div>
       <div class="trays">
-        <article>
-          {{DEMO_HOUSE}}
-          <h3><a href="FireandSmokeDetectionPage.html">SafeSense</a> <span>2023</span></h3>
-          <p>A fire alarm that texts you when nobody is home. I led the team, and we were finalists at the CIIA exhibition.</p>
-        </article>
-        <article>
-          {{DEMO_HAND}}
-          <h3><a href="FaceandHanddetection.html">Face and Hand Recognition</a> <span>2021</span></h3>
-          <p>A webcam counts your raised fingers and an Arduino lights the same number of LEDs.</p>
-        </article>
-        <article>
-          {{DEMO_ARM}}
-          <h3><a href="RoboticArm.html">Gesture-Controlled Robotic Arm</a> <span>2018</span></h3>
-          <p>A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.</p>
-        </article>
+        {{TRAYS}}
       </div>
     </div>
   </section>
@@ -117,22 +103,22 @@
     <div class="wrap">
       <h2 id="experience-title">Where I've worked</h2>
       <ol class="jobs">
-        <li><p class="when">Sep to Dec 2024</p><div><h3>Software Engineer</h3><p class="where">LTM (formerly LTIMindtree), Mumbai</p><p>Built C# and ASP.NET integrations for Otis's enterprise application. Rebuilt the SQL Server procedures behind IoT fault events and work orders, which cut backend issue resolution time by 20%.</p></div></li>
-        <li><p class="when">Jan to May 2024</p><div><h3>Software Development Intern</h3><p class="where">Tata Consultancy Services, Navi Mumbai</p><p>Built a full-stack module for a government scheme-monitoring project in Java and Spring Boot. Automated repeated admin work, which cut manual data entry time by 35%.</p></div></li>
-        <li><p class="when">May to Jun 2023</p><div><h3>IoT Intern</h3><p class="where">Aces Invensys Technologies, Navi Mumbai</p><p>Built a Python and MQTT pipeline that located beacons to within about 10 cm in testing.</p></div></li>
+        <li><div><img class="logo" src="assets/img/web/logos/ltm.svg" width="110" height="30" loading="lazy" alt="LTM"><p class="when">Sep to Dec 2024</p></div><div><h3>Software Engineer</h3><p class="where">LTM (formerly LTIMindtree), Mumbai</p><p>Built C# and ASP.NET integrations for Otis's enterprise application. Rebuilt the SQL Server procedures behind IoT fault events and work orders, which cut backend issue resolution time by 20%.</p></div></li>
+        <li><div><img class="logo" src="assets/img/web/logos/tcs.png" width="204" height="74" loading="lazy" alt="Tata Consultancy Services"><p class="when">Jan to May 2024</p></div><div><h3>Software Development Intern</h3><p class="where">Tata Consultancy Services, Navi Mumbai</p><p>Built a full-stack module for a government scheme-monitoring project in Java and Spring Boot. Automated repeated admin work, which cut manual data entry time by 35%.</p></div></li>
+        <li><div><img class="logo" src="assets/img/web/logos/aces-invensys.svg" width="200" height="40" loading="lazy" alt="Aces Invensys Technologies"><p class="when">May to Jun 2023</p></div><div><h3>IoT Intern</h3><p class="where">Aces Invensys Technologies, Navi Mumbai</p><p>Built a Python and MQTT pipeline that located beacons to within about 10 cm in testing.</p></div></li>
       </ol>
       <div class="school">
         <h3>Education</h3>
         <ul>
-          <li><b>M.S. Applied Data Science</b>, University of Southern California, December 2026. GPA 3.52.</li>
-          <li><b>B.Tech Computer Engineering</b>, Data Science specialization, DY Patil Ramrao Adik Institute of Technology, 2024. GPA 3.68.</li>
-          <li><b>Certificates:</b> Google Data Analytics (2024). Harvard Business School Online, Business Analytics and Sustainable Business Strategy (2023).</li>
+          <li><img class="logo" src="assets/img/web/logos/usc.svg" width="278" height="50" loading="lazy" alt="University of Southern California"><p><b>M.S. Applied Data Science</b>, University of Southern California, December 2026. GPA 3.52.</p></li>
+          <li><img class="logo" src="assets/img/web/logos/dypatil.svg" width="150" height="60" loading="lazy" alt="D Y Patil University"><p><b>B.Tech Computer Engineering</b>, Data Science specialization, DY Patil Ramrao Adik Institute of Technology, 2024. GPA 3.68.</p></li>
+          <li><span></span><p><b>Certificates:</b> Google Data Analytics (2024). Harvard Business School Online, Business Analytics and Sustainable Business Strategy (2023).</p></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="band" id="about" aria-labelledby="about-title">
+  <section class="band outside" id="about" aria-labelledby="about-title">
     <div class="wrap about">
       <picture class="about-photo"><source srcset="assets/img/site/aditya-la.avif" type="image/avif"><img src="assets/img/site/aditya-la.jpg" width="840" height="1050" loading="lazy" alt="Aditya at an overlook above Los Angeles in daylight"></picture>
       <div class="about-copy">
@@ -141,9 +127,9 @@
         <p>FitandFine is where those threads meet. I own the interface, the data model, the backend and the AI features, so I can't blame anyone else when they don't fit together.</p>
         <h3>What I work with</h3>
         <ul class="skills">
-          <li><b>AI and data:</b> Python, Gemini and Claude APIs, MediaPipe, OpenCV, PyTorch, Pandas, Spark.</li>
-          <li><b>Apps and backend:</b> Swift, SwiftUI, FastAPI, Java, Spring Boot, C#, TypeScript, PostgreSQL, Redis, Docker, AWS.</li>
-          <li><b>Hardware:</b> Arduino, ESP8266, Raspberry Pi, MQTT, sensors and servos.</li>
+          <li>{{icon:model}}<p><b>AI and data:</b> Python, Gemini and Claude APIs, MediaPipe, OpenCV, PyTorch, Pandas, Spark.</p></li>
+          <li>{{icon:stack}}<p><b>Apps and backend:</b> Swift, SwiftUI, FastAPI, Java, Spring Boot, C#, TypeScript, PostgreSQL, Redis, Docker, AWS.</p></li>
+          <li>{{icon:chip}}<p><b>Hardware:</b> Arduino, ESP8266, Raspberry Pi, MQTT, sensors and servos.</p></li>
         </ul>
         <div class="off-clock">
           <picture><source srcset="assets/img/site/aditya-climbing.avif" type="image/avif"><img src="assets/img/site/aditya-climbing.jpg" width="540" height="720" loading="lazy" alt="Aditya from behind on a hilltop road above a wide valley"></picture>
@@ -151,6 +137,7 @@
         </div>
       </div>
     </div>
+    {{HILLS}}
   </section>
 
   <section class="training" id="training" aria-labelledby="training-title" data-demo="run">
@@ -177,22 +164,23 @@
     </div>
   </section>
 
-  <section class="band band-surface" id="contact" aria-labelledby="contact-title">
+  <section class="band night" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
       <div>
         <h2 id="contact-title">Tell me what you're building</h2>
         <p>I'm looking for full-time roles in AI, iOS and backend engineering. I'd also like to hear from early-stage teams that need someone to own a problem from start to finish.</p>
         {{CONTACT_LIST}}
       </div>
+      <div class="window"><div class="transom" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <form class="form" id="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="contact">
         <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" required aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
-        <button class="btn" type="submit">Send message</button>
+        <button class="btn" type="submit">{{icon:send}}Send message</button>
         <p class="status" role="status"></p>
-      </form>
+      </form></div>
     </div>
   </section>
 </main>

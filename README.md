@@ -234,7 +234,7 @@ Adi_Portfolio/
 │   ├── projects_data.py       All case-study copy
 │   ├── build_projects.py      Case-study template and renderer
 │   ├── hero_layers.py         Exports the zoom layers (needs Pillow)
-│   ├── og_cards.mjs           Renders social cards and app icons
+│   ├── cards.py               Renders social cards, app icons and banners
 │   └── design-package.md      The brief behind every decision
 └── .github/readme/            Images for this README
 ```
@@ -261,7 +261,7 @@ Pages are generated, so edit the sources in `.build/` rather than the HTML.
 ```bash
 python3 .build/build_index.py      # index.html
 python3 .build/build_projects.py   # the six case studies
-node .build/og_cards.mjs           # social cards and app icons
+python3 .build/cards.py             # social cards and app icons
 ```
 
 After any CSS, JS or image change, bump `V` in `.build/build_index.py` and rebuild, so browsers fetch fresh files. Numbers on the site come from [`assets/resume/Aditya_Sidham_Resume.pdf`](assets/resume/Aditya_Sidham_Resume.pdf). FitForm is a published patent application, so the copy says "patent-pending", never "patented".

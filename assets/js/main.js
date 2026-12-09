@@ -7,7 +7,7 @@ const lights = $('.lights');
 if (lights) {
   const paint = () => {
     const off = root.dataset.lights === 'off';
-    lights.textContent = off ? 'Lights on' : 'Lights off';
+    lights.lastElementChild.textContent = off ? 'Lights on' : 'Lights off';
     $('meta[name=theme-color]').content = off ? '#1D1A38' : '#E9EAF5';
   };
   lights.hidden = false; paint();

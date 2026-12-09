@@ -143,10 +143,9 @@ const DOT_F = `#version 300 es
 precision mediump float; in vec4 K; out vec4 o; void main(){vec2 d=gl_PointCoord*2.-1.;float r=dot(d,d);if(r>1.)discard;float i=exp(-r*13.)+.20*(1.-r)*(1.-r);o=vec4(K.rgb*i*.95+vec3(exp(-r*42.))*K.rgb*.5,0.);}`;
 const ROOM_V = COMMON + `layout(location=0) in vec3 p; layout(location=1) in vec2 q; out vec3 P; out vec2 Q; void main(){P=p;Q=q;gl_Position=M*vec4(p,1.);}`;
 const ROOM_F = COMMON + `in vec3 P; in vec2 Q; out vec4 o; uniform vec4 col; uniform sampler2D tex; uniform float mode,settle,dim,far;
-// mode 0 wall, 1 bench surface, 2 a model, 3 neon, 4 glass, 5 steel
+// mode 0 wall, 1 bench surface, 2 a model, 4 glass, 5 steel
 void main(){
-  vec4 c=mode>1.5&&mode<3.5?texture(tex,Q):vec4(col.rgb*col.a,col.a); if(c.a<.004)discard;
-  if(mode>2.5&&mode<3.5){float f=.9+.1*step(.06,fract(sin(floor(time*9.))*91.7));o=vec4(c.rgb*f*far,c.a*far);return;}
+  vec4 c=mode>1.5&&mode<2.5?texture(tex,Q):vec4(col.rgb*col.a,col.a); if(c.a<.004)discard;
   if(mode>3.5&&mode<4.5){o=c;return;}
   vec3 d=P-vec3(0.,-.1,1.25); float l=.50+.95/(1.+dot(d,d)*.42); vec3 w=mix(vec3(1.06,.80,.54),vec3(1.10,.78,.50)*.95,dim)*l;
   float flatK=settle; if(mode<.5){w*=.86;if(mode>.1){vec2 b=vec2(P.x/.17,0.);float i=floor(b.x);b.y=P.y/1.5+h1(vec2(i,2.));float g=min(fract(b.x),1.-fract(b.x))*.17;w*=.80+.34*h1(vec2(i,floor(b.y)))-.22*smoothstep(.007,.002,g);}}
@@ -178,25 +177,21 @@ export async function createCity(canvas, { narrow, small, bench }) {
   const dots = vao(geo.points, [[0, 3, F, false, 40, 0], [1, 3, F, false, 40, 12], [2, 4, F, false, 40, 24]]), nDots = geo.points.length / 10, nIdx = geo.idx.length;
   const roomBuf = vao(new Float32Array(30), [[0, 3, F, false, 20, 0], [1, 2, F, false, 20, 12]]), maxPt = Math.min(110, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] / 2);
 
-  /* textures: the models exactly as the page draws them, plus the rooftop sign */
+  /* textures: the models exactly as the page draws them  */
   const texture = src => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t;
   };
-  let sign = null;
-  const paintSign = () => {
-    const c = Object.assign(document.createElement('canvas'), { width: 1024, height: 256 }), x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 184px "Barlow Semi Condensed", sans-serif'; x.fillStyle = 'rgba(16,10,26,.94)'; x.fillRect(0, 0, 1024, 256);
-    for (const [b, col] of [[44, '#ff4a2c'], [14, '#ff5a36'], [0, '#ffc9ae']]) { x.shadowBlur = b; x.shadowColor = '#ff4a2c'; x.fillStyle = col; x.fillText('Aditya Sidham', 512, 128, 960); }
-    if (sign) gl.deleteTexture(sign); sign = texture(c);
-  };
   const css = [...document.styleSheets].map(s => { try { return [...s.cssRules].filter(r => r.type !== CSSRule.FONT_FACE_RULE && r.type !== CSSRule.KEYFRAMES_RULE).map(r => r.cssText).join('\n'); } catch { return ''; } }).join('\n');
   const cards = new Map(); let shadeKey = '';
+  let face = null; // the web font as a data URL: images can't fetch one
+  const font = () => face ||= (async () => { try { const r = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules].map(c => [c, s.href]); } catch { return []; } }).find(([c]) => c.type === CSSRule.FONT_FACE_RULE && c.cssText.includes('Instrument')); const b = await (await fetch(new URL(/url\("?([^")]+)/.exec(r[0].cssText)[1], r[1]))).blob(); const u = await new Promise(k => { const f = new FileReader(); f.onload = () => k(f.result); f.readAsDataURL(b); }); return `@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(${u})}`; } catch { return ''; } })();
   async function paintCards() {
     const lights = document.documentElement.dataset.lights || 'on'; if (shadeKey === lights) return; shadeKey = lights;
     await Promise.all([...bench.querySelectorAll('.model')].map(async m => {
       const art = m.querySelector('svg'), s = art.cloneNode(true), [, , w, h] = art.getAttribute('viewBox').split(' ').map(Number), W = small ? 360 : 640, H = Math.round(W * h / w);
       s.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); s.setAttribute('width', W); s.setAttribute('height', H); s.dataset.lights = lights; s.style.cssText = `width:${W}px;height:${H}px;overflow:hidden`;
-      const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = css; s.prepend(st);
+      const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = css + (art.querySelector('text') ? await font() : ''); s.prepend(st);
       const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s));
       try { await img.decode(); } catch { return; }
       const c = Object.assign(document.createElement('canvas'), { width: W, height: H }); c.getContext('2d').drawImage(img, 0, 0, W, H);
@@ -299,7 +294,6 @@ export async function createCity(canvas, { narrow, small, bench }) {
         };
         if (D < 260) { leaf(1); leaf(-1); gl.uniform4f(o.u.col, .20, .17, .19, 1); quad([[-1.7, FV - .18, 2.7], [1.7, FV - .18, 2.7], [1.7, FV - .18, 2.78], [-1.7, FV - .18, 2.78]]); }
       }
-      if (outside && sign) { const z = 16.3 + 1.1, v = FV - 4.8, fl = smooth(900, 420, D); gl.uniform1f(o.u.mode, 3); gl.uniform1f(o.u.far, fl); gl.bindTexture(gl.TEXTURE_2D, sign); quad([[-10.4, v, z], [10.4, v, z], [10.4, v, z + 5.2], [-10.4, v, z + 5.2]], [0, 1, 1, 1, 1, 0, 0, 0]); }
     }
     if (outside) {
       const o = prog.dots; common(o, eye, t, hz); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(o.u.px, S * D * H / 2 * .5); gl.uniform1f(o.u.maxPt, maxPt * H / 900); gl.uniform1f(o.u.glow, smooth(16, 110, D) * 1.25);
@@ -307,7 +301,6 @@ export async function createCity(canvas, { narrow, small, bench }) {
     }
     gl.bindVertexArray(null);
   }
-  paintSign(); document.fonts?.load('700 150px "Barlow Semi Condensed"').then(paintSign, () => {});
   await paintCards(); measure();
   return { draw, measure, relight: async () => { await paintCards(); measure(); }, resize(w, h) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } }, gl, stats: { verts: geo.count, tris: nIdx / 3, lights: nDots } };
 }

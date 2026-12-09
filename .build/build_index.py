@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render index.html. Run: node .build/bench.mjs && python3 .build/build_index.py"""
+"""Render index.html. Run: node .build/bench.mjs && node .build/backdrops.mjs && python3 .build/build_index.py"""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -13,7 +13,7 @@ def main():
         "LD": parts.read("ld.json").replace("{{SITE}}", parts.SITE), "HEAD": parts.HEAD, "HEADER": parts.header(), "FOOTER": parts.FOOTER,
         "LINE2": parts.words("I moved from Mumbai to Los Angeles for a master's in applied data science at USC."), "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
         "DEMO_LABEL": parts.LABEL, "DEMO_REPS": parts.REPS, "DEMO_QUERY": parts.query(),
-        "DEMO_HOUSE": parts.HOUSE, "DEMO_HAND": parts.HAND, "DEMO_ARM": parts.ARM, "V": parts.V, "SITE": parts.SITE,
+        "TRAYS": parts.TRAYS, "TOOLS": parts.art("tools"), "HILLS": parts.art("hills"), "V": parts.V, "SITE": parts.SITE,
     }.items():
         t = t.replace("{{%s}}" % k, v)
     assert "{{" not in t, t[t.index("{{"):t.index("{{") + 60]

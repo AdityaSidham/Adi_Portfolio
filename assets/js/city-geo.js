@@ -190,8 +190,7 @@ export function buildCity({ narrow = false, small = false } = {}) {
   B.box(0, FV + .3, top, half * 2 + 1, 1, .8, stone); B.box(0, FV + .1, top + .8, half * 2 + .4, .6, .7, brick); B.box(0, FV + .25, -3 * H - .7, half * 2 + .6, .5, .5, stone);
   B.quad([[-half, FV, top], [half, FV, top], [half, FV - 26, top], [-half, FV - 26, top]], [0, 0, 1], roof);
   for (const s of [-1, 1]) B.quad([[s * half, FV, GROUND], [s * half, FV - 26, GROUND], [s * half, FV - 26, top], [s * half, FV, top]], [s, 0, 0], { ...brick, kind: K.facade, seed: .6, lit: .3 });
-  for (let i = 0; i <= 8; i++) B.box(-10 + i * 2.5, FV - 5, top, .14, .14, 6.4, { color: [.16, .15, .19] }, null); // sign scaffold
-  for (const z of [1.2, 6.2]) B.box(0, FV - 5, top + z, 20.4, .12, .12, { color: [.16, .15, .19] }, null);
+  for (const [u, w, h] of [[-13, 5, 3.2], [-2, 3.2, 2.2], [5, 2.4, 1.6]]) B.box(u, FV - 10, top, w, 4, h, roof); // stair head and vents
   // a water tank, because every loft building has one
   B.prism(15, FV - 9, top + 2.4, 2, 2, 3.6, 10, { color: [.30, .21, .19] }); B.prism(15, FV - 9, top + 6, 2.3, .1, 1.5, 10, { color: [.2, .15, .16] }); for (const x of [-1.3, 1.3]) B.box(15 + x, FV - 8, top, .2, .2, 2.5, roof);
 
