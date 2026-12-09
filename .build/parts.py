@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261209f"  # bump after any CSS or JS change
+V = "20261209g"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
