@@ -23,6 +23,15 @@ export function step(state, exercise, angle) {
   return state;
 }
 
+// Camera: the three joints each exercise needs, left side then right, as MediaPipe numbers them.
+const JOINTS = { curl: [[11, 13, 15], [12, 14, 16]], press: [[23, 11, 13], [24, 12, 14]], squat: [[23, 25, 27], [24, 26, 28]] };
+// Measures whichever side the camera sees better. Points are in pixels, so a wide frame doesn't bend the angle.
+export function bestSide(marks, exercise, w, h) {
+  const sides = JOINTS[exercise].map(ids => ({ ids, seen: Math.min(...ids.map(i => marks[i].visibility ?? 0)) }));
+  const { ids, seen } = sides[1].seen > sides[0].seen ? sides[1] : sides[0], points = ids.map(i => [marks[i].x * w, marks[i].y * h]);
+  return { ids, seen, points, angle: angleAt(...points) };
+}
+
 // FitandFine's label confidence tiers (scan.py): 0.90 and 0.70.
 export function labelTier(score) {
   if (score >= 90) return 'high';

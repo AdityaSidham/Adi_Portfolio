@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { angleAt, newSet, step, labelTier, alerts } from '../../assets/js/rules.js';
+import { angleAt, newSet, step, labelTier, alerts, bestSide } from '../../assets/js/rules.js';
 
 const play = (ex, angles) => angles.reduce((s, a) => step(s, ex, a), newSet());
 
@@ -28,4 +28,10 @@ test('label tiers', () => assert.deepEqual([94, 90, 89, 70, 69].map(labelTier), 
 test('the text still goes out when Wi-Fi is down', () => {
   assert.deepEqual(alerts(700, false), { buzzer: true, lcd: true, sms: true, wifi: false });
   assert.deepEqual(alerts(399, true), { buzzer: false, lcd: false, sms: false, wifi: false });
+});
+test('the camera measures the side it sees better', () => {
+  const m = Array.from({ length: 33 }, () => ({ x: 0, y: 0, visibility: .1 }));
+  [[12, .5, .2], [14, .5, .5], [16, .7, .5]].forEach(([i, x, y]) => { m[i] = { x, y, visibility: .9 }; });
+  const s = bestSide(m, 'curl', 640, 480);
+  assert.deepEqual(s.ids, [12, 14, 16]); assert.equal(s.seen, .9); assert.equal(Math.round(s.angle), 90);
 });

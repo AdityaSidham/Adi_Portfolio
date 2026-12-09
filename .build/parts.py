@@ -3,10 +3,11 @@
 Run `node .build/bench.mjs` first; it draws everything in .build/out/."""
 import json, pathlib, re
 from brand import icon, mark
+import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261208g"  # bump after any CSS or JS change
+V = "20261208j"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -56,7 +57,7 @@ MODELS = [
 
 def words(line):
     """One span per word, so a line can switch on like windows at dusk."""
-    w = line.split()
+    w = line.split(" ")  # a non-breaking space keeps two words together
     return " ".join('<span style="--i:%.2f">%s</span>' % (i / len(w), x) for i, x in enumerate(w))
 
 
@@ -75,28 +76,19 @@ def radios(name, legend, options, checked=0):
         '<label><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, v, " checked" if i == checked else "", t) for i, (v, t) in enumerate(options)))
 
 
-LABEL = """<div class="demo demo-label" data-demo="label">
-          <div class="photo" data-photo="clear"><div class="nutri"><b class="nutri-h">Nutrition Facts</b><p>Lentil soup, 1 cup (245 g)</p>
-            <dl><div class="cal"><dt>Calories</dt><dd>180</dd></div><div><dt>Protein</dt><dd>9 g</dd></div><div><dt>Carbs</dt><dd>26 g</dd></div><div><dt>Fat</dt><dd>4 g</dd></div></dl></div><i class="sweep"></i></div>
-          <div class="reading">
-            %s
-            <div class="read-out"><p class="say" role="status">Pick a photo, then scan it.</p>
-              <div class="read-fields" hidden><label>Calories <input name="cal" inputmode="numeric" maxlength="4"></label><label>Protein (g) <input name="protein" inputmode="numeric" maxlength="3"></label><label>Carbs (g) <input name="carbs" inputmode="numeric" maxlength="3"></label><label>Fat (g) <input name="fat" inputmode="numeric" maxlength="3"></label></div></div>
-            <div class="row"><button class="btn" type="button" data-do="scan">Scan the label</button><button class="btn" type="button" data-do="log" hidden>Log it</button><button class="btn quiet" type="button" data-do="reset" hidden>Start over</button></div>
-          </div>
-          <p class="note">Sample label and scores. The thresholds are the app's.</p>
-        </div>""" % radios("photo", "Photo", [("clear", "Clear photo"), ("blur", "Slight blur"), ("dark", "Bad light")])
+PHONE, PHONE_TABS = phone.phone(radios), phone.tabs()
 
-REPS = """<div class="demo demo-reps" data-demo="reps">
-          <div class="stage">%s</div>
+REPS = """<div class="demo demo-reps" data-demo="reps" id="fitform-demo">
+          <div class="stage"><div class="cam"><div class="cam-in"><video playsinline muted aria-label="Your camera"></video><canvas aria-hidden="true"></canvas><p class="cam-say" role="status"></p></div></div>%s</div>
           <div class="reps-side">
             %s
             <dl class="read-big"><div><dt>Reps</dt><dd data-out="reps">0</dd></div><div><dt data-out="joint">Elbow</dt><dd data-out="angle">172°</dd></div></dl>
             <label class="slide">Move the arm <input type="range" min="20" max="175" value="172"></label>
             <p class="say" role="status">Drag the wrist or use the slider.</p>
+            <button class="btn" type="button" data-do="cam" aria-pressed="false">%s<span>Use your camera</span></button>
           </div>
-          <p class="note">Same thresholds as the original Python.</p>
-        </div>""" % (art("figure-demo"), radios("exercise", "Exercise", [("curl", "Curl"), ("press", "Press"), ("squat", "Squat")]))
+          <p class="note">Same thresholds as the original Python. The camera demo downloads about 10 MB once. Your video stays on your device.</p>
+        </div>""" % (art("figure-demo"), radios("exercise", "Exercise", [("curl", "Curl"), ("press", "Press"), ("squat", "Squat")]), icon("camera"))
 
 QUERIES = [
     ("What is the total revenue generated per product category?",

@@ -22,44 +22,78 @@ function firstLook(el, play, at = .6, watch = el) {
 // Run draw(0 to 1) for ms, for as long as ok() holds.
 const tween = (ms, draw, ok) => new Promise(done => { let t0 = 0; const f = now => { if (!ok()) return done(); t0 ||= now; const t = Math.min(1, (now - t0) / ms); draw(t); t < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
 
-/* FitandFine: scan a label */
-each('label', (el, $, $$) => {
-  // what a worse photo does to the reading: one digit is misread
-  const SCANS = {
-    clear: { score: 94, cal: 180, protein: 9, carbs: 26, fat: 4 },
-    blur: { score: 78, cal: 180, protein: 9, carbs: 28, fat: 4 },
-    dark: { score: 55, cal: 130, protein: 9, carbs: 26, fat: 1 },
+const num = n => Math.round(n).toLocaleString('en-US');
+const countUp = els => els.forEach(e => { if (!still.matches) tween(1100, t => { e.textContent = num(+e.dataset.up * (1 - (1 - t) ** 3)); }, () => true); });
+// Once, when it comes on screen.
+const onSeen = (el, fn, at = .5) => el && new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { threshold: at }).observe(el);
+
+/* FitandFine: a phone with four screens. Scanning a label adds it to the day. */
+each('phone', (el, $, $$) => {
+  const LABEL = { kcal: 180, p: 9, c: 26, f: 4 }, SCORE = { clear: 94, blur: 78, dark: 55 }, GOAL = 2000, ORDER = ['home', 'log', 'coach', 'stats'];
+  const TIER = { high: s => `High confidence (${s}%). Ready to log.`, review: s => `Moderate confidence (${s}%). Please review.`, verify: s => `Low confidence (${s}%). Please check every number.` };
+  const day = { kcal: 990, p: 69, c: 129, f: 22 }, seen = { ...day }, live = $('[role=status]'), tabs = $$('[role=tab]'), list = $('.tabs-x');
+  const sheet = $('.sheet-s'), photo = $('.photo'), score = $('.score b'), bar = $('.score i i'), fields = $$('.read-fields input'), [open, add, close] = ['open', 'add', 'close'].map(d => $(`[data-do="${d}"]`));
+  let at = 0, scans = 0, dinner = null, asks = 0;
+
+  const paint = () => $$('[data-n]').forEach(n => { n.textContent = num(n.dataset.n === 'left' ? Math.max(0, GOAL - seen.kcal) : seen[n.dataset.n]); });
+  const total = () => {
+    $('[data-ring]').style.setProperty('--v', Math.min(1, day.kcal / GOAL)); $$('[data-bar]').forEach(b => b.style.setProperty('--v', Math.min(1, day[b.dataset.bar] / b.dataset.goal)));
+    const from = { ...seen }; if (still.matches) { Object.assign(seen, day); return paint(); }
+    tween(900, t => { for (const k in day) seen[k] = from[k] + (day[k] - from[k]) * ease(t); paint(); }, () => true);
   };
-  const SAY = {
-    high: s => `Label parsed with high confidence (${s}%).`,
-    review: s => `Moderate confidence (${s}%). Please review.`,
-    verify: s => `Low confidence (${s}%). The label may be unclear. Please verify.`,
+  const go = (key, focus) => {
+    const n = ORDER.indexOf(key); if (n === at) return; at = n;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; if (focus && i === n) t.focus(); });
+    list.style.setProperty('--tx', n % 2); list.style.setProperty('--ty', n >> 1);
+    $$('.view').forEach((v, i) => { v.classList.toggle('is-on', i === n); v.inert = i !== n; v.style.setProperty('--side', i < n ? -1 : 1); });
+    $$('.nav-x span').forEach((s, i) => s.classList.toggle('is-on', i === n));
+    if (key === 'stats') countUp($$('.view [data-up]'));
   };
-  const photo = $('.photo'), say = $('.say'), fields = $('.read-fields'), [scan, log, reset] = ['scan', 'log', 'reset'].map(d => $(`[data-do="${d}"]`));
-  let timer = 0;
-  const show = stage => { scan.hidden = stage !== 'idle'; log.hidden = stage !== 'read'; reset.hidden = stage === 'idle'; fields.hidden = stage !== 'read'; };
-  const idle = () => { clearTimeout(timer); photo.classList.remove('is-scanning'); scan.disabled = false; el.dataset.tier = ''; say.textContent = 'Pick a photo, then scan it.'; show('idle'); };
-  el.addEventListener('change', e => { if (e.target.name === 'photo') { photo.dataset.photo = e.target.value; idle(); } });
-  const read = mine => {
-    const s = SCANS[photo.dataset.photo];
-    scan.disabled = true; say.textContent = 'Reading the label…'; photo.classList.add('is-scanning');
-    timer = setTimeout(() => {
-      photo.classList.remove('is-scanning'); scan.disabled = false;
-      el.dataset.tier = labelTier(s.score);
-      say.textContent = SAY[el.dataset.tier](s.score);
-      $$('input[inputmode]').forEach(i => { i.value = s[i.name]; });
-      show('read'); if (mine) log.focus({ preventScroll: true });
-    }, still.matches ? 0 : 900);
-  };
-  scan.addEventListener('click', () => read(true));
-  firstLook(el, async ok => { await wait(500); if (ok()) read(false); });
-  log.addEventListener('click', () => {
-    const cal = Math.max(0, parseInt($('[name=cal]').value, 10) || 0);
-    el.dataset.tier = 'high'; show('done');
-    say.textContent = `Logged ${cal} kcal. Today: ${(428 + cal).toLocaleString('en-US')} of 2,200.`;
-    reset.focus({ preventScroll: true });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  list.addEventListener('keydown', e => {
+    const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: 3 }[e.key];
+    if (to !== undefined) { e.preventDefault(); go(ORDER[(to + 4) % 4], true); }
   });
-  reset.addEventListener('click', () => { idle(); scan.focus({ preventScroll: true }); });
+
+  const scan = async () => {
+    const id = ++scans, s = SCORE[photo.dataset.photo];
+    el.dataset.tier = ''; add.disabled = true; score.textContent = 'Reading the label…'; bar.style.setProperty('--v', 0); fields.forEach(f => { f.value = ''; });
+    photo.classList.remove('is-scanning'); void photo.offsetWidth; photo.classList.add('is-scanning');
+    await wait(still.matches ? 0 : 1000); if (id !== scans) return;
+    photo.classList.remove('is-scanning'); el.dataset.tier = labelTier(s); live.textContent = score.textContent = TIER[el.dataset.tier](s); bar.style.setProperty('--v', s / 100);
+    // every photo reads the same numbers; a worse one is only less sure of them
+    for (const f of fields) { f.value = LABEL[f.name]; if (!still.matches) await wait(90); if (id !== scans) return; }
+    add.disabled = false;
+  };
+  const lift = (up, mine) => { sheet.classList.toggle('is-up', up); sheet.inert = !up; open.inert = up; if (up) scan(); else scans++; if (mine) (up ? sheet.querySelector(':checked') : open).focus({ preventScroll: true }); };
+  const log = mine => {
+    const got = Object.fromEntries(fields.map(f => [f.name, Math.max(0, parseInt(f.value, 10) || 0)]));
+    for (const k in day) day[k] += got[k] - (dinner ? dinner[k] : 0);
+    dinner = got; $('.meals .new')?.remove();
+    const li = document.createElement('li'); li.className = 'new'; li.innerHTML = `<h4>Dinner</h4><p><span>Lentil soup</span><b>${got.kcal} kcal</b></p><small>P ${got.p}, C ${got.c}, F ${got.f}</small>`;
+    $('.meals').append(li); lift(false, mine); open.textContent = 'Scan it again'; total(); live.textContent = `Logged ${got.kcal} kcal. Today: ${num(day.kcal)} of 2,000.`;
+  };
+  el.addEventListener('change', e => { if (e.target.name === 'photo') { photo.dataset.photo = e.target.value; scan(); } });
+  open.addEventListener('click', () => lift(true, true)); close.addEventListener('click', () => lift(false, true)); add.addEventListener('click', () => log(true));
+  sheet.addEventListener('keydown', e => { if (e.key === 'Escape') lift(false, true); });
+
+  const COACH = [
+    ['Am I getting enough protein?', () => (day.p < 175 ? `Not yet. You've had ${day.p} of 175 g today. A chicken and lentil bowl would add about 50 g.` : `Yes. You've had ${day.p} g today, and your goal is 175.`)],
+    ['How was my week?', () => 'You averaged 1,932 kcal a day, just under your 2,000 goal. Protein came to about 155 g a day, 20 g short.'],
+    ["What's for dinner?", () => (dinner ? `You logged lentil soup. You have ${num(Math.max(0, GOAL - day.kcal))} kcal left, so grilled chicken on the side would fit.` : 'Try a chicken and lentil bowl: about 620 kcal and 50 g of protein. That leaves 390 kcal for the night.')],
+  ];
+  $$('[data-ask]').forEach(b => b.addEventListener('click', async () => {
+    const id = ++asks, [q, a] = COACH[b.dataset.ask], me = $('[data-q-out]'), ai = $('[data-a-out]');
+    const pop = p => { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); };
+    me.textContent = q; pop(me); ai.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; pop(ai);
+    await wait(still.matches ? 0 : 900); if (id !== asks) return;
+    live.textContent = ai.textContent = a(); pop(ai);
+  }));
+
+  onSeen($('.stats-x'), () => countUp($$('.stats-x [data-up]')));
+  onSeen($('.phone-x'), () => el.classList.add('is-live'), .35);
+  // the tour: scan the soup, log it, watch the day add up
+  firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [2700, () => log()], [1900, () => go('home')]]) { await wait(ms); if (!ok()) return; act(); } }, .55, $('.phone-x'));
 });
 
 /* FitForm: count a rep */
@@ -80,7 +114,7 @@ each('reps', (el, $) => {
     a = Math.min(e.max, Math.max(e.min, a));
     set = step(set, ex, a); draw(a);
     const armed = e.ready(a);
-    if (set.reps > before) { say.textContent = set.reps === 1 ? '1 rep. That was the full range.' : `${set.reps} reps.`; best = null; }
+    if (set.reps > before) { const r = out('reps'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit'); say.textContent = set.reps === 1 ? '1 rep. That was the full range.' : `${set.reps} reps.`; best = null; }
     else if (wasArmed && !armed) best = Math.max(best || 0, Math.abs(a - e.start));
     else if (armed && best > 45) { say.textContent = "That was a half rep. It doesn't count."; best = null; }
     else if (armed) best = null;
@@ -111,6 +145,31 @@ each('reps', (el, $) => {
   handle.addEventListener('pointermove', e => { if (handle.hasPointerCapture(e.pointerId)) range.value = move(angleFrom(e)); });
   ['pointerup', 'pointercancel'].forEach(t => handle.addEventListener(t, () => handle.classList.remove('is-held')));
   pick((el.querySelector('[name=exercise]:checked') || { value: 'curl' }).value);
+  // the camera opens in this panel and drives the same move()
+  const btn = $('[data-do=cam]'), stage = $('.stage'), tell = t => { const p = $('.cam-say'); if (p.textContent !== t) p.textContent = t; };
+  let turn = 0, stop = null, away = 0;
+  const cam = on => { stage.classList.toggle('is-cam', on); btn.setAttribute('aria-pressed', on); btn.lastElementChild.textContent = on ? 'Stop the camera' : 'Use your camera'; range.disabled = on; };
+  const end = () => { turn++; stop?.(); stop = null; tell(''); cam(false); say.textContent = JOB[ex][1]; };
+  const begin = async () => {
+    const id = ++turn, live = () => id === turn;
+    el.dispatchEvent(new Event('pointerdown')); pick(ex); cam(true); say.textContent = 'Stand back so the camera can see you.';
+    let got = {};
+    try {
+      if (!navigator.mediaDevices?.getUserMedia || !window.DecompressionStream) throw new DOMException('', 'NotFoundError');
+      got = await import('./pose-demo.js');
+      const halt = await got.start({ video: $('video'), canvas: $('canvas'), tell: t => live() && tell(t), exercise: () => ex, onAngle: a => { if (live()) range.value = move(a); }, live });
+      if (live()) stop = halt;
+    } catch (e) {
+      if (!live()) return;
+      cam(false); tell(''); turn++;
+      say.textContent = e.name === 'NotAllowedError' ? 'Camera access is off. Allow it in your browser\'s site settings, or drag the figure instead.' : got.NoModel && e instanceof got.NoModel ? "The pose model didn't load. Try again." : "This browser can't use a camera here. Dragging works the same way.";
+    }
+  };
+  const isOn = () => stage.classList.contains('is-cam');
+  btn.addEventListener('click', () => (isOn() ? end() : begin()));
+  document.querySelectorAll('[data-cam]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); btn.focus({ preventScroll: true }); if (!isOn()) begin(); }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && isOn()) end(); }); addEventListener('pagehide', () => isOn() && end());
+  new IntersectionObserver(es => { clearTimeout(away); if (!es.at(-1).isIntersecting) away = setTimeout(() => { const r = el.getBoundingClientRect(); if (isOn() && (r.bottom < 0 || r.top > innerHeight)) end(); }, 5000); }).observe(el);
   // one full curl, then a half one, to show the difference
   firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } });
 });
@@ -222,6 +281,37 @@ each('run', (el, $, $$) => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && ms && (speed || t0 < ms)) raf ||= requestAnimationFrame(tick); }).observe(el);
   if (still.matches) run(picks[3]); else { paint(); firstLook(el, async () => run(picks[3]), .6, $('.track')); }
 });
+
+/* Work and study: a wire through every stop. The light follows your scroll. */
+const flow = document.querySelector('.flow-x');
+if (flow) {
+  const [base, lit] = flow.querySelectorAll('path'), beads = flow.querySelectorAll('circle'), stops = [...flow.querySelectorAll('.stop')];
+  let road = [], marks = [], total = 0, now = 0, raf = 0, last = 0;
+  const build = () => {
+    const box = flow.getBoundingClientRect(), pts = stops.map(s => { const n = s.querySelector('.node'); return [n.offsetLeft + n.offsetWidth / 2, n.offsetTop + n.offsetHeight / 2]; });
+    const first = [(pts[0][0] + pts[1][0]) / 2, -18], d = [`M${first}`]; marks = []; let a = first;
+    for (const b of [...pts, [first[0], box.height]]) { const m = (a[1] + b[1]) / 2; d.push(`C${a[0]} ${m} ${b[0]} ${m} ${b}`); base.setAttribute('d', d.join('')); marks.push(base.getTotalLength()); a = b; }
+    total = marks.pop(); lit.setAttribute('d', d.join('')); lit.style.strokeDasharray = `${total} ${total + 20}`;
+    road = []; for (let l = 0; l <= total; l += 8) { const p = base.getPointAtLength(l); road.push([p.x, p.y]); }
+    paint(); wake();
+  };
+  const paint = () => {
+    lit.style.strokeDashoffset = total - now; const [x, y] = road[Math.min(road.length - 1, Math.round(now / 8))];
+    beads.forEach(b => b.setAttribute('transform', `translate(${x} ${y})`)); stops.forEach((s, i) => { if (now >= marks[i] - 6) s.classList.add('is-on'); });
+  };
+  const goal = () => { const y = innerHeight * .7 - flow.getBoundingClientRect().top; if (still.matches) return total; let lo = 0, hi = road.length; while (lo < hi) { const m = (lo + hi) >> 1; if (road[m][1] < y) lo = m + 1; else hi = m; } return lo >= road.length ? total : lo * 8; };
+  const tick = t => { const to = goal(), dt = last ? Math.min(50, t - last) : 16; last = t; now += (to - now) * (still.matches ? 1 : 1 - Math.exp(-dt / 130)); if (Math.abs(to - now) < .6) { now = to; raf = last = 0; } else raf = requestAnimationFrame(tick); paint(); };
+  const wake = () => { raf ||= requestAnimationFrame(tick); };
+  flow.classList.add('is-wired'); new ResizeObserver(build).observe(flow);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { addEventListener('scroll', wake, { passive: true }); } else removeEventListener('scroll', wake); wake(); }, { rootMargin: '200px' }).observe(flow);
+}
+
+/* Contact: the lamp comes on, then leans toward the field you're in */
+const letter = document.querySelector('.letter');
+if (letter) {
+  onSeen(letter, () => letter.classList.add('is-lit'), .3);
+  letter.addEventListener('focusin', e => letter.style.setProperty('--lean', { name: '2.4deg', email: '-2.4deg' }[e.target.name] || '0deg'));
+}
 
 /* Strava's own card for the 30 km run, loaded only when it's nearly on screen */
 const card = document.querySelector('.strava-embed-placeholder');

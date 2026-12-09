@@ -11,8 +11,8 @@ def main():
     t = parts.read("index_template.html")
     for k, v in {
         "LD": parts.read("ld.json").replace("{{SITE}}", parts.SITE), "HEAD": parts.HEAD, "HEADER": parts.header(), "FOOTER": parts.FOOTER,
-        "LINE2": parts.words("I moved from Mumbai to Los Angeles for a master's in applied data science at USC."), "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
-        "DEMO_LABEL": parts.LABEL, "DEMO_REPS": parts.REPS, "DEMO_QUERY": parts.query(),
+        "LINE2": parts.words("A\u00a0camera that counts your reps. An\u00a0app that reads food labels. A\u00a0database you can just ask."), "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
+        "PHONE": parts.PHONE, "PHONE_TABS": parts.PHONE_TABS, "DEMO_REPS": parts.REPS, "DEMO_QUERY": parts.query(),
         "TRAYS": parts.TRAYS, "TOOLS": parts.art("tools"), "HILLS": parts.art("hills"), "V": parts.V, "SITE": parts.SITE,
     }.items():
         t = t.replace("{{%s}}" % k, v)

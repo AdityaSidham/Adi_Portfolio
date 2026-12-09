@@ -56,11 +56,14 @@ if (form) {
     return !msg;
   };
   fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+  const ASK = { 'A role': 'What is the role?', 'A project': 'What are you building?', 'Something else': 'Your message' }, ask = $('label[for=f-message]');
+  const topic = () => { ask.textContent = ASK[form.elements.topic.value]; };
+  form.addEventListener('change', e => { if (e.target.name === 'topic') topic(); }); form.addEventListener('reset', () => setTimeout(topic)); topic();
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const bad = fields.filter(f => !check(f));
     if (bad.length) { bad[0].focus(); return; }
-    btn.disabled = true; status.className = 'status'; status.textContent = 'Sending…';
+    btn.disabled = true; form.classList.add('is-away'); status.className = 'status'; status.textContent = 'Sending…';
     try {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) });
       if (!res.ok) throw new Error(res.status);
@@ -71,6 +74,6 @@ if (form) {
       status.className = 'status bad';
       status.innerHTML = `That didn't send. Your message is still here. Try again, or <a href="${$('.contact-list .mail').href}">email me instead</a>.`;
     }
-    btn.disabled = false;
+    btn.disabled = false; form.classList.remove('is-away');
   });
 }
