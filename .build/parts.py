@@ -7,7 +7,7 @@ import phone
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-V = "20261209b"  # bump after any CSS or JS change
+V = "20261209c"  # bump after any CSS or JS change
 SITE = "https://adityasidham.site/"
 
 
@@ -137,5 +137,6 @@ TRAYS = "\n        ".join([
     tray("hand", "FaceandHanddetection.html", "Face and Hand Recognition", 2021, "A webcam counts your raised fingers and an Arduino lights the same number of LEDs.",
          '<div class="controls">%s</div>' % radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2)),
     tray("arm", "RoboticArm.html", "Gesture-Controlled Robotic Arm", 2018, "A servo arm that mirrors your hand through a gyroscope. SP Robotics named me Maker of the Month.",
-         """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button></div>"""),
+         """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button>
+            <p class="say" role="status">Pick up the box and set it on the dashed square.</p></div>"""),
 ])

@@ -1,6 +1,6 @@
 // The demos. Native controls hold the state; the drawings follow them.
 import { kit, UX, UZ } from './iso.js';
-import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile, runner } from './models.js';
+import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile, runner, clawAt, CRATE } from './models.js';
 import { EXERCISES, newSet, step, angleAt, alerts, TRIP } from './rules.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -231,21 +231,43 @@ each('hand', (el, $, $$) => {
 
 /* Robotic arm: tilt to move */
 each('arm', (el, $) => {
-  const k = kit(SCALE.arm), a = $('[data-part=arm]'), t = $('[data-part=tile]'), pitch = $('[name=pitch]'), roll = $('[name=roll]'), grip = $('[data-do=grip]');
-  const now = { pitch: 0, roll: 0, grip: 0 }, want = { ...now };
+  const k = kit(SCALE.arm), a = $('[data-part=arm]'), t = $('[data-part=tile]'), pitch = $('[name=pitch]'), roll = $('[name=roll]'), grip = $('[data-do=grip]'), say = $('.say');
+  const now = { pitch: 0, roll: 0, grip: 0 }, want = { ...now }, REST = CRATE / 2;
+  const spot = clawAt({ roll: 30, pitch: 45 }), box = { at: [...clawAt({ roll: -30, pitch: 45 }).slice(0, 2), REST], held: false, off: [0, 0, 0], v: 0, fell: 0 };
   let raf = 0, last = 0;
-  const draw = () => { put(a, arm(k, now)); put(t, tile(k, want)); };
+  const tell = s => { say.textContent = s; };
+  const draw = () => { put(a, arm(k, now, box)); put(t, tile(k, want)); };
+  const landed = () => { box.v = 0; tell(Math.hypot(box.at[0] - spot[0], box.at[1] - spot[1]) < 1.6 ? 'On the square.' : box.fell > 4 ? 'Dropped.' : 'Put down.'); };
   const tick = ts => {
-    const f = still.matches ? 1 : 1 - Math.exp(-(last ? Math.min(50, ts - last) : 16) / 60);
+    const dt = last ? Math.min(50, ts - last) : 16, f = still.matches ? 1 : 1 - Math.exp(-dt / 60);
     last = ts;
     let far = 0;
     for (const n in now) { now[n] += (want[n] - now[n]) * f; far = Math.max(far, Math.abs(want[n] - now[n]) * (n === 'grip' ? 40 : 1)); }
-    if (far < .2) { Object.assign(now, want); raf = last = 0; draw(); return; }
+    if (box.held) { box.off = box.off.map(v => v * (1 - f)); box.at = clawAt(now).map((v, i) => v + box.off[i]); far = Math.max(far, Math.hypot(...box.off) * 10); }
+    else if (box.at[2] > REST) { // falling
+      box.v += .0004 * dt; box.at[2] = still.matches ? REST : Math.max(REST, box.at[2] - box.v * dt); far = 1;
+      if (box.at[2] === REST) landed();
+    }
+    if (far < .2) { Object.assign(now, want); if (box.held) { box.off = [0, 0, 0]; box.at = clawAt(now); } raf = last = 0; draw(); return; }
     draw(); raf = requestAnimationFrame(tick);
   };
   const go = () => { want.pitch = +pitch.value; want.roll = +roll.value; raf ||= requestAnimationFrame(tick); };
+  // Closing on the box picks it up; opening lets it go, and it drops straight down.
+  const hold = on => {
+    want.grip = on ? 1 : 0; grip.textContent = on ? 'Open grip' : 'Close grip';
+    const c = clawAt(want);
+    if (on && !box.held) {
+      if (box.at[2] <= REST + .01 && Math.hypot(c[0] - box.at[0], c[1] - box.at[1]) < 1.8 && c[2] - box.at[2] < 1.3) {
+        box.held = true; const n = clawAt(now); box.off = box.at.map((v, i) => v - n[i]); tell('Got it. Swing it over and open the grip.');
+      } else tell('Nothing to grab. Tilt all the way forward with the claw over the box.');
+    } else if (!on && box.held) {
+      box.held = false; box.v = 0; box.fell = box.at[2] - REST;
+      if (box.fell < .05) { box.at[2] = REST; landed(); }
+    }
+    go();
+  };
   [pitch, roll].forEach(r => r.addEventListener('input', go));
-  grip.addEventListener('click', () => { want.grip = want.grip ? 0 : 1; grip.textContent = want.grip ? 'Open grip' : 'Close grip'; go(); });
+  grip.addEventListener('click', () => hold(!want.grip));
   // dragging the tile moves both sliders
   t.classList.add('grab');
   let from = null;
@@ -253,7 +275,13 @@ each('arm', (el, $) => {
   t.addEventListener('pointermove', e => { if (!from || !t.hasPointerCapture(e.pointerId)) return; roll.value = from[2] + (e.clientX - from[0]) * .8; pitch.value = from[3] + (e.clientY - from[1]) * .8; go(); });
   ['pointerup', 'pointercancel'].forEach(n => t.addEventListener(n, () => { from = null; }));
   go();
-  firstLook(el, async ok => { await wait(900); await tween(3600, t => { pitch.value = 40 * Math.sin(t * Math.PI * 2); roll.value = -38 * Math.sin(t * Math.PI * 4) * Math.sin(t * Math.PI); want.grip = t > .4 && t < .9 ? 1 : 0; go(); }, ok); want.grip = 0; grip.textContent = 'Close grip'; go(); });
+  // On first look it carries the box to the square, then hands over.
+  firstLook(el, async ok => {
+    const to = (ms, p, r) => { const p0 = +pitch.value, r0 = +roll.value; return tween(ms, x => { const e = ease(x); pitch.value = p0 + (p - p0) * e; roll.value = r0 + (r - r0) * e; go(); }, ok); };
+    await wait(700); await to(900, 10, -30); await to(650, 45, -30); if (!ok()) return; hold(true); await wait(450);
+    await to(650, 4, -30); await to(1100, 4, 30); await to(650, 45, 30); if (!ok()) return; hold(false); await wait(500);
+    await to(900, 0, 0); if (ok()) tell('Your turn. Tilt forward to lower the claw onto the box.');
+  });
 });
 
 /* Training: pick a distance and it gets run, past a skyline that scrolls by */

@@ -222,7 +222,7 @@ html:not(.js) :is(.seg, .slide, .controls, .demo .row, .say, .handle, .copy, [da
 .trays h3 a { padding-block: 8px; } .trays h3 + p { margin-top: 8px; font-size: 1rem; line-height: 1.5; }
 .controls { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .controls .say { margin-top: 10px; font-weight: 500; min-height: 2.8em; } .controls .note { margin-top: 2px; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-content: start; justify-items: start; } .two .slide { width: 100%; } .two .btn { margin-top: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-content: start; justify-items: start; } .two .slide { width: 100%; } .two .btn { margin-top: 4px; } .two .say { grid-column: 1 / -1; }
 .grab { cursor: grab; touch-action: none; }
 
 /* training: back to dusk */
@@ -275,7 +275,7 @@ g.red { --t: var(--red-t); --f: var(--red-f); --s: var(--red-s); } .tin { --t: v
 .ladder { fill: none; stroke: var(--white); stroke-width: .55; } .rung { fill: none; stroke: var(--white); stroke-width: .35; }
 .crt-glass { fill: var(--crt-glass); } .crt-line { fill: var(--crt-s); } .bar5 { fill: #8FB0FF; transform-box: fill-box; transform-origin: bottom; } .bar5-axis { fill: #8FB0FF; } .turf-f { fill: var(--turf); } .lcd-f { fill: #5E7BE6; }
 .bread-line { fill: var(--bread-f); } .rail-r { fill: var(--red-f); } .rail-b { fill: var(--blu-f); } .leg { fill: none; stroke: var(--steel); stroke-width: .25; }
-.pcb-top { fill: var(--pcb-t); } .pcb-edge { fill: var(--pcb-s); } .mark { fill: none; stroke: var(--lcd-text); stroke-width: .35; } .bulb-on { fill: var(--led); }
+.pcb-top { fill: var(--pcb-t); } .pcb-edge { fill: var(--pcb-s); } .mark { fill: none; stroke: var(--lcd-text); stroke-width: .35; } .bulb-on { fill: var(--led); } .drop { fill: none; stroke: var(--ink-2); stroke-width: .32; stroke-dasharray: .9 .55; }
 .finger, .palm { fill: none; stroke: var(--ply-t); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; } .palm { fill: var(--ply-t); stroke-width: 2; }
 .bone { fill: none; stroke: var(--pose); stroke-width: .24; stroke-linejoin: round; } .pose-dot { fill: var(--pose); } .pose-line { fill: none; stroke: var(--pose); stroke-width: .36; }
 .led { --c: #FFB31F; --off: var(--amber-off); } .led.green { --c: #2FD05A; --off: var(--green-off); }

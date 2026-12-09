@@ -99,20 +99,50 @@ export function fingers(k, n, x = 0, y = 0, z = 22) {
   return k.on('front', x, y, z - 17, art);
 }
 
-/* ---------- the servo arm and the tile you tilt ---------- */
-export function arm(k, { pitch = 0, roll = 0, grip = 0 } = {}) {
-  const az = rad(18 + roll * 1.1), e1 = rad(102 - pitch * .75), e2 = e1 - rad(112 + pitch * .25), e3 = e2 - rad(38);
-  const go = (p, e, L) => [p[0] + Math.cos(az) * Math.cos(e) * L, p[1] + Math.sin(az) * Math.cos(e) * L, p[2] + Math.sin(e) * L];
-  const s = [0, 0, 7.6], e = go(s, e1, 10.5), w = go(e, e2, 9), t = go(w, e3, 2.4);
-  const side = (p, d, up) => [p[0] - Math.sin(az) * d, p[1] + Math.cos(az) * d, p[2] + (up || 0)];
-  const g = 1.9 - grip * 1.3, claw = d => rod(k, t, side(go(t, e3, 1.9), d), .42, 'black') + rod(k, side(go(t, e3, 1.9), d), side(go(t, e3, 4.6), d * .55), .36, 'black');
-  const up = [(s[0] + e[0]) / 2, (s[1] + e[1]) / 2, (s[2] + e[2]) / 2];
-  const wire = [side(s, 1.4), side(up, 2.6, .6), side(e, 1.8, .6), side([(e[0] + w[0]) / 2, (e[1] + w[1]) / 2, (e[2] + w[2]) / 2], 1.8, 1.4), side(w, .8)].map(q => k.at(...q).map(f2));
-  return k.cyl(0, 0, 4.8, 2.9, 1.1, 'black') + rod(k, [0, 0, 6.4], s, 1.7, 'black')
+/* ---------- the servo arm, the box it moves and the tile you tilt ---------- */
+// Tilting forward lowers the claw and tilting sideways swings it. The claw hangs straight
+// down at one reach, like a crane, so wherever the box lands the claw can get back to it.
+export const REACH = 10, CRATE = 3.4;
+const SHOULDER = 7.6, UPPER = 10.5, FORE = 9, HANG = 5.4; // HANG: wrist to the middle of the claw
+const azOf = roll => rad(18 + roll * 1.1), wristZ = pitch => 12.1 - pitch / 9;
+export const clawAt = ({ pitch = 0, roll = 0 } = {}) => { const a = azOf(roll); return [REACH * Math.cos(a), REACH * Math.sin(a), wristZ(pitch) - HANG]; };
+
+// A small taped cardboard box, by its centre.
+export function crate(k, [x, y, z]) {
+  const h = CRATE / 2, top = z + h, tw = .3;
+  return k.box(x - h, y - h, z - h, CRATE, CRATE, CRATE, 'mdf')
+    + k.poly([[x - tw, y - h, top], [x + tw, y - h, top], [x + tw, y + h, top], [x - tw, y + h, top]], 'tape-f')
+    + k.poly([[x - tw, y + h, top], [x + tw, y + h, top], [x + tw, y + h, top - 1.1], [x - tw, y + h, top - 1.1]], 'tape-f');
+}
+// Its shadow on the table, fainter and further off the higher it is.
+function crateShadow(k, [x, y, z]) {
+  const h = CRATE / 2, up = Math.max(0, z - h), o = up * .16, s = k.shadow(x - h + o, y - h - o * .35, CRATE, CRATE, 1.9);
+  return up < .05 ? s : `<g opacity="${f2(Math.max(.3, 1 - up / 16))}">${s}</g>`;
+}
+
+// box, if given: { at: [x, y, z] of its centre, held }
+export function arm(k, { pitch = 0, roll = 0, grip = 0 } = {}, box = null) {
+  const az = azOf(roll), ca = Math.cos(az), sa = Math.sin(az), out = (r, z) => [r * ca, r * sa, z];
+  const wz = wristZ(pitch), dz = wz - SHOULDER, d = Math.hypot(REACH, dz);
+  const e1 = Math.atan2(dz, REACH) + Math.acos(Math.min(1, (UPPER * UPPER + d * d - FORE * FORE) / (2 * UPPER * d)));
+  const s = [0, 0, SHOULDER], e = out(UPPER * Math.cos(e1), SHOULDER + UPPER * Math.sin(e1)), w = out(REACH, wz), t = out(REACH, wz - 2.4);
+  const side = (p, dd, up = 0) => [p[0] - sa * dd, p[1] + ca * dd, p[2] + up], mid = (p, q) => p.map((v, i) => (v + q[i]) / 2);
+  const open = Math.max(3.3 - grip * 2.8, box?.held ? (CRATE / 2 + .36) / .82 : 0);
+  const claw = dd => rod(k, t, side(t, dd, -1.2), .42, 'black') + rod(k, side(t, dd, -1.2), side(t, dd * .82, -4.4), .36, 'black');
+  const wire = [side(s, 1.4), side(mid(s, e), 2.6, .6), side(e, 1.8, .6), side(mid(e, w), 1.8, 1.4), side(w, .8)].map(q => k.at(...q).map(f2));
+  let under = '', between = '', over = '';
+  if (box) {
+    const c = clawAt({ pitch, roll }), art = crate(k, box.at);
+    if (box.held || Math.hypot(box.at[0] - c[0], box.at[1] - c[1]) < 3) between = art;
+    else if (k.at(box.at[0], box.at[1])[1] > k.at(c[0], c[1])[1]) over = art; // nearer to you than the claw
+    else under = art;
+    under = crateShadow(k, box.at) + under;
+  }
+  return under + k.cyl(0, 0, 4.8, 2.9, 1.1, 'black') + rod(k, [0, 0, 6.4], s, 1.7, 'black')
     + rod(k, s, e, 1.35, 'black') + ball(k, s, 1.25, 'steel') + ball(k, s, .5, 'dark')
     + rod(k, e, w, 1.2, 'black') + ball(k, e, 1.3, 'steel') + ball(k, e, .5, 'dark')
     + `<path class="servo-wire" d="M${wire[0]}Q${wire[1]} ${wire[2]}T${wire[4]}"/>`
-    + claw(-g) + rod(k, w, t, .95, 'black') + ball(k, w, .85, 'steel') + claw(g);
+    + claw(-open) + between + rod(k, w, t, .95, 'black') + ball(k, w, .85, 'steel') + claw(open) + over;
 }
 export function tile(k, { pitch = 0, roll = 0 } = {}, x = -13, y = 9) {
   const a = rad(pitch), b = rad(roll), c = (u, v, h = 0) => [x + u * Math.cos(b), y + v * Math.cos(a), 5.4 + h - u * Math.sin(b) - v * Math.sin(a)];

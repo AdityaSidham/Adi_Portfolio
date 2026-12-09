@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { kit, UX, UY } from '../assets/js/iso.js';
-import { SCALE, figure as figureParts, drawer, fingers, arm as armParts, tile, rod } from '../assets/js/models.js';
+import { SCALE, figure as figureParts, drawer, fingers, arm as armParts, tile, rod, clawAt, CRATE } from '../assets/js/models.js';
 
 const OUT = new URL('./out/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -163,12 +163,13 @@ function hand() {
 }
 
 /* ---------- Robotic arm: black brackets, steel pulleys, and the tilt tile ---------- */
-function arm() {
-  const k = kit(SCALE.arm), o = [];
+function arm(withBox) {
+  const k = kit(SCALE.arm), o = [], [mx, my] = clawAt({ roll: 30, pitch: 45 }), q = 2.2, [bx, by] = clawAt({ roll: -30, pitch: 45 });
   o.push(k.shadow(-5, -5, 10, 10, 4));
+  if (withBox) o.push(k.poly([[mx - q, my - q, 0], [mx + q, my - q, 0], [mx + q, my + q, 0], [mx - q, my + q, 0]], 'drop'));
   o.push(k.box(-5.5, -5.5, 0, 11, 11, .7, 'black'), k.box(-3.2, -3.2, .7, 6.4, 6.4, 4.1, 'black'));
   o.push(k.on('front', -3.2, 3.2, 4.8, [1, 5.4].map(x => dot(x, 1, .35, 'steel') + dot(x, 3.1, .35, 'steel')).join('')));
-  o.push(`<g data-part="arm">${armParts(k)}</g>`);
+  o.push(`<g data-part="arm">${armParts(k, {}, withBox ? { at: [bx, by, CRATE / 2] } : null)}</g>`);
   o.push(k.shadow(-16.5, 5.5, 7, 7, 1.6), k.box(-15.5, 6.5, 0, 5, 5, 1, 'black'));
   o.push(`<g data-part="tile">${tile(k)}</g>`);
   return { k, body: o.join(''), foot: [-17, -5.5, 30, 18] };
@@ -213,7 +214,7 @@ const tray = (name, make, up) => {
   const b = [base.b[0], -22, base.b[2], base.b[3] + 22];
   out(`tray-${name}`, `<svg class="art ${name}" viewBox="${fix(b).join(' ')}" aria-hidden="true" focusable="false">${base.body}<g transform="translate(${fix([X, Y], 2).join(' ')}) scale(${up})">${body}</g></svg>`);
 };
-tray('house', house, 1.16); tray('hand', hand, 1.5); tray('arm', arm, 1.4);
+tray('house', house, 1.16); tray('hand', hand, 1.5); tray('arm', () => arm(true), 1.4);
 {
   const k = kit(SCALE.figure);
   out('figure-demo', `<svg class="art figure" viewBox="-12 -32 27 37" aria-hidden="true" focusable="false">${k.disc(2.8, -.6, 6.2, 'shadow')}${k.cyl(.6, 0, 0, 5.8, 1.1, 'ply')}<g data-part="figure">${figureParts(k)}</g><circle class="handle" r="1.75"/></svg>`);
