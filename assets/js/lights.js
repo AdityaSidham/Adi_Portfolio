@@ -2,7 +2,7 @@
 // Every shape is an ordered set of dots, like a real drone show. The GPU moves each light between shapes, so nothing here runs per frame.
 const TAU = Math.PI * 2;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-export const KINDS = { streets: 0, text: 1, phone: 2, figure: 3, data: 4, week: 5, window: 6 };
+export const KINDS = { streets: 0, ribbon: 1, phone: 2, figure: 3, data: 4, week: 5, window: 6 };
 const STRIDE = 20; // x y z code, then r g b brightness
 
 // A shape collects dots: position (x right, y up, z toward you; about 2 tall), a code that tells the shader how the dot behaves, a color and a brightness
@@ -39,11 +39,9 @@ class Shape {
 const DISPLAY = '"Special Gothic Expanded One", sans-serif', BODY = '"Instrument Sans", sans-serif';
 const WHITE = hex('#FFFFFF'), ICE = hex('#CFE2FF'), BLUE = hex('#3E6BFF'), AMBER = hex('#FFB31F'), GREEN = hex('#48E07A'), PINK = hex('#FF6FE6'), RED = hex('#FF4A3A');
 
-function words(small) { // two words in the site's own lettering, three rows deep
-  const s = new Shape(KINDS.text, .0088), cols = small ? 104 : 150, rows = small ? 62 : 90, gap = 2.9 / cols;
-  const paint = x => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const f = cols * .345; x.font = `400 ${f}px ${DISPLAY}`; x.fillText('Try', cols / 2, rows * .44); x.fillText('me', cols / 2, rows * .92); };
-  s.screen(cols, rows, gap, 0, 0, .10, paint, 0, 1.15); s.dot = gap * .36;
-  const front = s.p.length; for (const [z, c, l] of small ? [[-.05, BLUE, .45]] : [[-.04, BLUE, .30], [-.17, hex('#4A2BE0'), .34]]) for (let i = 0; i < front; i++) { const q = s.p[i]; if (q[7] > 110) s.add(q[0], q[1], z, c, l); }
+function ribbon(small) { // the opening: the city's lights take off and stream up over downtown, folding like silk. The shader has the same curve, with time in it
+  const strands = small ? 17 : 27, rows = small ? 247 : 333, n = strands * rows, s = new Shape(KINDS.ribbon, small ? .0098 : .0068);
+  for (let i = 0; i < n; i++) { const k = i % strands, v = k / (strands - 1) * 2 - 1, u = (Math.floor(i / strands) + (k * .618) % 1) / rows; s.add(-1.5 + 3 * u, -.55 + 1.1 * u + .27 * Math.sin(u * 8.2) + v * .22, v, WHITE, 1, u); }
   return s;
 }
 
@@ -120,7 +118,7 @@ function week(small) { // the portal: a week of shifts fills in, and a double bo
 /* ---------- pack every shape to the same number of lights ---------- */
 export async function makeLights({ small }) {
   try { await Promise.all([document.fonts.load(`40px ${DISPLAY}`), document.fonts.load(`700 20px ${BODY}`)]); } catch {}
-  const rest = () => new Promise(r => setTimeout(r)), shapes = [null]; for (const draw of [words, phone, figure, data, week]) { shapes.push(draw(small)); await rest(); } shapes.push(null); // a breath between shapes, so the page stays quick to the touch
+  const rest = () => new Promise(r => setTimeout(r)), shapes = [null]; for (const draw of [ribbon, phone, figure, data, week]) { shapes.push(draw(small)); await rest(); } shapes.push(null); // a breath between shapes, so the page stays quick to the touch
   const N = Math.max(...shapes.map(s => (s ? s.p.length : 0)));
   const buf = new ArrayBuffer(N * shapes.length * STRIDE), f = new Float32Array(buf), b = new Uint8Array(buf), rnd = new Float32Array(N * 4); let q = 9; const R = () => (q = q * 16807 % 2147483647) / 2147483647;
   for (let i = 0; i < N * 4; i++) rnd[i] = R();
@@ -149,7 +147,10 @@ vec3 place(vec4 o,vec4 inf,vec3 at,vec2 mid,vec4 col,float t,out vec3 c){
   if(k==0){c*=(.7+.3*sin(time*2.+rnd.x*40.))*1.2;return p;}
   if(k==6){ // a stream of light, down through the open window
     float s=fract(w+time*.10),q=1.-s; vec3 P=q*q*vec3(-60.,60.,250.)+2.*q*s*vec3(40.,150.,40.)+s*s*vec3(0.,2.8,1.7); float a=s*9.+rnd.x*6.28,rr=q*(26.+34.*rnd.y)+.5; P+=vec3(cos(a)*rr,sin(a)*rr*.6,sin(a)*rr*.8); c*=ss(0.,.10,s)*ss(1.,.93,s)*.8*step(rnd.z,.45); return P;}
-  if(k==1){float x=p.x; p.y+=.030*sin(x*2.1-t*1.3); p.z+=.06*sin(x*1.6+t*.9); float sw=(x+p.y*.4)-(mod(t*.95,4.6)-2.3); c*=1.+2.4*exp(-sw*sw*26.);}
+  if(k==1){ // lights run up the ribbon while it sways and turns over, and thin out at both ends
+    float a=fract(w+t*.022),v=o.z,r=a*6.4-t*.19+.4,wide=(.07+.27*(.5+.5*sin(a*7.-t*.24+1.)))*(.3+.7*ss(0.,.35,a))*(1.+.6*a);
+    p=vec3(-1.5+3.*a+.10*sin(a*6.+t*.21),-.55+1.1*a+.27*sin(a*8.2-t*.31),.5*sin(a*5.+t*.17)); p+=v*wide*vec3(.40*sin(r),cos(r),1.2*sin(r));
+    float q=fract(a*1.2-t*.10)-.5,h=a+v*.10; c=mix(mix(vec3(2.6,1.15,.28),vec3(2.3,.62,1.25),ss(.12,.52,h)),vec3(.72,.95,2.7),ss(.48,.95,h))*(.42+1.1*exp(-q*q*60.))*(1.-.4*v*v)*ss(0.,.16,a)*ss(1.,.74,a)*step(.01,col.a);}
   else if(k==2){
     float u=fract(t/6.2),y=mix(.98,-.92,ss(.10,.56,u)),on=ss(.04,.09,u)*(1.-ss(.55,.60,u)),done=ss(.60,.66,u)*(1.-ss(.95,1.,u));
     if(w>.5&&w<1.5){float seen=max(step(y,p.y)*step(.06,u),ss(.56,.6,u))*(1.-ss(.96,1.,u)); c*=mix(.24,1.15,seen); float d=p.y-y; c+=vec3(.25,1.6,.7)*exp(-d*d*260.)*on*(.4+c); p.z+=.10*exp(-d*d*60.)*on;}
