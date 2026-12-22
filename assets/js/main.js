@@ -78,3 +78,30 @@ if (form) {
     btn.disabled = false; form.classList.remove('is-away');
   });
 }
+
+/* the menu underlines the section you're in */
+const here = $$('.top nav a[href^="#"]').map(a => [a, document.getElementById(a.hash.slice(1))]).filter(x => x[1]);
+if (here.length) {
+  const seen = new Set();
+  const mark = () => { const now = here.filter(x => seen.has(x[1])).at(-1); here.forEach(([a]) => { if (now && a === now[0]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+  const spy = new IntersectionObserver(es => { es.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); mark(); }, { rootMargin: '-45% 0px -54% 0px' });
+  here.forEach(x => spy.observe(x[1]));
+}
+
+/* over the dusk photo the header is clear; past it, solid. Only colors change, so nothing moves. */
+const hero = $('.home .hero');
+if (hero) new IntersectionObserver(([e]) => root.classList.toggle('over', e.isIntersecting), { rootMargin: '-69px 0px 0px' }).observe(hero);
+
+/* the drawing on a project card travels to the top of its case study */
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]'), art = a?.closest('.pick, .cs-next')?.querySelector('.art'); if (!art) return;
+  $$('[style*="view-transition-name"]').forEach(x => { x.style.viewTransitionName = ''; }); art.style.viewTransitionName = 'project-art';
+});
+addEventListener('pageshow', e => { if (e.persisted) $$('[style*="view-transition-name"]').forEach(x => { x.style.viewTransitionName = ''; }); });
+
+/* on phones, older roles and certificates wait behind a button */
+$$('[data-more]').forEach(b => b.addEventListener('click', () => {
+  const list = document.getElementById(b.getAttribute('aria-controls')), first = list.querySelector('.older');
+  list.classList.add('is-all'); b.setAttribute('aria-expanded', 'true'); b.hidden = true;
+  if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+}));

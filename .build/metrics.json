@@ -1,0 +1,6 @@
+{
+  "how to use": "Fill these in when the counts are ready and rebuild. A page prints a count only when it's here, and says it isn't published when it's null.",
+  "fitandfine_labels": {"labels": null, "fields_scored": null, "fields_correct": null, "by_field": null},
+  "fitform_clips": {"clips": 120, "true_reps": null, "baseline": null, "baseline_false_counts": null, "fitform_false_counts": null},
+  "chatdb_questions": {"questions": 150, "correct": 138, "sql": null, "mongodb": null}
+}

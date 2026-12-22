@@ -1,26 +1,34 @@
 // The demos. Native controls hold the state; the drawings follow them.
 import { kit, UX, UZ } from './iso.js';
 import { SCALE, CURL_REST, HANDLE, joints, figure, fingers, arm, tile, runner, clawAt, CRATE } from './models.js';
-import { EXERCISES, newSet, step, angleAt, alerts, TRIP } from './rules.js';
+import { EXERCISES, newSet, step, angleAt, alerts, TRIP, book, hours } from './rules.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const each = (name, fn) => document.querySelectorAll(`[data-demo="${name}"]`).forEach(el => fn(el, s => el.querySelector(s), s => [...el.querySelectorAll(s)]));
 const put = (el, html) => { el.innerHTML = html; };
-const wait = ms => new Promise(r => setTimeout(r, ms)), ease = t => (t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+const ease = t => (t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+// Run draw(0 to 1) for ms, for as long as ok() holds. ok.held() stops the clock without ending it.
+const tween = (ms, draw, ok) => new Promise(done => { let t0 = 0, was = 0; const f = now => { if (!ok()) return done(); t0 ||= now; if (ok.held?.()) t0 += now - (was || now); was = now; const t = Math.min(1, (now - t0) / ms); draw(t); t < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
+const wait = (ms, ok) => (ok ? tween(ms, () => {}, ok) : new Promise(r => setTimeout(r, ms)));
 
-// Each demo plays itself once when it's first on screen, quietly for screen readers. Any touch or focus stops it.
-function firstLook(el, play, at = .6, watch = el) {
-  if (still.matches) return;
-  let mine = true; const live = el.querySelector('[role=status]');
-  const stop = () => { if (mine) { mine = false; live?.removeAttribute('aria-live'); } };
-  for (const ev of ['pointerdown', 'focusin', 'keydown']) el.addEventListener(ev, stop, { once: true });
-  new IntersectionObserver(async ([e], o) => {
-    if (!e.isIntersecting) return; o.disconnect(); if (!mine) return;
-    live?.setAttribute('aria-live', 'off'); await play(() => mine && !document.hidden); stop();
-  }, { threshold: at }).observe(watch);
+// Each demo plays itself once when it's first on screen, quietly for screen readers. Any touch or focus stops it, and its
+// button pauses it or plays it again from the start.
+function firstLook(el, play, at = .6, watch = el, reset = () => {}) {
+  const btn = el.querySelector('[data-do=again]'), live = el.querySelector('[role=status]');
+  if (still.matches) { btn?.remove(); return; }
+  let run = null, fresh = true;
+  const word = w => { if (btn) { btn.lastElementChild.textContent = w; btn.classList.toggle('is-on', w === 'Pause'); } };
+  const hold = v => { run.held = v; el.classList.toggle('is-held', v); word(v ? 'Keep playing' : 'Pause'); };
+  const stop = () => { fresh = false; if (!run) return; run = null; el.classList.remove('is-held'); live?.removeAttribute('aria-live'); word('Replay'); };
+  const begin = async () => {
+    fresh = false; const me = run = { held: false }; word('Pause'); live?.setAttribute('aria-live', 'off');
+    const ok = Object.assign(() => run === me && !document.hidden, { held: () => me.held });
+    await play(ok); if (run === me) stop();
+  };
+  for (const ev of ['pointerdown', 'focusin', 'keydown']) el.addEventListener(ev, e => { if (!btn?.contains(e.target)) stop(); });
+  btn?.addEventListener('click', () => { if (run) return hold(!run.held); reset(); begin(); });
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); if (fresh) begin(); }, { threshold: at }).observe(watch);
 }
-// Run draw(0 to 1) for ms, for as long as ok() holds.
-const tween = (ms, draw, ok) => new Promise(done => { let t0 = 0; const f = now => { if (!ok()) return done(); t0 ||= now; const t = Math.min(1, (now - t0) / ms); draw(t); t < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
 
 const num = n => Math.round(n).toLocaleString('en-US');
 const countUp = els => els.forEach(e => { if (!still.matches) tween(1100, t => { e.textContent = num(+e.dataset.up * (1 - (1 - t) ** 3)); }, () => true); });
@@ -88,10 +96,9 @@ each('phone', (el, $, $$) => {
     live.textContent = ai.textContent = a(); pop(ai);
   }));
 
-  onSeen($('.stats-x'), () => countUp($$('.stats-x [data-up]')));
   onSeen($('.phone-x'), () => el.classList.add('is-live'), .35);
   // the tour: read the apple, log it, watch the day add up
-  firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [800, () => scan()], [3300, () => log()], [1900, () => go('home')]]) { await wait(ms); if (!ok()) return; act(); } }, .55, $('.phone-x'));
+  firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [800, () => scan()], [3300, () => log()], [1900, () => go('home')]]) { await wait(ms, ok); if (!ok()) return; act(); } }, .55, $('.phone-x'), () => { scans++; lift(false); go('home'); });
 });
 
 /* FitForm: count a rep */
@@ -169,7 +176,7 @@ each('reps', (el, $) => {
   document.addEventListener('visibilitychange', () => { if (document.hidden && isOn()) end(); }); addEventListener('pagehide', () => isOn() && end());
   new IntersectionObserver(es => { clearTimeout(away); if (!es.at(-1).isIntersecting) away = setTimeout(() => { const r = el.getBoundingClientRect(); if (isOn() && (r.bottom < 0 || r.top > innerHeight)) end(); }, 5000); }).observe(el);
   // one full curl, then a half one, to show the difference
-  firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } });
+  firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450, ok); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } }, .6, el, () => { if (isOn()) end(); $('[name=exercise][value=curl]').checked = true; pick('curl'); });
 });
 
 /* Chat-DB: ask a question, watch the query get written, then the answer */
@@ -180,14 +187,52 @@ each('query', (el, $, $$) => {
     if (still.matches) return;
     const on = document.createElement('span'), rest = document.createElement('span'); rest.className = 'unwritten'; rest.textContent = sql; pre.replaceChildren(on, rest);
     box.classList.add('is-asking'); let n = -1;
-    await tween(Math.min(1300, sql.length * 8), t => { const m = Math.round(sql.length * t); if (m !== n) { n = m; on.textContent = sql.slice(0, m); rest.textContent = sql.slice(m); } }, () => ok() && id === turn);
+    await tween(Math.min(1300, sql.length * 8), t => { const m = Math.round(sql.length * t); if (m !== n) { n = m; on.textContent = sql.slice(0, m); rest.textContent = sql.slice(m); } }, Object.assign(() => ok() && id === turn, { held: ok.held }));
     pre.textContent = sql; box.classList.remove('is-asking');
   };
   $$('[data-q]').forEach(b => b.addEventListener('click', () => {
     $$('[data-q]').forEach(o => o.setAttribute('aria-pressed', o === b));
     $$('[data-a]').forEach(a => { a.hidden = a.dataset.a !== b.dataset.q; if (!a.hidden) write(a); });
   }));
-  firstLook(el, () => write($('[data-a]:not([hidden])')), .5);
+  firstLook(el, ok => write($('[data-a]:not([hidden])'), ok), .5);
+});
+
+/* The scheduling portal: pick shifts, and each pick is checked before it's added */
+each('shifts', (el, $, $$) => {
+  const say = $('.say'), out = n => $(`[data-out="${n}"]`), picks = $$('[data-shift]'), loose = $('[name=touching]'), who = JSON.parse($('[type="application/json"]').textContent);
+  const at = h => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`, span = s => `${s.day} ${at(s.from)} to ${at(s.to)}`, shift = b => { const [day, from, to] = b.dataset.shift.split(' '); return { day, from: +from, to: +to }; };
+  let name = $('[name=who]:checked').value, mine = [];
+  const paint = () => {
+    picks.forEach(b => b.setAttribute('aria-pressed', mine.some(m => m.id === b.dataset.shift))); out('hours').textContent = hours(mine); out('count').textContent = mine.length;
+    out('free').textContent = who[name].map(span).join(', ');
+  };
+  const press = b => {
+    const s = { ...shift(b), id: b.dataset.shift }; picks.forEach(p => p.classList.remove('no'));
+    if (mine.some(m => m.id === s.id)) { mine = mine.filter(m => m.id !== s.id); say.textContent = `Removed ${span(s)}.`; return paint(); }
+    const r = book(s, who[name], mine, loose.checked);
+    if (r.ok) { mine.push(s); const next = mine.find(m => m !== s && m.day === s.day && (m.to === s.from || s.to === m.from)); say.textContent = next ? `Booked ${span(s)}. Back to back with ${span(next)}, and that's allowed.` : `Booked ${span(s)}.`; }
+    else { void b.offsetWidth; b.classList.add('no'); const touch = r.why === 'overlap' && (r.other.to === s.from || s.to === r.other.from); say.textContent = r.why === 'away' ? `${name} isn't available for all of ${span(s)}.` : touch ? `Refused, but it shouldn't be. ${span(s)} only touches ${span(r.other)}.` : `Overlaps ${span(r.other)}. Not booked.`; }
+    paint();
+  };
+  const clear = () => { mine = []; picks.forEach(p => p.classList.remove('no')); say.textContent = 'Pick a shift.'; paint(); };
+  picks.forEach(b => b.addEventListener('click', () => press(b)));
+  el.addEventListener('change', e => { if (e.target.name === 'who') { name = e.target.value; clear(); } if (e.target === loose) { clear(); say.textContent = loose.checked ? 'Now book two shifts that touch, like Mon 9am and Mon 12pm.' : 'Pick a shift.'; } });
+  clear();
+  firstLook(el, async ok => { for (const i of [0, 2, 1]) { await wait(1500, ok); if (!ok()) return; press(picks[i]); } await wait(2600, ok); }, .5, el, () => { loose.checked = false; clear(); });
+});
+
+/* Chat-DB: a small copy of the sample database you can query. The engine loads on the first run. */
+each('sql', (el, $, $$) => {
+  const run = $('[data-do=run]'), box = $('textarea'), say = $('[role=status]'), out = $('.sql-out');
+  const go = async () => {
+    run.disabled = true; say.textContent = 'Loading the database…';
+    try { const { query } = await import('./sql-demo.js'); const r = await query(box.value); say.textContent = r.text; out.replaceChildren(...(r.table ? [r.table] : [])); }
+    catch (e) { out.replaceChildren(); say.textContent = e.name === 'Load' ? "The database didn't load. Check your connection and run it again." : `The database refused that: ${e.message}`; }
+    run.disabled = false;
+  };
+  run.addEventListener('click', go);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!run.disabled) go(); } });
+  $$('[data-sql]').forEach(b => b.addEventListener('click', () => { box.value = b.dataset.sql; go(); }));
 });
 
 /* SafeSense: light a match */
@@ -216,7 +261,7 @@ each('house', (el, $) => {
     raf = requestAnimationFrame(tick);
   };
   btn.addEventListener('click', strike);
-  firstLook(el, async ok => { await wait(300); if (!ok()) return; strike(); await wait(4200); if (ok() && lit) strike(); });
+  firstLook(el, async ok => { await wait(300, ok); if (!ok()) return; strike(); await wait(4200, ok); if (ok() && lit) strike(); }, .6, el, () => { if (lit) strike(); });
   down.addEventListener('change', () => { if (art.classList.contains('is-alarm')) tell(paint(700)); });
 });
 
@@ -226,7 +271,7 @@ each('hand', (el, $, $$) => {
   const show = n => { put(g, fingers(k, n, 9, 0)); leds.forEach((l, i) => l.classList.toggle('on', i < n)); };
   el.addEventListener('change', e => show(+e.target.value));
   show(+$(':checked').value);
-  firstLook(el, async ok => { for (const n of [0, 1, 2, 3, 4, 5, 3]) { await wait(n ? 420 : 900); if (!ok()) return; $$('input').forEach(i => { i.checked = +i.value === n; }); show(n); } });
+  firstLook(el, async ok => { for (const n of [0, 1, 2, 3, 4, 5, 3]) { await wait(n ? 420 : 900, ok); if (!ok()) return; $$('input').forEach(i => { i.checked = +i.value === n; }); show(n); } });
 });
 
 /* Robotic arm: tilt to move */
@@ -278,10 +323,10 @@ each('arm', (el, $) => {
   // On first look it carries the box to the square, then hands over.
   firstLook(el, async ok => {
     const to = (ms, p, r) => { const p0 = +pitch.value, r0 = +roll.value; return tween(ms, x => { const e = ease(x); pitch.value = p0 + (p - p0) * e; roll.value = r0 + (r - r0) * e; go(); }, ok); };
-    await wait(700); await to(900, 10, -30); await to(650, 45, -30); if (!ok()) return; hold(true); await wait(450);
-    await to(650, 4, -30); await to(1100, 4, 30); await to(650, 45, 30); if (!ok()) return; hold(false); await wait(500);
+    await wait(700, ok); await to(900, 10, -30); await to(650, 45, -30); if (!ok()) return; hold(true); await wait(450, ok);
+    await to(650, 4, -30); await to(1100, 4, 30); await to(650, 45, 30); if (!ok()) return; hold(false); await wait(500, ok);
     await to(900, 0, 0); if (ok()) tell('Your turn. Tilt forward to lower the claw onto the box.');
-  });
+  }, .6, el, () => { const at = [...clawAt({ roll: -30, pitch: 45 }).slice(0, 2), REST]; Object.assign(box, { at, held: false, off: [0, 0, 0], v: 0, fell: 0 }); want.grip = 0; grip.textContent = 'Close grip'; pitch.value = roll.value = 0; go(); });
 });
 
 /* Training: pick a distance and it gets run, past a skyline that scrolls by */
@@ -293,10 +338,10 @@ each('run', (el, $, $$) => {
     for (let x = 0; x < 1580;) { const w = (n ? 46 : 26) + rnd() * 44, core = n ? 1 : 1 + 2.1 * Math.exp(-(((x - 900) / 230) ** 2)), h = ((n ? 22 : 40) + rnd() * (n ? 34 : 46)) * core; d += `M${x | 0} 200V${200 - h | 0}h${w | 0}V200z`; for (let y = 200 - h + 7; y < 186; y += 9) for (let q = x + 5; q < x + w - 6; q += 8) if (rnd() < .3) lit += `M${q | 0} ${y | 0}h3v4h-3z`; x += w + (n ? rnd() * 60 : 2); }
     g.innerHTML = [0, 1600].map(x => `<g transform="translate(${x})"><path class="sky-b" d="${d}"/><path class="sky-w" d="${lit}"/></g>`).join('');
   });
-  let phase = 1.1, at = 0, goal = 0, from = 0, t0 = 0, ms = 0, speed = 0, x = 0, raf = 0, last = 0, seen = false;
+  let held = null, phase = 1.1, at = 0, goal = 0, from = 0, t0 = 0, ms = 0, speed = 0, x = 0, raf = 0, last = 0, seen = false;
   const paint = () => { put(man, runner(phase, speed)); km.textContent = at.toFixed(1); bar.style.transform = `scaleX(${at / 30})`; layers.forEach((g, n) => { g.style.transform = `translate3d(${-((x * (n ? .62 : .24)) % 1600)}px,0,0)`; }); road.style.transform = `translate3d(${-(x % 120)}px,0,0)`; };
   const tick = now => {
-    const dt = last ? Math.min(50, now - last) : 16; last = now; raf = 0;
+    const dt = held?.() ? 0 : last ? Math.min(50, now - last) : 16; last = now; raf = 0;
     const t = ms ? Math.min(1, (t0 += dt) / ms) : 1, want = t < 1 ? 1 : 0; at = from + (goal - from) * (t < 1 ? t * t * (3 - 2 * t) : 1);
     speed += (want - speed) * (1 - Math.exp(-dt / 260)); if (speed < .02 && !want) speed = 0;
     phase += dt * .0155 * (.35 + .65 * speed) * (speed ? 1 : 0); x += dt * .42 * speed; paint();
@@ -305,16 +350,16 @@ each('run', (el, $, $$) => {
   const run = b => { picks.forEach(o => o.setAttribute('aria-pressed', o === b)); goal = +b.dataset.km; if (still.matches) { at = goal; return paint(); } from = 0; t0 = 0; ms = 2600 + goal * 150; raf ||= requestAnimationFrame(tick); };
   picks.forEach(b => b.addEventListener('click', () => run(b)));
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && ms && (speed || t0 < ms)) raf ||= requestAnimationFrame(tick); }).observe(el);
-  if (still.matches) run(picks[3]); else { paint(); firstLook(el, async () => run(picks[3]), .6, $('.track')); }
+  if (still.matches) run(picks[3]); else { paint(); firstLook(el, async ok => { held = ok.held; run(picks[3]); await tween(ms, () => {}, ok); held = null; }, .6, $('.track'), () => {}); }
 });
 
 /* Work and study: a wire through every stop. The light follows your scroll. */
 const flow = document.querySelector('.flow-x');
 if (flow) {
-  const [base, lit] = flow.querySelectorAll('path'), beads = flow.querySelectorAll('circle'), stops = [...flow.querySelectorAll('.stop')];
+  const [base, lit] = flow.querySelectorAll('path'), beads = flow.querySelectorAll('circle'), all = [...flow.querySelectorAll('.stop')]; let stops = all;
   let road = [], marks = [], total = 0, now = 0, raf = 0, last = 0;
   const build = () => {
-    const box = flow.getBoundingClientRect(), pts = stops.map(s => { const n = s.querySelector('.node'); return [n.offsetLeft + n.offsetWidth / 2, n.offsetTop + n.offsetHeight / 2]; });
+    stops = all.filter(s => s.offsetParent); const box = flow.getBoundingClientRect(), pts = stops.map(s => { const n = s.querySelector('.node'); return [n.offsetLeft + n.offsetWidth / 2, n.offsetTop + n.offsetHeight / 2]; });
     const first = [(pts[0][0] + pts[1][0]) / 2, -18], d = [`M${first}`]; marks = []; let a = first;
     for (const b of [...pts, [first[0], box.height]]) { const m = (a[1] + b[1]) / 2; d.push(`C${a[0]} ${m} ${b[0]} ${m} ${b}`); base.setAttribute('d', d.join('')); marks.push(base.getTotalLength()); a = b; }
     total = marks.pop(); lit.setAttribute('d', d.join('')); lit.style.strokeDasharray = `${total} ${total + 20}`;
@@ -338,7 +383,3 @@ if (letter) {
   onSeen(letter, () => letter.classList.add('is-lit'), .3);
   letter.addEventListener('focusin', e => letter.style.setProperty('--lean', { name: '2.4deg', email: '-2.4deg' }[e.target.name] || '0deg'));
 }
-
-/* Strava's own card for the 30 km run, loaded only when it's nearly on screen */
-const card = document.querySelector('.strava-embed-placeholder');
-if (card) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); document.body.append(Object.assign(document.createElement('script'), { src: 'https://strava-embeds.com/embed.js', async: true })); }, { rootMargin: '700px' }).observe(card);

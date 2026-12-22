@@ -89,8 +89,7 @@ if (bench) {
   bench.querySelectorAll('a.model').forEach(a => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'model'; b.style.cssText = a.style.cssText;
-    b.setAttribute('aria-label', `${a.querySelector('b').textContent}, play the model`);
-    b.append(...a.childNodes);
+    b.append(...a.childNodes); b.insertAdjacentHTML('beforeend', '<span class="sr-only">, play the model</span>');
     const name = a.dataset.model, art = b.querySelector('svg'), says = a.dataset.says, href = a.getAttribute('href'), link = a.dataset.link;
     b.addEventListener('click', () => {
       touched = true;

@@ -175,6 +175,18 @@ function arm(withBox) {
   return { k, body: o.join(''), foot: [-17, -5.5, 30, 18] };
 }
 
+/* ---------- the scheduling portal: a week on a board, shifts as cards. Not on the bench. ---------- */
+function rota() {
+  const k = kit(SCALE.terminal), { box, on, shadow, line } = k, o = [], W = 29, days = [[[2.6, 3.4, 'turf-f'], [6.2, 4.6, 'lcd-f']], [[4.4, 5, 'led-f']], [[2.6, 2.6, 'lcd-f'], [8.2, 4.4, 'turf-f']], [[2.6, 5.6, 'led-f'], [8.4, 3, 'lcd-f']], [[5.4, 4.6, 'turf-f']]];
+  o.push(shadow(0, 2, W, 5, 4), box(1.5, 0, 0, 2.4, 8, 1.2, 'ply'), box(W - 3.9, 0, 0, 2.4, 8, 1.2, 'ply'));
+  o.push(box(0, 3, 1.2, W, 1.6, 19, 'ply'));
+  o.push(on('front', 0, 4.6, 20.2, r(1, 1, W - 2, 17, 'paper', .4) + ['M', 'T', 'W', 'T', 'F'].map((d, i) => txt(3 + i * 5.2, 3.1, 1.7, d, 'ink-f b')).join('')
+    + [1, 2, 3, 4].map(i => r(1.7 + i * 5.2, 1.6, .12, 15.8, 'mute-f')).join('')
+    + days.map((c, i) => c.map(([y, h, m]) => r(2.2 + i * 5.2, y + 1.4, 4.2, h, m, .5)).join('')).join('')));
+  o.push(line([[4, 4.6, 21], [4, 4.6, 19.6]], 'leg'));
+  return { k, body: o.join(''), foot: [0, 0, W, 8] };
+}
+
 /* ---------- the tables ---------- */
 function slab({ w, d }, skirt, crop) {
   const k = kit(1), o = [];
@@ -218,6 +230,10 @@ tray('house', house, 1.16); tray('hand', hand, 1.5); tray('arm', () => arm(true)
 {
   const k = kit(SCALE.figure);
   out('figure-demo', `<svg class="art figure" viewBox="-12 -32 27 37" aria-hidden="true" focusable="false">${k.disc(2.8, -.6, 6.2, 'shadow')}${k.cyl(.6, 0, 0, 5.8, 1.1, 'ply')}<g data-part="figure">${figureParts(k)}</g><circle class="handle" r="1.75"/></svg>`);
+}
+{
+  const { k, body } = rota(), [x0, y0, x1, y1] = k.bounds;
+  out('rota', `<svg class="art rota" viewBox="${fix([x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 2]).join(' ')}" aria-hidden="true" focusable="false">${body}</svg>`);
 }
 let nodes = 0, bytes = 0;
 for (const [name, make] of Object.entries(MODELS)) {

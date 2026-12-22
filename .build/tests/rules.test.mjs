@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { angleAt, newSet, step, labelTier, alerts, bestSide } from '../../assets/js/rules.js';
+import { angleAt, newSet, step, labelTier, alerts, bestSide, clash, book, hours } from '../../assets/js/rules.js';
 
 const play = (ex, angles) => angles.reduce((s, a) => step(s, ex, a), newSet());
 
@@ -35,3 +35,20 @@ test('the camera measures the side it sees better', () => {
   const s = bestSide(m, 'curl', 640, 480);
   assert.deepEqual(s.ids, [12, 14, 16]); assert.equal(s.seen, .9); assert.equal(Math.round(s.angle), 90);
 });
+
+test('back-to-back shifts pass, shared time does not', () => {
+  const s = (from, to, day = 'Mon') => ({ day, from, to });
+  assert.equal(clash(s(9, 12), s(12, 15)), false); assert.equal(clash(s(12, 15), s(9, 12)), false);
+  assert.equal(clash(s(9, 12), s(11, 14)), true); assert.equal(clash(s(9, 17), s(11, 12)), true); assert.equal(clash(s(9, 12), s(9, 12)), true);
+  assert.equal(clash(s(9, 12), s(9, 12, 'Tue')), false);
+  assert.equal(clash(s(9, 12), s(12, 15), true), true); // the <= mistake
+});
+test('a shift needs availability and no overlap', () => {
+  const free = [{ day: 'Mon', from: 9, to: 17 }], had = [{ day: 'Mon', from: 9, to: 12 }];
+  assert.equal(book({ day: 'Mon', from: 12, to: 15 }, free, had).ok, true);
+  assert.equal(book({ day: 'Mon', from: 11, to: 14 }, free, had).why, 'overlap');
+  assert.equal(book({ day: 'Mon', from: 16, to: 19 }, free, had).why, 'away');
+  assert.equal(book({ day: 'Tue', from: 9, to: 12 }, free, had).why, 'away');
+  assert.equal(hours([{ from: 9, to: 12 }, { from: 12, to: 15 }]), 6);
+});
+test('a squat a little above parallel still counts, which the case study says', () => assert.equal(play('squat', [172, 129, 172]).reps, 1));
