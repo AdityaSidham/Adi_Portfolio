@@ -77,7 +77,7 @@ async function start() {
   /* ---------- every frame ---------- */
   let cur = along(), lag = cur, t = 0, last = 0, rise = cur > .5 ? 1 : 0, riseLag = rise, dirty = 0, raf = 0, gone = false; const clock = new Array(8).fill(0), REST = [0, 2, 4.6, 3.6, 4.6, 6.6, 0]; // paused, each project holds its finished picture
   function frame(now) {
-    raf = 0; if (gone) return; const real = last ? now - last : 16, dt = Math.min(100, real); last = now; const s = dt / 1000, live = !held && !tired;
+    raf = 0; if (gone || gl.isContextLost()) return; const real = last ? now - last : 16, dt = Math.min(100, real); last = now; const s = dt / 1000, live = !held && !tired;
     const goal = along(), far = Math.abs(goal - cur);
     cur += clamp((goal - cur) * (1 - Math.exp(-s * 6.5)), -s * 3.2, s * 3.2); if (far < .0004) cur = goal;
     lag += (cur - lag) * (1 - Math.exp(-s * 16));
