@@ -2,7 +2,7 @@
 # Everything runs from this site: no third-party scripts, frames or fonts. The hashes are the small inline scripts in each page's head.
 # wasm-unsafe-eval and blob: are for the pose model and the SQL demo, which are WebAssembly.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-P0lkgTc6CVSFrO02UmaV6uM/3qbP++GSaCICudjTLcU=' 'sha256-Pe3GM/txHEDdfT4aVnNsQkFUC+z3weknVHUdF5R9Twg=' 'sha256-c8gB2Xotd/Vi0uSEP9PHKvj9HmsTOWwmeYT+L6dKzek=' 'sha256-vswjaQyvfbfXh7uDeAq/bX6oLUjAJLHiZa8otvWuwV8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-P0lkgTc6CVSFrO02UmaV6uM/3qbP++GSaCICudjTLcU=' 'sha256-vswjaQyvfbfXh7uDeAq/bX6oLUjAJLHiZa8otvWuwV8=' 'sha256-w9CsJxSqlA948dzk8FdHJ3bUn2UFm5Rl+UZKTPcJLoE=' 'sha256-zmr5vlfoBUwU3kMZCuAwv5vxpWfG3ETvEbbiTA9c0uk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

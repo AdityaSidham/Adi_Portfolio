@@ -28,7 +28,8 @@ function along() {
 async function start() {
   const canvas = document.createElement('canvas'), small = innerWidth < 700; canvas.setAttribute('aria-hidden', 'true');
   // Asked for early, because the answer decides the layout: without a real GPU the page goes back to the still picture and cards
-  if (!canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true })) return quit();
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }), info = gl?.getExtension('WEBGL_debug_renderer_info');
+  if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { gl?.getExtension('WEBGL_lose_context')?.loseContext(); return quit(); } // no graphics card: the processor would have to draw it all
   lay(); shell(along());
   addEventListener('scroll', () => { if (!running) shell(along()); }, { passive: true }); addEventListener('resize', () => { lay(); if (!running) shell(along()); });
   if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
@@ -44,8 +45,9 @@ async function start() {
   let scale = 1, tired = false; const slow = [];
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2), fit = Math.min(1, Math.sqrt((small ? 1.5e6 : 3.2e6) / (w * h * dpr * dpr))); city.resize(Math.round(w * dpr * fit * scale), Math.round(h * dpr * fit * scale)); };
   const measure = () => { lay(); size(); city.measure(desk); };
-  let before = 0, was = 1, skip = 10, settled = false;
+  let before = 0, was = 1, skip = 10, settled = false, heavy = 0;
   const pace = dt => { // twenty frames at a time: too slow means fewer pixels, and if that changes nothing, the browser itself is holding the frame rate down (Low Power Mode does), so the sharp picture comes back
+    if (dt > 110 && !settled && ++heavy > 5) { heavy = 0; if (scale > .5) { scale = .5; size(); } else tired = settled = true; return; } // far too slow: don't wait for twenty frames
     if (settled || skip-- > 0 || slow.push(dt) < 20) return; const mid = slow.sort((a, b) => a - b)[10]; slow.length = 0;
     if (before && mid > before * .92 && mid < 45) { scale = was; settled = true; size(); } else if (mid > 23 && scale > .45) { before = mid; was = scale; scale *= .75; skip = 6; size(); } else if (mid > 55) tired = settled = true; else before = 0;
   };
@@ -75,7 +77,7 @@ async function start() {
   /* ---------- every frame ---------- */
   let cur = along(), lag = cur, t = 0, last = 0, rise = cur > .5 ? 1 : 0, riseLag = rise, dirty = 0, raf = 0, gone = false; const clock = new Array(8).fill(0), REST = [0, 2, 4.6, 3.6, 4.6, 6.6, 0]; // paused, each project holds its finished picture
   function frame(now) {
-    raf = 0; if (gone) return; const dt = last ? Math.min(100, now - last) : 16; last = now; const s = dt / 1000, live = !held && !tired;
+    raf = 0; if (gone) return; const real = last ? now - last : 16, dt = Math.min(100, real); last = now; const s = dt / 1000, live = !held && !tired;
     const goal = along(), far = Math.abs(goal - cur);
     cur += clamp((goal - cur) * (1 - Math.exp(-s * 6.5)), -s * 3.2, s * 3.2); if (far < .0004) cur = goal;
     lag += (cur - lag) * (1 - Math.exp(-s * 16));
@@ -92,7 +94,7 @@ async function start() {
     city.draw(p, t, nx, ny, { from, to, m: q, m0: Math.abs(q0 - q) > .09 ? q - Math.sign(q - q0) * .09 : q0, sinceA: live ? clock[from] : Math.max(clock[from], REST[from]), sinceB: live ? clock[to] : Math.max(clock[to], REST[to]), trail, burst, fade: fly ? 1 - smooth(.42, .60, k) : 1 });
     shell(cur, goal); if (!root.classList.contains('lit')) { root.classList.add('lit'); }
     const moving = far > .0004 || Math.abs(lag - cur) > .0005 || peekM % 1 || burst[3] || trail.some((v, j) => j % 4 === 2 && v > .002) || Math.abs(nx - px) + Math.abs(ny + py) > .004 || (rise < 1 && !held);
-    if (live && !document.hidden) pace(dt);
+    if (live && !document.hidden) pace(real);
     if (visible && !document.hidden && !(landed && goal >= LAST && cur >= LAST) && (live || moving || dirty-- > 0)) raf = requestAnimationFrame(frame); else { running = false; last = 0; }
   }
   const wake = (n = 2) => { dirty = Math.max(dirty, n); if (!raf && !gone && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } };
