@@ -90,7 +90,7 @@ if (here.length) {
 
 /* over the dusk photo the header is clear; past it, solid. Only colors change, so nothing moves. */
 const hero = $('.home .hero');
-if (hero) new IntersectionObserver(([e]) => root.classList.toggle('over', e.isIntersecting), { rootMargin: '-69px 0px 0px' }).observe(hero);
+if (hero) new IntersectionObserver(([e]) => { if (!root.classList.contains('live')) root.classList.toggle('over', e.isIntersecting); }, { rootMargin: '-92px 0px 0px' }).observe(hero); // while the show is on, show.js decides
 
 /* the drawing on a project card travels to the top of its case study */
 document.addEventListener('click', e => {

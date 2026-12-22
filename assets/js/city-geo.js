@@ -33,12 +33,12 @@ class Batch {
     const a = p.map((v, i) => this.vert(v, n, q[i], Array.isArray(o) ? o[i] : o));
     this.tri(a[0], a[1], a[2]); this.tri(a[0], a[2], a[3]);
   }
-  // A block seen from the front. Its back never faces the camera, so it isn't drawn.
+  // A block seen from the front and both sides. Its back never faces the camera, so it isn't drawn.
   box(u, v, z, w, d, h, o, top = o) {
     const l = u - w / 2, r = u + w / 2, f = v + d / 2, b = v - d / 2, t = z + h;
     this.quad([[l, f, z], [r, f, z], [r, f, t], [l, f, t]], [0, 1, 0], o, [[0, 0], [w, 0], [w, h], [0, h]]);
-    if (l > -200) this.quad([[l, b, z], [l, f, z], [l, f, t], [l, b, t]], [-1, 0, 0], o, [[0, 0], [d, 0], [d, h], [0, h]]);
-    if (r < 200) this.quad([[r, f, z], [r, b, z], [r, b, t], [r, f, t]], [1, 0, 0], o, [[0, 0], [d, 0], [d, h], [0, h]]);
+    this.quad([[l, b, z], [l, f, z], [l, f, t], [l, b, t]], [-1, 0, 0], o, [[0, 0], [d, 0], [d, h], [0, h]]);
+    this.quad([[r, f, z], [r, b, z], [r, b, t], [r, f, t]], [1, 0, 0], o, [[0, 0], [d, 0], [d, h], [0, h]]);
     if (top) this.quad([[l, f, t], [r, f, t], [r, b, t], [l, b, t]], [0, 0, 1], { ...top, kind: top.kind === KIND.facade ? KIND.plain : top.kind });
   }
   // An upright prism or cone, front half only.
@@ -73,7 +73,7 @@ export function hillAt(narrow) {
 }
 
 export function buildCity({ narrow = false, small = false } = {}) {
-  const B = new Batch(small ? 220000 : 400000), R = rng(7), K = KIND, hill = hillAt(narrow);
+  const B = new Batch(small ? 260000 : 520000), R = rng(7), K = KIND, hill = hillAt(narrow);
   const P = []; // points of light: u v z, r g b, size, mode, phase, speed
   const light = (u, v, z, c, size, mode = 0, phase = R(), speed = 0) => P.push(u, v, z, c[0], c[1], c[2], size, mode, phase, speed);
   const SODIUM = [1, .56, .22], LED = [1, .83, .62], WHITE = [.92, .95, 1], RED = [1, .1, .06];
@@ -116,6 +116,12 @@ export function buildCity({ narrow = false, small = false } = {}) {
     const u = (R() + R() - 1) * 1150, v = -70 - R() * 1150; if (campus(u, v, 30) || (Math.abs(u) < 60 && v > -360)) continue;
     const h = 16 + 78 * R() * R() * bump(u - 60, 560) * sm(-40, -320, v) + 14 * R();
     tower(u, v, 22 + R() * 24, 20 + R() * 18, h, pick(R() < .3 ? GLASS : STONE), .3 + R() * .25);
+  }
+  // low blocks that fill the grid round downtown, seen when the camera looks down on it
+  for (let i = 0; i < (small ? 500 : 2100); i++) {
+    const v = -80 - R() * 2500, a = Math.round((R() - .5) * 2 * (700 - v * .55) / 112) * 112 + 56, u = a + (R() - .5) * 66, vv = Math.floor(v / 176) * 176 + 34 + R() * 130;
+    if (campus(u, vv, 24) || (Math.abs(u - 60) < 460 && vv < -390 && vv > -800) || Math.abs(u - freeway(vv)) < 46) continue;
+    const w = 13 + R() * 17; B.box(u, vv, GROUND, w, w * (.6 + R() * .6), 5 + 26 * R() * R(), { color: pick(STONE), kind: K.facade, seed: R(), lit: .16 + R() * .26 }, { color: pick([[.16, .15, .20], [.22, .20, .24], [.13, .13, .18]]), kind: 0 });
   }
 
 
@@ -297,3 +303,6 @@ export function buildCity({ narrow = false, small = false } = {}) {
 
   return { verts: B.buf.slice(0, B.n * STRIDE), idx: B.idx.slice(0, B.m), points: new Float32Array(P), count: B.n };
 }
+
+// Run as a worker, it builds the city off the main thread, so the page never stutters while Los Angeles goes up.
+if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) onmessage = e => { const g = buildCity(e.data); postMessage(g, [g.verts, g.idx.buffer, g.points.buffer]); };
