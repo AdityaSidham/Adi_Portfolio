@@ -103,7 +103,7 @@ a { color: var(--lcd); text-underline-offset: .18em; text-decoration-thickness: 
 .hero { display: grid; align-items: center; min-height: 620px; min-height: max(600px, 100svh); color: #FFF; }
 .hero .wrap { width: 100%; padding-block: 92px 104px; }
 .hero h1 { font-size: clamp(2rem, 4.75vw, 5.25rem); line-height: 1.04; letter-spacing: -.02em; max-width: 10.6em; }
-.hero p { margin-top: 22px; font-size: clamp(1.125rem, 1.55vw, 1.4375rem); line-height: 1.42; } .hero .hero-when { margin-top: 12px; max-width: 36em; text-wrap: balance; font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); }
+.hero p { margin-top: 22px; font-size: clamp(1.125rem, 1.55vw, 1.4375rem); line-height: 1.42; } .hero .hero-when { margin-top: 12px; max-width: 36em; text-wrap: balance; font-size: clamp(1.0625rem, 1.2vw, 1.1875rem); } .hero-when > span { display: block; } .hero-when .whole { white-space: nowrap; }
 :is(.hero, .live .pick) :is(h1, h3, p, dl) { text-shadow: 0 1px 2px rgba(11, 6, 30, .5), 0 0 28px rgba(11, 6, 30, .6); }
 .show .btn { --lcd: #FFF; --on-lcd: #1B0F3A; } .show .btn:hover { background: #E6E0FA; } .hero .btn.quiet { color: #FFF; border-color: rgba(255, 255, 255, .75); background: rgba(20, 10, 44, .5); } .hero .btn.quiet:hover { background: rgba(20, 10, 44, .85); } :is(.hero, .marks, .live .pick) :focus-visible { outline-color: #FFF; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
