@@ -97,9 +97,10 @@ function data(small) { // Chat-DB: ask in English, and the database answers
     for (let j = 0; j <= rows; j++) { let run = 0, on = 0; for (let i = 0; i < n; i++) { if (run-- <= 0) { run = 2 + R() * 9; on = R(); } const edge = j === 0 || j === rows, a = i / n * TAU; s.add(Math.cos(a) * r, b + j / rows * tier, Math.sin(a) * r, edge ? ICE : on > .86 ? AMBER : on > .4 ? hex('#5E8BFF') : hex('#2F4FE8'), edge ? 1.25 : on > .4 ? .95 : .4, k + 1); } }
     for (let q = r - g; q > .06; q -= g * (k === 2 ? 1 : 2.4)) { const m = Math.round(TAU * q / g); for (let i = 0; i < m; i++) { const a = i / m * TAU; s.add(Math.cos(a) * q, b + tier, Math.sin(a) * q, hex('#7FA4FF'), k === 2 ? .62 : .4, k + 1); } }
   }
-  const cx = .52, cy = 1.02, w = 1.62, h = .50; s.rim(w, h, .16, .5, g * .8, ICE, 1.3, 10, cx, cy); s.line([cx - .52, cy - h / 2, .5], [cx - .72, cy - h / 2 - .2, .5], g * .8, ICE, 1.3, 10); s.line([cx - .72, cy - h / 2 - .2, .5], [cx - .32, cy - h / 2, .5], g * .8, ICE, 1.3, 10);
-  const say = (t, c, code) => { const n = small ? 60 : 88; s.screen(n, Math.round(n * .28), 1.48 / n, cx, cy, .5, (x, W, H) => { x.fillStyle = c; x.textAlign = 'center'; x.textBaseline = 'middle'; let f = H * .74; do x.font = `700 ${f -= .5}px ${BODY}`; while (x.measureText(t).width > W); x.fillText(t, W / 2, H / 2 + 1); }, code, 1.35); };
-  say('Most stock?', '#FFFFFF', 11); say('Clothing, 800', '#FFC24A', 12);
+  const cx = .56, cy = 1.33, w = 1.24, h = .82; s.rim(w, h, .16, .5, g * .8, ICE, 1.3, 10, cx, cy); s.line([cx - .52, cy - h / 2, .5], [cx - .72, cy - h / 2 - .2, .5], g * .8, ICE, 1.3, 10); s.line([cx - .72, cy - h / 2 - .2, .5], [cx - .32, cy - h / 2, .5], g * .8, ICE, 1.3, 10);
+  const say = (lines, c, code) => { const n = small ? 44 : 52, m = Math.round(n * .64); s.screen(n, m, 1.08 / n, cx, cy, .5, (x, W, H) => {
+    x.fillStyle = c; x.textBaseline = 'alphabetic'; x.letterSpacing = '1px'; let f = H * .5; do x.font = `700 ${f -= .5}px ${BODY}`; while (Math.max(...lines.map(t => x.measureText(t).width)) > W); lines.forEach((t, i) => x.fillText(t, Math.round((W - x.measureText(t).width + 1) / 2), Math.round(H * (.42 + i * .5)))); }, code, small ? .9 : 1.1); };
+  say(['Most', 'stock?'], '#FFFFFF', 11); say(['Clothing', '800'], '#FFC24A', 12);
   return s;
 }
 

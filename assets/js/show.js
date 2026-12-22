@@ -120,6 +120,7 @@ function shell(cur, goal = cur) {
   const seen = (el, d, a, b) => el?.style.setProperty('--seen', (1 - smooth(a, b, Math.abs(d))).toFixed(3)); // the words give way to the lights between stops
   seen(opening, scrollY / innerHeight, .12, .46); scenes.forEach((el, i) => seen(el, (scrollY - stops[i + 1]) / innerHeight, .22, .52));
   place.style.setProperty('--veil', (1 - smooth(LAST - 1 + .10, LAST - 1 + .32, cur)).toFixed(3));
+  place.style.setProperty('--deep', (smooth(.25, .85, cur) * (1 - smooth(LAST - 1 + .10, LAST - 1 + .32, cur))).toFixed(3)); // the lit windows at night need more shade under the words than the sunset does
   const key = now + ' ' + down + (cur > LAST - 1 + .3) + (cur < LAST - .15); if (key === was) return; was = key;
   root.classList.toggle('over', cur < LAST - .15); marks.classList.toggle('is-off', cur > LAST - 1 + .3);
   marks.querySelectorAll('a').forEach((a, i) => { if (i + 1 === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
