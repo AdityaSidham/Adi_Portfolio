@@ -18,32 +18,37 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{{LD}}</script>
 {{HEAD}}
-  <script type="importmap">{"imports": {"/assets/js/bench.js": "/assets/js/bench.js?v={{V}}", "/assets/js/city-geo.js": "/assets/js/city-geo.js?v={{V}}", "/assets/js/city.js": "/assets/js/city.js?v={{V}}", "/assets/js/demos.js": "/assets/js/demos.js?v={{V}}", "/assets/js/iso.js": "/assets/js/iso.js?v={{V}}", "/assets/js/main.js": "/assets/js/main.js?v={{V}}", "/assets/js/models.js": "/assets/js/models.js?v={{V}}", "/assets/js/pose-demo.js": "/assets/js/pose-demo.js?v={{V}}", "/assets/js/rules.js": "/assets/js/rules.js?v={{V}}", "/assets/js/tour.js": "/assets/js/tour.js?v={{V}}"}}</script>
+  <script type="importmap">{"imports": {"/assets/js/bench.js": "/assets/js/bench.js?v={{V}}", "/assets/js/city-geo.js": "/assets/js/city-geo.js?v={{V}}", "/assets/js/city.js": "/assets/js/city.js?v={{V}}", "/assets/js/demos.js": "/assets/js/demos.js?v={{V}}", "/assets/js/iso.js": "/assets/js/iso.js?v={{V}}", "/assets/js/lights.js": "/assets/js/lights.js?v={{V}}", "/assets/js/main.js": "/assets/js/main.js?v={{V}}", "/assets/js/models.js": "/assets/js/models.js?v={{V}}", "/assets/js/pose-demo.js": "/assets/js/pose-demo.js?v={{V}}", "/assets/js/rules.js": "/assets/js/rules.js?v={{V}}", "/assets/js/show.js": "/assets/js/show.js?v={{V}}"}}</script>
   <link rel="modulepreload" href="/assets/js/iso.js?v={{V}}">
   <link rel="modulepreload" href="/assets/js/models.js?v={{V}}">
 </head>
 <body class="home">
 {{HEADER}}
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <picture class="poster"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.avif" type="image/avif"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.jpg"><source srcset="assets/img/web/la-dusk.avif" type="image/avif"><img src="assets/img/web/la-dusk.jpg" width="1920" height="1200" alt="" fetchpriority="high"></picture>
-    <div class="wrap">
-      <h1 id="hero-title">I'm Aditya Sidham.<br> I build things you can try.</h1>
-      <p><b>AI engineer who ships full-stack apps.</b><br> I put a model inside an app, then measure whether it works.</p>
-      <p class="hero-when">Graduating from USC, December 2026. Looking for full-time roles, open to relocating.</p>
-      <div class="hero-actions"><a class="btn" href="#work">See my work</a><a class="btn quiet" href="assets/resume/Aditya_Sidham_Resume.pdf">Resume</a><button class="tour-go" type="button">Take the tour</button></div>
-    </div>
-    <p class="coords"><b>Los Angeles, CA</b> 34.0522° N, 118.2437° W</p>
-  </section>
+  <div class="show">
+    <div class="city"><picture class="poster"><source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="assets/img/web/la-dusk-tall-lit.avif" type="image/avif"><source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcset="assets/img/web/la-dusk-tall-lit.jpg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/web/la-dusk-lit.avif" type="image/avif"><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/web/la-dusk-lit.jpg"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.avif" type="image/avif"><source media="(orientation: portrait)" srcset="assets/img/web/la-dusk-tall.jpg"><source srcset="assets/img/web/la-dusk.avif" type="image/avif"><img src="assets/img/web/la-dusk.jpg" width="1920" height="1200" alt="" fetchpriority="high"></picture></div>
 
-  <section class="band picks-s" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <h2 id="work-title">Four problems I worked on</h2>
-      <ol class="picks">
-        {{PICKS}}
-      </ol>
-    </div>
-  </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">I'm Aditya Sidham.<br> I build things<br> you can try.</h1>
+        <p><b>AI engineer who ships full-stack apps.</b><br> I put a model inside an app, then measure whether it works.</p>
+        <p class="hero-when">Graduating from USC, December 2026. Looking for full-time roles, open to relocating.</p>
+        <div class="hero-actions"><a class="btn" href="#work">See my work</a><a class="btn quiet" href="assets/resume/Aditya_Sidham_Resume.pdf">Resume</a></div>
+      </div>
+    </section>
+
+    <section class="picks-s" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Four problems I worked on</h2>
+        <ol class="picks">
+          {{PICKS}}
+        </ol>
+      </div>
+    </section>
+
+    <div class="dive" aria-hidden="true"></div>
+    <div class="marks"><nav aria-label="Projects on this page">{{MARKS}}</nav><button class="hold" type="button" aria-pressed="false">{{icon:pause}}{{icon:play}}<span>Pause</span></button></div>
+  </div>
 
   <section class="desk" id="table" aria-labelledby="table-title">
     <div class="wrap">
@@ -207,7 +212,7 @@
 </main>
 {{FOOTER}}
 <script type="module" src="assets/js/main.js?v={{V}}"></script>
-<script type="module" src="assets/js/tour.js?v={{V}}"></script>
+<script type="module" src="assets/js/show.js?v={{V}}"></script>
 <script type="module" src="assets/js/demos.js?v={{V}}"></script>
 </body>
 </html>

@@ -53,11 +53,12 @@ def head(home=True, root=""):
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#E9EAF5">
-  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js'HOME);if(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js'HOME);LIVEif(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
   <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%s">""" % V
-    s = s.replace("HOME", ",'over'" if home else "")
+    # live: this browser can probably fly the city, so the project scenes get their full height before anything is painted
+    s = s.replace("HOME", ",'over'" if home else "").replace("LIVE", "if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection||{}).saveData)d.classList.add('live');" if home else "")
     return s.replace('href="assets/', 'href="%sassets/' % root)
 
 
@@ -126,12 +127,20 @@ PICKS = [
 ]
 
 
+TRY = {k: '<a href="#%s">%sTry it on this page</a>' % (to, icon("play")) for k, to in (("fitandfine", "demos"), ("fitform", "fitform-demo"), ("chatdb", "chatdb-demo"))}
+
+
+def marks():
+    names = [(href, name) for _, href, name, *_ in PICKS]
+    return "".join('<a href="#scene-%s">%s</a>' % (h, "Scheduling portal" if h == "scheduling-portal" else n) for h, n in names) + '<a href="#table">The workbench</a>'
+
+
 def picks():
-    return "\n        ".join("""<li class="pick"><div class="pick-top"><h3><a href="%s">%s</a></h3>%s</div>
+    return "\n          ".join("""<li class="pick" id="scene-%s"><div class="pick-in"><div class="pick-top"><h3><a href="%s">%s</a></h3>%s</div>
           <p class="pick-why">%s</p>
           <dl class="facts"><div><dt>Role</dt><dd>%s</dd></div><div><dt>Status</dt><dd>%s</dd></div></dl>
           <p class="pick-n"><b>%s</b> %s</p>
-          <p class="pick-go"><a href="%s" aria-label="Read the case study: %s">%sRead the case study</a></p></li>""" % (href, name, art(model), why, role, status, n, what, href, name, icon("book"))
+          <p class="pick-go"><a href="%s" aria-label="Read the case study: %s">%sRead the case study</a>%s</p></div></li>""" % (href, href, name, art(model), why, role, status, n, what, href, name, icon("book"), TRY.get(href, ""))
         for model, href, name, why, role, status, n, what in PICKS)
 
 REPS = """<div class="demo demo-reps" data-demo="reps" id="fitform-demo">
@@ -170,7 +179,7 @@ def query():
         tabs.append('<button type="button" aria-pressed="%s" data-q="%d">%s</button>' % ("true" if i == 0 else "false", i, q))
         panes.append('<div class="answer" data-a="%d"%s><pre tabindex="0" aria-label="Query"><code>%s</code></pre><table><caption class="sr-only">%s</caption><thead class="sr-only"><tr><th scope="col">%s</th><td></td><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>'
                      % (i, "" if i == 0 else " hidden", sql, q, cols[0] or "Group", cols[1], body))
-    return """<div class="demo demo-query" data-demo="query">
+    return """<div class="demo demo-query" data-demo="query" id="chatdb-demo">
           <div class="asks" role="group" aria-label="Questions">%s%s</div>
           <div class="answers" aria-live="polite">%s</div>
           <p class="note">Sample data. These queries are prewritten; the real app asks Gemini.</p>
