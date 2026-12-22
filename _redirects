@@ -1,4 +1,22 @@
-# Old résumé addresses, so links shared before December 2026 still open the current résumé
+# Case studies moved to short addresses in December 2026. Links shared before then still work.
+/FitandFine.html                 /fitandfine      301
+/FitForm.html                    /fitform         301
+/ChatDB.html                     /chatdb          301
+/FireandSmokeDetectionPage.html  /safesense       301
+/FireandSmokeDetectionPage       /safesense       301
+/fireandsmokedetectionpage.html  /safesense       301
+/fireandsmokedetectionpage       /safesense       301
+/FaceandHanddetection.html       /face-and-hand   301
+/FaceandHanddetection            /face-and-hand   301
+/faceandhanddetection.html       /face-and-hand   301
+/faceandhanddetection            /face-and-hand   301
+/RoboticArm.html                 /robotic-arm     301
+/RoboticArm                      /robotic-arm     301
+/roboticarm.html                 /robotic-arm     301
+/roboticarm                      /robotic-arm     301
+
+# Old resume addresses still open the current resume
+/resume                                                /assets/resume/Aditya_Sidham_Resume.pdf  301
 /assets/resume/Aditya%20Sidham%20RESUME.pdf          /assets/resume/Aditya_Sidham_Resume.pdf  301!
 /assets/resume/Aditya%20Sidham%20RESUME%20Latest.pdf   /assets/resume/Aditya_Sidham_Resume.pdf  301!
 /assets/resume/Aditya%20Sidham%20RESUME.docx.pdf     /assets/resume/Aditya_Sidham_Resume.pdf  301!

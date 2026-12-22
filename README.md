@@ -2,38 +2,38 @@
 
 <div align="center">
 
-<a href="https://adityasidham.site"><img src=".github/readme/banner.jpg" alt="Aditya Sidham. I build things you can try. AI engineer, full-stack developer and data analyst in Los Angeles." width="100%"></a>
+<a href="https://adityasidham.site"><img src=".github/readme/banner.jpg" alt="Aditya Sidham. I build things you can try. AI engineer who ships full-stack apps." width="100%"></a>
 
 <br>
 
 [![Live site](https://img.shields.io/badge/live-adityasidham.site-1B47D6?style=for-the-badge&labelColor=1C2046)](https://adityasidham.site)
-[![Résumé](https://img.shields.io/badge/r%C3%A9sum%C3%A9-PDF-E9EAF5?style=for-the-badge&labelColor=1C2046)](assets/resume/Aditya_Sidham_Resume.pdf)
+[![Resume](https://img.shields.io/badge/resume-PDF-E9EAF5?style=for-the-badge&labelColor=1C2046)](assets/resume/Aditya_Sidham_Resume.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-adityasidham-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1C2046)](https://www.linkedin.com/in/adityasidham/)
 [![Strava](https://img.shields.io/badge/Strava-training%20log-FC4C02?style=for-the-badge&logo=strava&logoColor=white&labelColor=1C2046)](https://www.strava.com/athletes/186930143)
 
 ![Frameworks](https://img.shields.io/badge/frameworks-none-1B47D6?style=flat-square&labelColor=1C2046)
 ![Build step](https://img.shields.io/badge/build%20step%20to%20view-none-1B47D6?style=flat-square&labelColor=1C2046)
-![Code weight](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-93%20KB%20compressed-1B47D6?style=flat-square&labelColor=1C2046)
+![Code weight](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-88%20KB%20compressed-1B47D6?style=flat-square&labelColor=1C2046)
 ![3D model files](https://img.shields.io/badge/3D%20model%20files-0-1B47D6?style=flat-square&labelColor=1C2046)
 ![Video](https://img.shields.io/badge/video-none-1B47D6?style=flat-square&labelColor=1C2046)
 
-**[Live site](https://adityasidham.site)** &nbsp;|&nbsp; **[Selected work](#selected-work)** &nbsp;|&nbsp; **[How the fly-in works](#how-the-fly-in-works)** &nbsp;|&nbsp; **[Receipts](#receipts)** &nbsp;|&nbsp; **[Run it locally](#run-it-locally)**
+**[Live site](https://adityasidham.site)** &nbsp;|&nbsp; **[Selected work](#selected-work)** &nbsp;|&nbsp; **[How the tour works](#how-the-tour-works)** &nbsp;|&nbsp; **[Receipts](#receipts)** &nbsp;|&nbsp; **[Run it locally](#run-it-locally)**
 
 </div>
 
 <br>
 
 <p align="center">
-  <a href="https://adityasidham.site"><img src=".github/readme/fly.webp" width="100%" alt="Scrolling the hero: dusk over Los Angeles from Griffith Park, down over downtown to USC, through one lit window and onto a workbench with six small working models"></a>
+  <a href="https://adityasidham.site"><img src=".github/readme/home.jpg" width="100%" alt="The homepage: dusk over Los Angeles, who I am, what I'm looking for, and buttons for my work and my resume"></a>
   <br>
-  <sub>Scroll the hero and one camera flies from Griffith Park to USC, through a lit window and onto the bench. It's drawn live in WebGL2, not played as a video.</sub>
+  <sub>The first screen is a still picture, so it loads fast and never shifts. The flight over the city starts only if you press <b>Take the tour</b>.</sub>
 </p>
 
 ## About
 
-I'm Aditya Sidham, an AI engineer, full-stack developer and data analyst in Los Angeles, finishing an M.S. in Applied Data Science at USC in December 2026. I build apps with a model inside, then measure whether they work: a nutrition app that reads food labels, a camera that counts a rep only when you finish it, and a database you can ask in plain English.
+I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finish an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a camera that counts a rep only when you finish it, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
 
-This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the flight. No framework, no build step to view it, nothing to install.
+This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the tour. No framework, no build step to view it, nothing to install.
 
 <details>
 <summary><b>Table of contents</b></summary>
@@ -42,7 +42,7 @@ This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and 
 
 - [About](#about)
 - [Selected work](#selected-work)
-- [How the fly-in works](#how-the-fly-in-works)
+- [How the tour works](#how-the-tour-works)
 - [Inside the site](#inside-the-site)
 - [Design system](#design-system)
 - [Receipts](#receipts)
@@ -56,71 +56,80 @@ This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and 
 
 ## Selected work
 
-Every project is a small working model on the site's bench. Each card opens the full case study, where you can try it.
+Each card opens the full case study, where you can try the project. The first four also walk through one decision, one way it fails, and one result with how it was measured.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://adityasidham.site/FitandFine.html"><img src="assets/img/og/og-fitandfine.jpg" alt="FitandFine case study"></a>
+      <a href="https://adityasidham.site/fitandfine"><img src="assets/img/og/og-fitandfine.jpg" alt="FitandFine case study"></a>
       <h3>FitandFine</h3>
-      <sub><b>Flagship, 2026, solo build</b></sub>
-      <p>A native iOS nutrition app. Photograph a label and it becomes a food entry you can check, then the app uses your week of logs to suggest what to change. SwiftUI app, FastAPI backend and four AI features on Gemini. Barcode to food card in under 500 ms across 50,000+ USDA foods, with over 85% of label fields read correctly in my own testing.</p>
-      <p><a href="https://github.com/AdityaSidham/FitandFine">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/FitandFine.html">Case study</a></p>
+      <sub><b>2026, solo build, in development with no public build yet</b></sub>
+      <p>A native iOS nutrition app. Photograph a label and it becomes a food entry you can check, then the app uses your week of logs to suggest what to change. SwiftUI app, FastAPI backend and four AI features on Gemini. Barcode to food card in under 500 ms in my own testing, checking a cache and the app's database before searching Open Food Facts and USDA live.</p>
+      <p><a href="https://github.com/AdityaSidham/FitandFine">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/fitandfine">Case study</a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://adityasidham.site/FitForm.html"><img src="assets/img/og/og-fitform.jpg" alt="FitForm case study"></a>
+      <a href="https://adityasidham.site/fitform"><img src="assets/img/og/og-fitform.jpg" alt="FitForm case study"></a>
       <h3>FitForm</h3>
-      <sub><b>Computer vision, 2024, published patent application</b></sub>
+      <sub><b>Computer vision, 2024, one of four, published patent application</b></sub>
       <p>A camera that counts a rep only after the joint moves through its full range. It tracks 33 body landmarks at 25 frames per second on a laptop CPU, with 30% fewer false rep counts across 120 clips we annotated ourselves. I'm a co-applicant on Indian patent application 202421099595. The case study has a demo you can run with your own camera.</p>
-      <p><a href="https://github.com/AdityaSidham/FitformAPP">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/FitForm.html">Case study</a></p>
+      <p><a href="https://github.com/AdityaSidham/FitformAPP">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/fitform">Case study</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://adityasidham.site/ChatDB.html"><img src="assets/img/og/og-chatdb.jpg" alt="Chat-DB case study"></a>
+      <a href="https://adityasidham.site/chatdb"><img src="assets/img/og/og-chatdb.jpg" alt="Chat-DB case study"></a>
       <h3>Chat-DB</h3>
       <sub><b>LLM application, 2025, team lead of four</b></sub>
-      <p>Load a MySQL or MongoDB dataset, ask a question in plain English, and see the query Gemini wrote next to the answer. In our own testing it answered 92% of 150 labeled questions correctly, cut the time to write a query by about 60%, and caught 12 regressions before release.</p>
-      <p><a href="https://github.com/AdityaSidham/Chat-DB">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/ChatDB.html">Case study</a></p>
+      <p>Load a MySQL or MongoDB dataset, ask a question in plain English, and see the query Gemini wrote next to the answer. In our own testing it answered 138 of 150 labeled questions correctly (92%), cut the time to write a query by about 60%, and caught 12 regressions before release.</p>
+      <p><a href="https://github.com/AdityaSidham/Chat-DB">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/chatdb">Case study</a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://adityasidham.site/FireandSmokeDetectionPage.html"><img src="assets/img/og/og-safesense.jpg" alt="SafeSense case study"></a>
+      <a href="https://adityasidham.site/scheduling-portal"><img src="assets/img/og/og-scheduling.jpg" alt="USC scheduling portal case study"></a>
+      <h3>USC scheduling portal</h3>
+      <sub><b>Internal tool, 2025 to now</b></sub>
+      <p>Checks each shift for 40+ student associates against availability and existing bookings as it's picked. Weekly scheduling went from 3 hours to 1, and double bookings from 8 a week to 2. The demo runs the same overlap rule on made-up shifts.</p>
+      <p><a href="https://adityasidham.site/scheduling-portal">Case study</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://adityasidham.site/safesense"><img src="assets/img/og/og-safesense.jpg" alt="SafeSense case study"></a>
       <h3>SafeSense</h3>
       <sub><b>IoT, 2023, CIIA finalist</b></sub>
       <p>A fire alarm that reaches you when nobody is home. An ESP8266 reads smoke and flame sensors, sounds the alarm on site, and sends a GSM text and a Wi-Fi alert at the same time, so the alert still gets out when the Wi-Fi is down. I led the team of four to the finals.</p>
-      <p><a href="https://adityasidham.site/FireandSmokeDetectionPage.html">Case study</a></p>
+      <p><a href="https://adityasidham.site/safesense">Case study</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://adityasidham.site/face-and-hand"><img src="assets/img/og/og-facehand.jpg" alt="Face and Hand Recognition case study"></a>
+      <h3>Face &amp; Hand Recognition</h3>
+      <sub><b>Computer vision, 2021</b></sub>
+      <p>A webcam counts the fingers you hold up, and an Arduino lights the same number of LEDs. My first complete loop from seeing something to doing something about it.</p>
+      <p><a href="https://adityasidham.site/face-and-hand">Case study</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://adityasidham.site/FaceandHanddetection.html"><img src="assets/img/og/og-facehand.jpg" alt="Face and Hand Recognition case study"></a>
-      <h3>Face &amp; Hand Recognition</h3>
-      <sub><b>Computer vision, 2021</b></sub>
-      <p>A webcam counts the fingers you hold up, and an Arduino lights the same number of LEDs. My first complete loop from seeing something to doing something about it.</p>
-      <p><a href="https://adityasidham.site/FaceandHanddetection.html">Case study</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://adityasidham.site/RoboticArm.html"><img src="assets/img/og/og-roboticarm.jpg" alt="Gesture-Controlled Robotic Arm case study"></a>
+      <a href="https://adityasidham.site/robotic-arm"><img src="assets/img/og/og-roboticarm.jpg" alt="Gesture-Controlled Robotic Arm case study"></a>
       <h3>Gesture-Controlled Robotic Arm</h3>
       <sub><b>Robotics, 2018, Maker of the Month</b></sub>
       <p>A servo arm on an Arduino that mirrors the tilt of your hand through a gyroscope. SP Robotic Works named me Maker of the Month, and it's the project that got me building things.</p>
-      <p><a href="https://adityasidham.site/RoboticArm.html">Case study</a></p>
+      <p><a href="https://adityasidham.site/robotic-arm">Case study</a></p>
     </td>
   </tr>
 </table>
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
-## How the fly-in works
+## How the tour works
 
 <img src=".github/readme/flight.jpg" alt="Six moments of the flight: dusk over LA from Griffith Park, downtown and the freeway, USC's campus, one lit window, the classroom through the glass, and the bench" width="100%">
 
-The hero is one WebGL2 canvas. Los Angeles is generated in the browser from code: blocks of houses, the downtown towers, palm-lined boulevards, freeway traffic and USC's campus. Scrolling moves a single camera through it, and the page never plays a video.
+**Take the tour** opens a full-screen WebGL2 canvas and flies there in about six seconds. Los Angeles is generated in the browser from code: blocks of houses, the downtown towers, palm-lined boulevards, freeway traffic and USC's campus. A single camera moves through it, and the page never plays a video.
 
 ```mermaid
 flowchart LR
     A["city-geo.js<br/>LA built from numbers"] --> B["city.js<br/>WebGL2 buffers, built once"]
-    C["Scroll position"] --> D["flight.js<br/>eased toward it"]
+    C["Take the tour<br/>pressed"] --> D["tour.js<br/>a six-second clock"]
     D --> E["Camera keyframes<br/>no jerk, no overshoot"]
     B --> F["One canvas"]
     E --> F
@@ -130,11 +139,12 @@ flowchart LR
 
 - **Built from numbers.** Every building, palm, streetlight and plane comes from `city-geo.js`, in meters, with the workbench at the origin so the end of the flight is exact. There are no model files or textures to download. The models on the bench inside the room are the page's own SVG drawings.
 - **Landmarks you can name.** The US Bank Tower with its lit crown, the Wilshire Grand's sail and spire, City Hall, Griffith Observatory, and USC's red brick halls with clay tile roofs and a lit bell tower.
-- **One camera move.** Eight keyframes set distance, pitch, field of view and swing. They're joined with monotone curves, so the camera never jerks or overshoots, and the scroll position is eased so a flick of the wheel becomes a glide.
+- **One camera move.** Eight keyframes set distance, pitch, field of view and swing. They're joined with monotone curves, so the camera never jerks or overshoots.
 - **Steady on slower GPUs.** The loop compares the median frame time with the screen's own refresh rate. When frames run long it draws the canvas smaller, down to 60%, and goes back to full size as soon as the camera stops.
 - **The readout follows the camera.** The corner shows coordinates moving from downtown (34.0522° N, 118.2437° W) to USC (34.0206° N, 118.2848° W), and a label pins itself to the top of the bell tower.
-- **Fly in, or skip it.** The **Fly in** button takes the same trip without scrolling, and any wheel, touch, click or key press hands control back. Tabbing into the bench jumps straight to it.
-- **A still mode that is designed, not a fallback.** Without WebGL2, with reduced motion, or with Data Saver on, the hero is a still of the same dusk with the bench right below it, and the city code is never downloaded.
+- **It waits to be asked.** Nothing about the flight is downloaded or drawn until someone presses the button. The hero underneath is a still photo with a fixed size, so nothing on the page moves.
+- **Easy to leave.** It's a modal dialog, so the page behind it stays out of the tab order. **Skip to projects** has the focus from the start, and Escape closes it. Focus then goes to where you landed: the bench, the projects, or back to the button.
+- **Hidden when it can't run.** Without WebGL2 or with reduced motion there's no button, and nothing else on the page changes.
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -150,14 +160,14 @@ flowchart LR
     <td width="50%" valign="top"><img src=".github/readme/screen-hardware.jpg" alt="Three hardware projects on a pegboard"><br><b>Hardware.</b> Light a match in SafeSense, raise fingers to light the LEDs, or steer the robotic arm to move a box.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src=".github/readme/screen-training.jpg" alt="The training section with a Strava embed"><br><b>Training.</b> The distances I train at and a live Strava embed of my 30 km run.</td>
-    <td width="50%" valign="top"><img src=".github/readme/screen-case.jpg" alt="The FitForm case study page"><br><b>Case studies.</b> Six pages, each with the working demo, a circuit-board diagram of how it works, results that say where each number came from, and real photos.</td>
+    <td width="50%" valign="top"><img src=".github/readme/screen-training.jpg" alt="The training section with a running figure"><br><b>Training.</b> The distances I train at and a link to my Strava log.</td>
+    <td width="50%" valign="top"><img src=".github/readme/screen-case.jpg" alt="The FitForm case study page"><br><b>Case studies.</b> Seven pages, each with a working demo and a diagram with example values at every step. The first four add a decision, a failure and a result with how it was measured.</td>
   </tr>
 </table>
 
-<img src=".github/readme/phones.jpg" alt="Five phone screens: the hero at dusk, the USC caption, the bench on shelves, the FitForm camera button and the SafeSense circuit diagram" width="100%">
+<img src=".github/readme/phones.jpg" alt="Five phone screens: the hero, the project cards, the bench on shelves, the scheduling demo and the SafeSense circuit diagram" width="100%">
 
-<p align="center"><sub>On phones the flight still runs, the bench stacks into shelves, and the case-study diagrams turn vertical.</sub></p>
+<p align="center"><sub>On phones the project cards come first, the bench stacks into shelves, and the case-study diagrams turn vertical.</sub></p>
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -189,17 +199,20 @@ Measured, not estimated.
 
 | What | Result |
 |---|---|
-| Homepage HTML, CSS and JS | 93 KB compressed, total |
-| Whole first view | 259 KB on desktop and 219 KB on a phone, fonts and images included |
+| Homepage HTML, CSS and JS | 88 KB compressed, total |
+| Whole first view | 229 KB on desktop and 186 KB on a phone, fonts and images included |
+| Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 1.7 s and 0.4 s, two runs each. |
+| Layout shift | 0 on both |
 | 3D models, textures and video | None. The city is generated in the browser. |
-| Live load | Page loaded in 0.41 s with the city flying at 0.80 s on a cold desktop load, 0.24 s and 0.44 s at phone size (median of three, headless Chrome, cache off, fast connection) |
-| Third-party requests on first view | 0. The Strava embed loads when you scroll to it. |
-| Reduced motion | Still hero and the full bench. The city code is never downloaded, and the first view drops to 206 KB. |
-| Text contrast | 5.2:1 or better in light mode and 7.0:1 or better in dark, computed from the color tokens |
+| Third-party requests | 0. The security policy blocks them. |
+| Accessibility | 0 axe-core violations on any page, light or dark |
 | Camera demo | About 10 MB, downloaded once from this site, only after you press the button. Video stays on your device. |
-| Tests | 7 unit tests for the rep rules, label tiers and alert logic, all passing |
-| Console errors | 0 across all 9 pages at desktop and phone sizes |
+| Tests | 10 unit tests for the rep rules, label tiers, alert logic and shift overlaps, all passing |
+| Rep rule simulation | [`.build/bench/reps.mjs`](.build/bench/reps.mjs): 2,000 simulated curls and half curls. Simulated angles, not video. |
+| Console errors | 0 on every page at desktop and phone sizes |
 | Frameworks | None |
+
+The lab numbers come from Lighthouse 13 and headless Chromium in December 2026, on a local server that adds the same headers and compression as the live one.
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -229,22 +242,26 @@ Measured, not estimated.
 ```text
 Adi_Portfolio/
 ├── index.html                 Home (generated)
-├── FitandFine.html ...        Six case studies (generated)
+├── fitandfine.html ...        Seven case studies (generated)
 ├── 404.html, thanks.html      Not-found page and the form's reply without JavaScript
-├── _redirects                 Sends old résumé links to the current résumé (Netlify)
+├── _redirects                 Sends old page and resume links to the current ones (Netlify)
+├── _headers                   Security policy and caching (generated, Netlify)
+├── sitemap.xml, robots.txt    For search engines (generated)
 ├── assets/
 │   ├── css/style.css          Tokens, bench, sections, case studies
 │   ├── js/city-geo.js         Los Angeles built from numbers
 │   ├── js/city.js             WebGL2 renderer and the camera path
-│   ├── js/flight.js           Ties the flight to the scroll bar: captions, readout, landing
+│   ├── js/tour.js             The tour: opens on request, captions, skipping, where focus lands
 │   ├── js/bench.js            The bench: each model is a link until this turns it into a button
 │   ├── js/iso.js              The isometric drawing kit, shared with the build
 │   ├── js/models.js           The parts that move
-│   ├── js/demos.js            Every working model: phone, reps, query, house, hand, arm
-│   ├── js/rules.js            Rep rules, label tiers and alert logic, tested in Node
+│   ├── js/demos.js            Every working model, with play, pause and replay
+│   ├── js/rules.js            Rep rules, label tiers, alert logic and shift overlaps, tested in Node
+│   ├── js/sql-demo.js         The editable SQL box, loaded only when someone runs a query
 │   ├── js/pose-demo.js        The camera demo, loaded only when someone starts it
-│   ├── js/main.js             Light and dark mode, menu, copy button, contact form
-│   ├── vendor/mediapipe/      Pose model and runtime, served from this site
+│   ├── js/main.js             Light and dark mode, menu, current section, contact form
+│   ├── data/store.json        Sample store for the SQL box, from the Chat-DB repo, without emails
+│   ├── vendor/                MediaPipe and sql.js, served from this site
 │   ├── img/case/              Photos and screenshots for the case studies
 │   ├── img/og/                Social cards for every page
 │   └── img/web/               Photos, logos and the dusk still
@@ -257,6 +274,9 @@ Adi_Portfolio/
 │   ├── build_index.py         Builds index.html
 │   ├── projects_data.py       All case-study copy
 │   ├── build_projects.py      Case-study template, 404 and thanks pages
+│   ├── metrics.json           Test counts the pages print once they're filled in
+│   ├── bench/                 The rep counter simulation and its results
+│   ├── serve.py               Local server that acts like Netlify
 │   ├── cards.py               Social cards, favicons and banners
 │   └── tests/                 Unit tests for rules.js
 └── .github/readme/            Images for this README
@@ -269,10 +289,10 @@ Adi_Portfolio/
 ```bash
 git clone https://github.com/AdityaSidham/Adi_Portfolio.git
 cd Adi_Portfolio
-python3 -m http.server 8765
+python3 .build/serve.py 8765
 ```
 
-Then open **http://localhost:8765**. The pages use JavaScript modules, so serve the folder rather than opening `index.html` directly.
+Then open **http://localhost:8765**. Pages live at addresses like `/fitform`, without `.html`, and this server handles that along with the redirects and headers.
 
 <details>
 <summary><b>Rebuilding after an edit</b></summary>
@@ -285,12 +305,13 @@ Pages are generated, so edit the sources in `.build/` rather than the HTML.
 node .build/bench.mjs              # the bench and its models, to .build/out
 node .build/backdrops.mjs          # cutting mat, pegboard and hill backdrops
 python3 .build/build_index.py      # index.html
-python3 .build/build_projects.py   # the six case studies, 404 and thanks pages
+python3 .build/build_projects.py   # case studies, 404, thanks, _headers and sitemap
 python3 .build/cards.py            # social cards, favicons and banners
-node --test .build/tests/*.mjs     # rep rules, label tiers and alert logic
+node .build/bench/reps.mjs         # the rep counter simulation
+node --test .build/tests/*.mjs     # rules shared by the demos
 ```
 
-After any CSS, JS or image change, bump `V` in `.build/parts.py` and rebuild, so browsers fetch fresh files. Numbers on the site come from [`assets/resume/Aditya_Sidham_Resume.pdf`](assets/resume/Aditya_Sidham_Resume.pdf), and each case study says where its numbers came from. FitForm is a published patent application, so the copy never says "patented".
+After any CSS, JS or image change, rebuild. Addresses carry a key made from the file's contents, so browsers fetch what changed and keep the rest for a year. Changing the inline script in the page head also changes its hash in `_headers`, which the build handles. Numbers on the site come from [`assets/resume/Aditya_Sidham_Resume.pdf`](assets/resume/Aditya_Sidham_Resume.pdf), and each case study says where its numbers came from. FitForm is a published patent application, so the copy never says "patented".
 
 </details>
 
@@ -299,11 +320,10 @@ After any CSS, JS or image change, bump `V` in `.build/parts.py` and rebuild, so
 
 <br>
 
-- **The camera path lives in `city.js`.** `KEYS` holds the distance, pitch, field of view and swing at each point of the scroll. Change those rather than the scroll handler, and keep the last keys in line with the bench in `city-geo.js`.
+- **The camera path lives in `city.js`.** `KEYS` holds the distance, pitch, field of view and swing at each point of the flight. Change those rather than `tour.js`, and keep the last keys in line with the bench in `city-geo.js`.
 - **Never put `overflow-x: hidden` alone on `body`.** It breaks anchor links and sticky positioning. The stylesheet uses `clip`. Anything that slides in from the side needs its own section clipped too, or phones get a page that wobbles sideways.
-- **The Strava embed is pinned to one activity.** Swap `data-embed-id` in the template to feature another.
-- **The contact form uses Netlify Forms.** Form detection has to be on in the Netlify dashboard, or messages are dropped. Without JavaScript the form still posts and lands on `thanks.html`.
-- **Hosting.** Every push to `main` deploys to adityasidham.site on Netlify and to GitHub Pages. Netlify only builds `main`, so pushing another branch gives no preview. Pages is case-sensitive, so check filename casing before pushing.
+- **The contact form uses Netlify Forms.** Form detection has to be on in the Netlify dashboard, or messages are dropped. Without JavaScript the form still posts and lands on `/thanks`.
+- **Hosting.** Every push to `main` deploys to adityasidham.site on Netlify and to GitHub Pages. Netlify only builds `main`, so pushing another branch gives no preview. Pages ignores `_redirects` and `_headers`, and it is case-sensitive.
 
 </details>
 
@@ -313,6 +333,7 @@ After any CSS, JS or image change, bump `V` in `.build/parts.py` and rebuild, so
 
 - Everything on the site is drawn in code: the city in WebGL2, the bench and its models in SVG. Every photo of me and every product screenshot is real.
 - Pose tracking in the camera demo: [MediaPipe](https://ai.google.dev/edge/mediapipe), under the Apache 2.0 license, served from this site.
+- The SQL box: [sql.js](https://github.com/sql-js/sql.js), under the MIT license, served from this site.
 - Type: [Special Gothic Expanded One](https://fonts.google.com/specimen/Special+Gothic+Expanded+One) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), self-hosted.
 - Training data from my own [Strava](https://www.strava.com/athletes/186930143) log.
 
@@ -323,7 +344,7 @@ Tell me what you're building.
 <a href="mailto:sidham@usc.edu"><img src="https://img.shields.io/badge/Email-sidham%40usc.edu-1B47D6?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1C2046" alt="Email sidham@usc.edu"></a>
 <a href="https://www.linkedin.com/in/adityasidham/"><img src="https://img.shields.io/badge/LinkedIn-adityasidham-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1C2046" alt="LinkedIn"></a>
 <a href="https://github.com/adityasidham"><img src="https://img.shields.io/badge/GitHub-adityasidham-E9EAF5?style=for-the-badge&logo=github&logoColor=white&labelColor=1C2046" alt="GitHub"></a>
-<a href="assets/resume/Aditya_Sidham_Resume.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-E9EAF5?style=for-the-badge&labelColor=1C2046" alt="Résumé"></a>
+<a href="assets/resume/Aditya_Sidham_Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-E9EAF5?style=for-the-badge&labelColor=1C2046" alt="Resume"></a>
 
 <br>
 

@@ -44,3 +44,18 @@ export function alerts(reading, wifiUp) {
   const on = reading >= TRIP;
   return { buzzer: on, lcd: on, sms: on, wifi: on && wifiUp };
 }
+
+// The scheduling portal: two shifts clash only when they share time. Touching ends don't count, so back-to-back shifts pass.
+// `touching` is the mistake the case study shows: <= instead of <, which refuses every back-to-back pair.
+export function clash(a, b, touching = false) {
+  if (a.day !== b.day) return false;
+  return touching ? a.from <= b.to && b.from <= a.to : a.from < b.to && b.from < a.to;
+}
+export const hours = shifts => shifts.reduce((n, s) => n + (s.to - s.from), 0);
+// Can this shift be booked? `free` lists when the person is available, `booked` what they already have.
+export function book(shift, free, booked, touching = false) {
+  const other = booked.find(b => clash(shift, b, touching));
+  if (other) return { ok: false, why: 'overlap', other };
+  if (!free.some(f => f.day === shift.day && f.from <= shift.from && shift.to <= f.to)) return { ok: false, why: 'away' };
+  return { ok: true };
+}
