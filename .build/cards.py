@@ -39,8 +39,8 @@ def shoot(html, w, h, out, quality=88):
 NAME = '<div class="brand">%s<span>Aditya Sidham</span></div>' % brand.mark()
 
 
-def dusk(top, shade):
-    return '<img src="file://%s/assets/img/web/la-dusk.jpg" style="position:absolute;width:100%%;top:%s"><div style="position:absolute;inset:0;background:%s"></div>' % (ROOT, top, shade)
+def dusk(top, shade, still="la-dusk-lit"):
+    return '<img src="file://%s/assets/img/web/%s.jpg" style="position:absolute;width:100%%;top:%s"><div style="position:absolute;inset:0;background:%s"></div>' % (ROOT, still, top, shade)
 
 
 def say(title, line):
@@ -67,12 +67,12 @@ if __name__ == "__main__":
         back = '<div class="mat"></div>' if where == "mat" else '<div class="sheet"></div>'
         shoot('<div class="c %s">%s%s%s<div class="pic" style="width:%dpx">%s</div></div>' % (where if where == "peg" else "", back, NAME, say(title, line).replace("<h1>", '<h1 style="font-size:%dpx">' % (44 if len(title) > 14 else 60)), w, parts.art(drawing)), 1200, 630, "assets/img/og/og-%s.jpg" % f)
 
-    shoot('<div class="c">' + dusk("-330px", "linear-gradient(97deg,rgba(20,10,44,.86),rgba(20,10,44,.5) 45%,transparent 72%)") + '<div style="position:absolute;left:16px;top:66px;white-space:nowrap">' + NAME + '</div><div style="position:absolute;left:88px;top:200px"><h1 style="font-size:88px;line-height:1.1">I build things<br>you can try.</h1><p style="font-size:31px;margin-top:26px">AI engineer who ships full-stack apps</p></div></div>', 1600, 600, ".github/readme/banner.jpg")
+    shoot('<div class="c">' + dusk("-84px", "linear-gradient(97deg,rgba(20,10,44,.86),rgba(20,10,44,.5) 45%,transparent 72%)") + '<div style="position:absolute;left:16px;top:66px;white-space:nowrap">' + NAME + '</div><div style="position:absolute;left:88px;top:200px"><h1 style="font-size:88px;line-height:1.1">I build things<br>you can try.</h1><p style="font-size:31px;margin-top:26px">AI engineer who ships full-stack apps</p></div></div>', 1600, 600, ".github/readme/banner.jpg")
     if "--site" in sys.argv:
         sys.exit()
     # for the profile, not the site. LinkedIn's photo covers the lower left, so the words stay clear of it.
     words = '<div style="position:absolute;right:84px;top:%s;width:%s;text-align:left"><h1 style="font-size:46px">I build things you can try.</h1><p style="font-size:24px;margin-top:12px">AI engineer who ships full-stack apps</p><p style="font-size:22px;font-weight:600;margin-top:12px">adityasidham.site</p></div>'
-    shoot('<div class="c">' + dusk("-215px", "linear-gradient(rgba(20,10,44,.62),rgba(20,10,44,.2) 58%,transparent)") + '<div style="position:absolute;left:440px;top:44px;white-space:nowrap"><h1 style="font-size:50px">I build things you can try.</h1><p style="font-size:25px;margin-top:12px">AI engineer who ships full-stack apps. <b>adityasidham.site</b></p></div></div>', 1584, 396, "review/brand/linkedin-dusk-1584x396.png")
+    shoot('<div class="c">' + dusk("-215px", "linear-gradient(rgba(20,10,44,.62),rgba(20,10,44,.2) 58%,transparent)", "la-dusk") + '<div style="position:absolute;left:440px;top:44px;white-space:nowrap"><h1 style="font-size:50px">I build things you can try.</h1><p style="font-size:25px;margin-top:12px">AI engineer who ships full-stack apps. <b>adityasidham.site</b></p></div></div>', 1584, 396, "review/brand/linkedin-dusk-1584x396.png")
     models = "".join('<div style="position:absolute;left:%dpx;bottom:%dpx;width:%dpx">%s</div>' % (x, y, w, parts.art(n)) for n, x, y, w in [("terminal", 400, 130, 250), ("figure", 610, 150, 150), ("phone", 730, 60, 190)])
     shoot('<div class="c"><div class="mat"></div>' + models + words % ("112px", "560px") + "</div>", 1584, 396, "review/brand/linkedin-mat-1584x396.png")
     logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" width="852" height="408"><path fill="%s" fill-rule="evenodd" d="%s"/></svg>'

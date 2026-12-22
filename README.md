@@ -13,27 +13,27 @@
 
 ![Frameworks](https://img.shields.io/badge/frameworks-none-1B47D6?style=flat-square&labelColor=1C2046)
 ![Build step](https://img.shields.io/badge/build%20step%20to%20view-none-1B47D6?style=flat-square&labelColor=1C2046)
-![Code weight](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-88%20KB%20compressed-1B47D6?style=flat-square&labelColor=1C2046)
+![Code weight](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-126%20KB%20compressed-1B47D6?style=flat-square&labelColor=1C2046)
 ![3D model files](https://img.shields.io/badge/3D%20model%20files-0-1B47D6?style=flat-square&labelColor=1C2046)
 ![Video](https://img.shields.io/badge/video-none-1B47D6?style=flat-square&labelColor=1C2046)
 
-**[Live site](https://adityasidham.site)** &nbsp;|&nbsp; **[Selected work](#selected-work)** &nbsp;|&nbsp; **[How the tour works](#how-the-tour-works)** &nbsp;|&nbsp; **[Receipts](#receipts)** &nbsp;|&nbsp; **[Run it locally](#run-it-locally)**
+**[Live site](https://adityasidham.site)** &nbsp;|&nbsp; **[Selected work](#selected-work)** &nbsp;|&nbsp; **[How the light show works](#how-the-light-show-works)** &nbsp;|&nbsp; **[Receipts](#receipts)** &nbsp;|&nbsp; **[Run it locally](#run-it-locally)**
 
 </div>
 
 <br>
 
 <p align="center">
-  <a href="https://adityasidham.site"><img src=".github/readme/home.jpg" width="100%" alt="The homepage: dusk over Los Angeles, who I am, what I'm looking for, and buttons for my work and my resume"></a>
+  <a href="https://adityasidham.site"><img src=".github/readme/home.jpg" width="100%" alt="The homepage: sunset over Los Angeles with a ribbon of lights above downtown, who I am, what I'm looking for, and buttons for my work and my resume"></a>
   <br>
-  <sub>The first screen is a still picture, so it loads fast and never shifts. The flight over the city starts only if you press <b>Take the tour</b>.</sub>
+  <sub>The first screen starts as a still picture, so it shows up fast. The live city fades in over it, and scrolling flies you through the projects.</sub>
 </p>
 
 ## About
 
 I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finish an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a camera that counts a rep only when you finish it, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
 
-This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the tour. No framework, no build step to view it, nothing to install.
+This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the city and its light show. No framework, no build step to view it, nothing to install.
 
 <details>
 <summary><b>Table of contents</b></summary>
@@ -42,7 +42,7 @@ This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and 
 
 - [About](#about)
 - [Selected work](#selected-work)
-- [How the tour works](#how-the-tour-works)
+- [How the light show works](#how-the-light-show-works)
 - [Inside the site](#inside-the-site)
 - [Design system](#design-system)
 - [Receipts](#receipts)
@@ -120,31 +120,31 @@ Each card opens the full case study, where you can try the project. The first fo
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
-## How the tour works
+## How the light show works
 
-<img src=".github/readme/flight.jpg" alt="Six moments of the flight: dusk over LA from Griffith Park, downtown and the freeway, USC's campus, one lit window, the classroom through the glass, and the bench" width="100%">
+<img src=".github/readme/flight.jpg" alt="Six moments of the homepage: a ribbon of lights over Los Angeles, then the lights as a phone, a figure lifting dumbbells, a database, a week of shifts, and a stream down into USC's campus" width="100%">
 
-**Take the tour** opens a full-screen WebGL2 canvas and flies there in about six seconds. Los Angeles is generated in the browser from code: blocks of houses, the downtown towers, palm-lined boulevards, freeway traffic and USC's campus. A single camera moves through it, and the page never plays a video.
+The homepage is one shot over Los Angeles. About 9,000 lights lift off the streets, and as you scroll the sun goes down, the camera moves and the lights rebuild themselves into each project. At the end the camera drops through USC's campus and a classroom window, and lands on the bench.
 
 ```mermaid
 flowchart LR
-    A["city-geo.js<br/>LA built from numbers"] --> B["city.js<br/>WebGL2 buffers, built once"]
-    C["Take the tour<br/>pressed"] --> D["tour.js<br/>a six-second clock"]
-    D --> E["Camera keyframes<br/>no jerk, no overshoot"]
-    B --> F["One canvas"]
-    E --> F
-    F --> G["A lit window<br/>its leaves swing open"]
-    G --> H["The bench<br/>six working models"]
+    A["city-geo.js<br/>LA built from numbers,<br/>in a worker"] --> C["city.js<br/>WebGL2 renderer"]
+    B["lights.js<br/>every shape as<br/>a set of dots"] --> C
+    D["Your scroll<br/>and pointer"] --> E["show.js<br/>where you are,<br/>0 to 5"]
+    E --> C
+    C --> F["One canvas<br/>behind the words"]
+    F --> G["The bench<br/>six working models"]
 ```
 
-- **Built from numbers.** Every building, palm, streetlight and plane comes from `city-geo.js`, in meters, with the workbench at the origin so the end of the flight is exact. There are no model files or textures to download. The models on the bench inside the room are the page's own SVG drawings.
+- **Built from numbers.** Every building, palm, streetlight and plane comes from `city-geo.js`, in meters, with the workbench at the origin so the landing is exact. There are no model files, textures or video to download.
 - **Landmarks you can name.** The US Bank Tower with its lit crown, the Wilshire Grand's sail and spire, City Hall, Griffith Observatory, and USC's red brick halls with clay tile roofs and a lit bell tower.
-- **One camera move.** Eight keyframes set distance, pitch, field of view and swing. They're joined with monotone curves, so the camera never jerks or overshoots.
-- **Steady on slower GPUs.** The loop compares the median frame time with the screen's own refresh rate. When frames run long it draws the canvas smaller, down to 60%, and goes back to full size as soon as the camera stops.
-- **The readout follows the camera.** The corner shows coordinates moving from downtown (34.0522° N, 118.2437° W) to USC (34.0206° N, 118.2848° W), and a label pins itself to the top of the bell tower.
-- **It waits to be asked.** Nothing about the flight is downloaded or drawn until someone presses the button. The hero underneath is a still photo with a fixed size, so nothing on the page moves.
-- **Easy to leave.** It's a modal dialog, so the page behind it stays out of the tab order. **Skip to projects** has the focus from the start, and Escape closes it. Focus then goes to where you landed: the bench, the projects, or back to the button.
-- **Hidden when it can't run.** Without WebGL2 or with reduced motion there's no button, and nothing else on the page changes.
+- **Every light has a job.** Each project is an ordered set of dots, like a real drone show. The label gets scanned, the count goes up when the curl is finished, the database answers a question, and a double-booked shift moves to a free slot. The GPU works out where each light goes, so nothing in JavaScript runs per light.
+- **They react to you.** The lights part around your pointer and scatter when you click. Pointing at a project's name on the first screen calls up its shape.
+- **HDR, then a lens.** The scene is drawn in 16-bit color with up to 4x multisampling, then gets bloom and a final lens pass. One number takes it from sunset to night.
+- **One camera move.** Keyframes set distance, pitch, field of view and swing, with a separate set for upright screens. They're joined with monotone curves, so the camera never jerks or overshoots.
+- **Steady on slower GPUs.** The loop watches the frame time. When frames run long it draws a smaller canvas, and if that still isn't enough it draws only while you scroll.
+- **Still when you want it still.** A Pause button stops the motion and holds each project's finished picture. Nothing is drawn while the show is off screen or the tab is hidden.
+- **A finished page without it.** With reduced motion, Data Saver, no WebGL2 or no graphics card, the page shows a still picture and the projects as cards.
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -165,15 +165,15 @@ flowchart LR
   </tr>
 </table>
 
-<img src=".github/readme/phones.jpg" alt="Five phone screens: the hero, the project cards, the bench on shelves, the scheduling demo and the SafeSense circuit diagram" width="100%">
+<img src=".github/readme/phones.jpg" alt="Five phone screens: the hero, FitandFine drawn in lights, the bench on shelves, the scheduling demo and the SafeSense circuit diagram" width="100%">
 
-<p align="center"><sub>On phones the project cards come first, the bench stacks into shelves, and the case-study diagrams turn vertical.</sub></p>
+<p align="center"><sub>On phones the lights play above the words, the bench stacks into shelves, and the case-study diagrams turn vertical.</sub></p>
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
 ## Design system
 
-One idea runs the page: a workbench with small working models of the projects, so visitors try the work instead of scrolling past pictures of it. The colors come from the real SafeSense booth: a pale wall, MDF, green turf, a blue LCD, a red toy fire truck and amber LEDs. The bench is the one bold element, and everything around it stays plain.
+One idea runs the page: a workbench with small working models of the projects, so visitors try the work instead of scrolling past pictures of it. The colors come from the real SafeSense booth: a pale wall, MDF, green turf, a blue LCD, a red toy fire truck and amber LEDs. The light show and the bench are the bold parts, and everything around them stays plain.
 
 ![wall](https://img.shields.io/badge/wall-%23E9EAF5-E9EAF5?style=for-the-badge)
 ![ink](https://img.shields.io/badge/ink-%231C2046-1C2046?style=for-the-badge)
@@ -199,10 +199,10 @@ Measured, not estimated.
 
 | What | Result |
 |---|---|
-| Homepage HTML, CSS and JS | 88 KB compressed, total |
-| Whole first view | 229 KB on desktop and 186 KB on a phone, fonts and images included |
-| Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 1.7 s and 0.4 s, two runs each. |
-| Layout shift | 0 on both |
+| Homepage HTML, CSS and JS | 126 KB compressed, light show included |
+| Whole first view | 276 KB on desktop and 212 KB on a phone, with the light show, fonts and images |
+| Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.3 s, three runs each. The test machine has no graphics card, so these runs measured the still version. |
+| Layout shift | 0.001 or less in Lighthouse. Scrolling the whole light show: 0 on a phone, 0.0013 on desktop. |
 | 3D models, textures and video | None. The city is generated in the browser. |
 | Third-party requests | 0. The security policy blocks them. |
 | Accessibility | 0 axe-core violations on any page, light or dark |
@@ -250,8 +250,9 @@ Adi_Portfolio/
 ├── assets/
 │   ├── css/style.css          Tokens, bench, sections, case studies
 │   ├── js/city-geo.js         Los Angeles built from numbers
-│   ├── js/city.js             WebGL2 renderer and the camera path
-│   ├── js/tour.js             The tour: opens on request, captions, skipping, where focus lands
+│   ├── js/city.js             WebGL2 renderer, sky, bloom and the camera path
+│   ├── js/lights.js           The light show: every shape, and how each light moves
+│   ├── js/show.js             Ties the show to scrolling, the pointer, the keyboard and Pause
 │   ├── js/bench.js            The bench: each model is a link until this turns it into a button
 │   ├── js/iso.js              The isometric drawing kit, shared with the build
 │   ├── js/models.js           The parts that move
@@ -320,7 +321,8 @@ After any CSS, JS or image change, rebuild. Addresses carry a key made from the 
 
 <br>
 
-- **The camera path lives in `city.js`.** `KEYS` holds the distance, pitch, field of view and swing at each point of the flight. Change those rather than `tour.js`, and keep the last keys in line with the bench in `city-geo.js`.
+- **The camera path lives in `city.js`.** `WIDE` and `TALL` hold the five stops for wide and upright screens, and `FLY` holds the way down. Change those rather than `show.js`, and keep the last keys in line with the bench in `city-geo.js`.
+- **The still pictures are frames of the show.** If you change the opening view in `city.js` or `lights.js`, render `la-dusk` and its three variants in `assets/img/web/` again, or the fade from still to live will jump.
 - **Never put `overflow-x: hidden` alone on `body`.** It breaks anchor links and sticky positioning. The stylesheet uses `clip`. Anything that slides in from the side needs its own section clipped too, or phones get a page that wobbles sideways.
 - **The contact form uses Netlify Forms.** Form detection has to be on in the Netlify dashboard, or messages are dropped. Without JavaScript the form still posts and lands on `/thanks`.
 - **Hosting.** Every push to `main` deploys to adityasidham.site on Netlify and to GitHub Pages. Netlify only builds `main`, so pushing another branch gives no preview. Pages ignores `_redirects` and `_headers`, and it is case-sensitive.
