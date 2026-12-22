@@ -116,7 +116,7 @@ a { color: var(--lcd); text-underline-offset: .18em; text-decoration-thickness: 
 .live .picks { display: block; margin: 0; } .live .pick { display: flow-root; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .live .pick::after { content: ""; display: block; height: 38vh; height: 38svh; }
 .live .pick-in { position: sticky; top: var(--pin, 0px); display: flex; flex-direction: column; justify-content: center; width: min(100%, max(46vw, 20rem), 33rem); min-height: 100vh; min-height: 100svh; padding-block: 84px 96px; }
-.live :is(.hero .wrap, .pick-in) { opacity: var(--seen, 1); will-change: opacity; }
+.live :is(.hero .wrap, .pick-in) { opacity: var(--seen, 1); } .lit :is(.hero .wrap, .pick-in) { will-change: opacity; } /* only while the show runs: earlier, it would count as a layout shift if the show can't start */
 .live .pick .art { display: none; } .live .pick h3 { font-size: clamp(2rem, 4.2vw, 4.25rem); line-height: 1.02; letter-spacing: -.02em; }
 .live .pick-why { margin-top: 16px; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; } .live .pick .facts { margin: 22px 0; font-size: 1rem; }
 .live .pick-n { margin-top: 0; padding-top: 0; border: 0; order: 0; } .live .pick-n b { font-size: clamp(1.75rem, 2.9vw, 2.875rem); }

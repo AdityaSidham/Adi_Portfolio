@@ -119,10 +119,11 @@ function week(small) { // the portal: a week of shifts fills in, and a double bo
 /* ---------- pack every shape to the same number of lights ---------- */
 export async function makeLights({ small }) {
   try { await Promise.all([document.fonts.load(`40px ${DISPLAY}`), document.fonts.load(`700 20px ${BODY}`)]); } catch {}
-  const shapes = [null, words(small), phone(small), figure(small), data(small), week(small), null], N = Math.max(...shapes.map(s => (s ? s.p.length : 0)));
+  const rest = () => new Promise(r => setTimeout(r)), shapes = [null]; for (const draw of [words, phone, figure, data, week]) { shapes.push(draw(small)); await rest(); } shapes.push(null); // a breath between shapes, so the page stays quick to the touch
+  const N = Math.max(...shapes.map(s => (s ? s.p.length : 0)));
   const buf = new ArrayBuffer(N * shapes.length * STRIDE), f = new Float32Array(buf), b = new Uint8Array(buf), rnd = new Float32Array(N * 4); let q = 9; const R = () => (q = q * 16807 % 2147483647) / 2147483647;
   for (let i = 0; i < N * 4; i++) rnd[i] = R();
-  const info = shapes.map((s, k) => {
+  const info = []; for (const [k, s] of shapes.entries()) {
     let p, size = [1, 1];
     if (s) { p = s.p; const xs = p.map(v => v[0]), ys = p.map(v => v[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); for (const v of p) { v[0] -= (x0 + x1) / 2; v[1] -= (y0 + y1) / 2; } size = [x1 - x0, y1 - y0]; s.mid = [(x0 + x1) / 2, (y0 + y1) / 2]; }
     else if (k === 0) { const c = [hex('#FF9A3C'), hex('#FFD9A0'), hex('#FFB05A')]; p = Array.from({ length: N }, () => { const a = Math.round((R() - .42) * 13) * 112, v = -300 + R() * 2300, x = R() < .62; return [x ? a + (R() - .5) * 10 : (R() - .42) * 1450, x ? v : Math.round(v / 176) * 176 + 14 + (R() - .5) * 8, 2 + R() * 8, 0, ...c[R() * 3 | 0], 50 + R() * 90]; }); } // the streets they lift off from
@@ -130,8 +131,8 @@ export async function makeLights({ small }) {
     if (s) p.sort((a, b) => (a[1] + a[0] * .35) - (b[1] + b[0] * .35)); else if (k === 0) p.sort((a, b) => b[1] - a[1]);
     // a shape with fewer dots than there are lights: the extra ones wait dark on top of the others
     const step = p.length / N; for (let i = 0; i < N; i++) { const v = p[Math.floor(i * step)], first = i === 0 || Math.floor(i * step) !== Math.floor((i - 1) * step), o = (k * N + i) * 5; f[o] = v[0]; f[o + 1] = v[1]; f[o + 2] = v[2]; f[o + 3] = v[3]; b.set([v[4], v[5], v[6], first ? v[7] : 0], o * 4 + 16); }
-    return { kind: s ? s.kind : k === 0 ? KINDS.streets : KINDS.window, dot: s ? s.dot : 0, size, mid: s?.mid || [0, 0], used: Math.min(p.length, N) };
-  });
+    info.push({ kind: s ? s.kind : k === 0 ? KINDS.streets : KINDS.window, dot: s ? s.dot : 0, size, mid: s?.mid || [0, 0], used: Math.min(p.length, N) }); await rest();
+  }
   return { N, buf, rnd, info, stride: STRIDE };
 }
 
