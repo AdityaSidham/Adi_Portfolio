@@ -202,7 +202,7 @@ Measured, not estimated.
 | Homepage HTML, CSS and JS | 126 KB compressed, light show included |
 | Whole first view | 276 KB on desktop and 212 KB on a phone, with the light show, fonts and images |
 | Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.3 s, three runs each. The test machine has no graphics card, so these runs measured the still version. |
-| Layout shift | 0 while a page loads, even with the fonts 2.6 s late, on all ten pages from 320 to 1440 px wide. 0 over the whole light show, on a phone and on desktop. 0.0012 or less over the whole homepage while the demos play, and no demo changes the height of the page by itself. Lighthouse reports 0.0007 for the homepage on a phone, because its test machine can't run the light show and the page changes to the still version. |
+| Layout shift | 0 while a page loads, even with the fonts 2.6 s late, on all ten pages from 320 to 1440 px wide. 0 over the whole light show, on a phone and on desktop. 0.0031 or less over the whole homepage while the demos play, even at a slow 150 px a second, and no demo changes the height of the page by itself. Lighthouse reports 0.0007 for the homepage on a phone, because its test machine can't run the light show and the page changes to the still version. |
 | 3D models, textures and video | None. The city is generated in the browser. |
 | Third-party requests | 0 when a page loads. The FitForm demo comes from my own GitHub Pages once you press play, and the security policy blocks everything else. |
 | Accessibility | 0 axe-core violations on any page, light or dark |

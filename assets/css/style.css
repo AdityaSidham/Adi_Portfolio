@@ -266,7 +266,7 @@ html:not(.js) .track { display: none; } html:not(.js) .training { padding-bottom
 .ground { position: absolute; inset: auto 0 0; height: 62px; overflow: clip; background: #171029; }
 .road { position: absolute; left: 0; top: 38px; width: calc(100% + 120px); height: 4px; background: repeating-linear-gradient(90deg, #FFB31F 0 58px, transparent 58px 120px); will-change: transform; }
 .man { position: absolute; left: max(var(--pad), calc(50% - 560px)); bottom: 34px; height: min(84%, 270px); --ply-t: #E8CFA6; --ply-f: #D6B582; --ply-s: #B59262; --wood-mid: #DCBE8E; --pose: #FF8FF1; } .run-shadow { fill: rgba(0, 0, 0, .45); }
-.run-km { position: absolute; right: max(var(--pad), calc(50% - 620px)); bottom: 84px; font: 400 1.375rem/1 var(--display); text-shadow: 0 0 18px #1B1238; } .run-km b { font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 400; font-variant-numeric: tabular-nums; }
+.run-km { position: absolute; right: max(var(--pad), calc(50% - 620px)); bottom: 84px; font: 400 1.375rem/1 var(--display); text-shadow: 0 0 18px #1B1238; } .run-km b { display: inline-block; min-width: 3em; text-align: right; font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 400; font-variant-numeric: tabular-nums; } /* 3em holds the widest number, 10.0, so the counter stays put while its digits change width */
 .run-bar { position: absolute; inset: auto 0 0; height: 5px; background: rgba(255, 255, 255, .16); } .run-bar i { display: block; height: 100%; background: #FFB31F; transform: scaleX(0); transform-origin: left; }
 
 /* experience, about, contact */

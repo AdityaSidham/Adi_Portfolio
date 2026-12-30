@@ -47,6 +47,7 @@ test('a demo can change its words without moving the page', () => {
   }
   assert.deepEqual([...seen].sort(), ['again', 'match']);
   assert.match(css, /\[data-wide\]::after \{[^}]*attr\(data-wide\)/); assert.doesNotMatch(css, /\.say[^{}]*\{[^}]*min-height: 0/); // the room is really kept, on phones too
+  const km = /\.run-km b \{([^}]*)\}/.exec(css)[1]; assert.ok(/display: inline-block/.test(km) && /min-width: ([\d.]+)em/.exec(km)?.[1] >= 2.98, 'the km counter keeps room for its widest number: 10.0 is 2.97em wide');
 });
 test('the text waits for its fonts, and never changes after it shows', async () => {
   const css = read('assets/css/style.css'), families = [...css.matchAll(/@font-face \{ font-family: "([^"]+)"/g)].map(m => m[1]).sort(), plain = /\.plain \{([^}]*)\}/.exec(css)?.[1] ?? '';
