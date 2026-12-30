@@ -377,6 +377,7 @@ if (flow) {
   const goal = () => { const y = innerHeight * .7 - flow.getBoundingClientRect().top; if (still.matches) return total; let lo = 0, hi = road.length; while (lo < hi) { const m = (lo + hi) >> 1; if (road[m][1] < y) lo = m + 1; else hi = m; } return lo >= road.length ? total : lo * 8; };
   const tick = t => { const to = goal(), dt = last ? Math.min(50, t - last) : 16; last = t; now += (to - now) * (still.matches ? 1 : 1 - Math.exp(-dt / 130)); if (Math.abs(to - now) < .6) { now = to; raf = last = 0; } else raf = requestAnimationFrame(tick); paint(); };
   const wake = () => { raf ||= requestAnimationFrame(tick); };
+  all.forEach(s => s.classList.toggle('is-here', s.getBoundingClientRect().top < innerHeight)); // cards slide in as the light gets to them, but one that's already on screen stays
   flow.classList.add('is-wired'); new ResizeObserver(build).observe(flow);
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { addEventListener('scroll', wake, { passive: true }); } else removeEventListener('scroll', wake); wake(); }, { rootMargin: '200px' }).observe(flow);
 }

@@ -23,12 +23,12 @@ def page(title, desc, body, file="", og="", robots=False, root="", demos=False, 
         '<meta property="og:title" content="%s | Aditya Sidham">' % title, '<meta property="og:description" content="%s">' % desc,
         '<meta property="og:url" content="%s%s">' % (parts.SITE, file), '<meta property="og:image" content="%sassets/img/og/og-%s.jpg">' % (parts.SITE, og),
         '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
-    scripts = ['<script type="module" src="%sassets/js/main.js?v=%s"></script>' % (root, parts.V)]
+    scripts = ['<script type="module" async src="%sassets/js/main.js?v=%s"></script>' % (root, parts.V)]
     if data:
         meta.append('<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     if demos:
         meta += [parts.imports(MODULES), '<link rel="modulepreload" href="/assets/js/iso.js?v=%s">' % parts.V, '<link rel="modulepreload" href="/assets/js/models.js?v=%s">' % parts.V]
-        scripts.append('<script type="module" src="assets/js/demos.js?v=%s"></script>' % parts.V)
+        scripts.append('<script type="module" async src="assets/js/demos.js?v=%s"></script>' % parts.V)
     out = """<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -25,6 +25,11 @@ def read(name):
     return re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), t)
 
 
+def inline(name):
+    """A small script that goes into the page itself, without its comments and line breaks."""
+    return "".join(re.sub(r"(^|\s)// .*", "", line).strip() for line in (HERE / name).read_text(encoding="utf-8").splitlines())
+
+
 def art(name):
     return (OUT / (name + ".svg")).read_text(encoding="utf-8")
 
@@ -47,20 +52,19 @@ def inline_hashes(html):
 
 
 def head(home=True, root=""):
-    """Icons, the light or dark setting before first paint, fonts and the stylesheet. home: the header starts clear, over the dusk photo.
+    """Icons, the light or dark setting before first paint, fonts and the stylesheet. home: the header starts clear, over the dusk photo, unless the reader starts further down (opening.js).
     root: "/" on pages that can be served from any path, like the 404.
-    The last script holds the text back until both fonts are there, a second at most. If one is late or missing, the page keeps the system's fonts, so nothing moves later."""
+    The last script, wait.js, holds the text back until it can show in its final form and in the right place."""
     s = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#E9EAF5">
-  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js'HOME);LIVEif(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
+  <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js');HOMEif(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
   <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%s">
-  <script>(function(c,f){if(!f||!f.load)return;var t=setTimeout(function(){c.add('plain');c.remove('wait')},1000);c.add('wait');Promise.all(['1em "Special Gothic Expanded One"','1em "Instrument Sans"'].map(function(x){return f.load(x)})).catch(function(){c.add('plain')}).then(function(){clearTimeout(t);c.remove('wait')})})(document.documentElement.classList,document.fonts)</script>""" % V
-    # live: this browser can probably fly the city, so the project scenes get their full height before anything is painted
-    s = s.replace("HOME", ",'over'" if home else "").replace("LIVE", "if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection||{}).saveData)d.classList.add('live');" if home else "")
+  <script>%s</script>""" % (V, inline("wait.js"))
+    s = s.replace("HOME", inline("opening.js") if home else "")
     return s.replace('href="assets/', 'href="%sassets/' % root)
 
 
@@ -85,7 +89,7 @@ def header(home="", work=False):
 </div></header>""" % (home or "#main", mark(live="h"), links)
 
 
-FOOTER = """<footer class="foot"><div class="wrap">""" + mark() + """<p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>"""
+FOOTER = """<footer class="foot" id="end"><div class="wrap">""" + mark() + """<p>© 2026 Aditya Sidham. Designed and built in Los Angeles. The models are drawings; the photos and screenshots are real.</p></div></footer>"""
 
 # name: page, label on the bench, placard, link text
 MODELS = [

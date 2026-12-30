@@ -202,7 +202,7 @@
           <fieldset class="topics"><legend>What's it about?</legend><label><input type="radio" name="topic" value="A role" checked><span>A role</span></label><label><input type="radio" name="topic" value="A project"><span>A project</span></label><label><input type="radio" name="topic" value="Something else"><span>Something else</span></label></fieldset>
           <div class="field half"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
           <div class="field half"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
-          <div class="field"><label for="f-message">Your message</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
+          <div class="field"><label for="f-message"><span class="js-only">What is the role?</span><noscript>Your message</noscript></label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
           <button class="btn" type="submit">{{icon:send}}<span>Send message</span></button>
           <p class="status" role="status"></p>
         </form>
@@ -211,8 +211,8 @@
   </section>
 </main>
 {{FOOTER}}
-<script type="module" src="assets/js/main.js?v={{V}}"></script>
-<script type="module" src="assets/js/show.js?v={{V}}"></script>
-<script type="module" src="assets/js/demos.js?v={{V}}"></script>
+<script type="module" async src="assets/js/main.js?v={{V}}"></script>
+<script type="module" async src="assets/js/show.js?v={{V}}"></script>
+<script type="module" async src="assets/js/demos.js?v={{V}}"></script>
 </body>
 </html>

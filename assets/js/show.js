@@ -11,11 +11,16 @@ const LAST = scenes.length + 1; // stop 0 is the opening, then one per project, 
 let landed = false;
 if (bench) { const watch = new IntersectionObserver(e => { if (e[0].isIntersecting && (landed || !root.classList.contains('live'))) { watch.disconnect(); showOff(); } }, { threshold: [.3, .6] }); watch.observe(bench); }
 
-// No show on this device: back to the still picture and the cards. That makes the page thousands of pixels shorter, so whatever somebody is already reading stays where it is on their screen.
-const quit = () => {
-  const y = h => h.getBoundingClientRect().top, read = scrollY > 0 && $$('main :is(h1, h2, h3)').filter(h => h.offsetParent && y(h) < innerHeight * .6).pop(), was = read && y(read);
-  root.classList.remove('live', 'lit');
-  if (read) scrollBy(0, y(read) - was);
+// f changes the page, and whatever somebody is already reading stays where it is on their screen
+const keep = f => { const y = h => h.getBoundingClientRect().top, read = scrollY > 0 && $$('main :is(h1, h2, h3)').filter(h => h.offsetParent && y(h) < innerHeight * .6).pop(), was = read && y(read); f(); for (let i = 0; read && i < 9 && Math.abs(y(read) - was) > .5; i++) scrollBy(0, y(read) - was); }; // once is enough, except for words that stand still while the page scrolls
+
+// No show on this device: back to the still picture and the cards, which makes the page thousands of pixels shorter.
+// never: this device can't run it at all, so the other pages of this visit don't try again (.build/opening.js reads it).
+const quit = never => {
+  if (never) try { sessionStorage.still = 1; } catch { /* storage is off, so the next page asks again */ }
+  const at = scrollY, to = at > 0 ? document.getElementById(location.hash.slice(1)) : null; to?.scrollIntoView(); const there = to && Math.abs(scrollY - at) < 2; if (to && !there) scrollTo(0, at); // still exactly where a link led?
+  keep(() => root.classList.remove('live', 'lit')); if (there) to.scrollIntoView();
+  if (opening) root.classList.toggle('over', opening.getBoundingClientRect().bottom > 92); // the header is see-through over the opening only. main.js takes over from here
 };
 /* ---------- where each stop is on the page, and how far along the visitor is ---------- */
 let stops = [], running = false;
@@ -34,8 +39,8 @@ async function start() {
   const canvas = document.createElement('canvas'), small = innerWidth < 700; canvas.setAttribute('aria-hidden', 'true');
   // Asked for early, because the answer decides the layout: without a real GPU the page goes back to the still picture and cards
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }), info = gl?.getExtension('WEBGL_debug_renderer_info');
-  if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { gl?.getExtension('WEBGL_lose_context')?.loseContext(); return quit(); } // no graphics card: the processor would have to draw it all
-  lay(); shell(along());
+  if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { gl?.getExtension('WEBGL_lose_context')?.loseContext(); return quit(true); } // no graphics card: the processor would have to draw it all
+  keep(lay); shell(along());
   addEventListener('scroll', () => { if (!running) shell(along()); }, { passive: true }); addEventListener('resize', () => { lay(); if (!running) shell(along()); });
   if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
   await new Promise(r => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 900 }) : setTimeout(r, 200)));
@@ -44,7 +49,7 @@ async function start() {
   const [{ createCity, STATION }, { makeLights }] = await Promise.all([at('./city.js'), at('./lights.js')]);
   place.append(canvas);
   const city = await createCity(canvas, { ...form, bench, geo: build(form), lights: makeLights(form) });
-  if (!city) { canvas.remove(); return quit(); }
+  if (!city) { canvas.remove(); return quit(true); }
 
   /* ---------- the picture's size, and slower GPUs ---------- */
   let scale = 1, tired = false; const slow = [];
@@ -103,7 +108,7 @@ async function start() {
     if (visible && !document.hidden && !(landed && goal >= LAST && cur >= LAST) && (live || moving || dirty-- > 0)) raf = requestAnimationFrame(frame); else { running = false; last = 0; }
   }
   const wake = (n = 2) => { dirty = Math.max(dirty, n); if (!raf && !gone && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } };
-  let visible = true; new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(place);
+  let visible = true; new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else { cur = along(); shell(cur); } }).observe(place); // off the screen, the camera is simply where it belongs, and so is the header
   addEventListener('scroll', () => wake(), { passive: true }); document.addEventListener('visibilitychange', () => { last = 0; wake(); });
   let late = 0; addEventListener('resize', () => { clearTimeout(late); late = setTimeout(() => { measure(); wake(); }, 120); }); document.fonts?.ready.then(() => { lay(); });
   new ResizeObserver(() => { lay(); wake(); }).observe(show);
@@ -132,4 +137,5 @@ function shell(cur, goal = cur) {
   desk.classList.toggle('is-landed', down); if (down && !landed) { landed = true; showOff(); }
 }
 
-if (root.classList.contains('live') && show && bench) start().catch(e => { console.warn(e); quit(); }); else quit();
+const begin = () => { if (root.classList.contains('live') && show && bench) start().catch(e => { console.warn(e); quit(); }); else quit(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin, { once: true }); else begin(); // by then .build/wait.js has the page in its place

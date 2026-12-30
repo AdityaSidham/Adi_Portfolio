@@ -201,18 +201,19 @@ Measured, not estimated.
 |---|---|
 | Homepage HTML, CSS and JS | 126 KB compressed, light show included |
 | Whole first view | 276 KB on desktop and 212 KB on a phone, with the light show, fonts and images |
-| Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.3 s, three runs each. The test machine has no graphics card, so these runs measured the still version. |
+| Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.4 s over several runs. The test machine has no graphics card, so these runs measured the still version. |
 | Layout shift | 0 while a page loads, even with the fonts 2.6 s late, on all ten pages from 320 to 1440 px wide. 0 over the whole light show, on a phone and on desktop. 0.0031 or less over the whole homepage while the demos play, even at a slow 150 px a second, and no demo changes the height of the page by itself. Lighthouse reports 0.0007 for the homepage on a phone, because its test machine can't run the light show and the page changes to the still version. |
+| Links, reloads and going back | The right part of the page is the first one you see: after a link to a section, a reload or going back, with quick or late files. Checked in Chromium, Firefox and WebKit, the engine Safari uses. The one exception is a first link to the projects on a device that can't run the light show, where the page changes to the still version. |
 | 3D models, textures and video | None. The city is generated in the browser. |
 | Third-party requests | 0 when a page loads. The FitForm demo comes from my own GitHub Pages once you press play, and the security policy blocks everything else. |
 | Accessibility | 0 axe-core violations on any page, light or dark |
 | FitForm demo | The real app, about 7 MB, and only after you press play. It stops by itself when you scroll away. |
-| Tests | 21: the rules behind the demos, what the built pages and this README say about FitForm, that nothing moves while a page loads, and room for every word a demo button can say, all passing |
+| Tests | 29: the rules behind the demos, what the built pages and this README say about FitForm, that nothing moves while a page loads and every page opens in the right place, and room for every word a demo button can say, all passing |
 | Rep rule simulation | [`.build/bench/reps.mjs`](.build/bench/reps.mjs): 2,000 simulated curls and half curls. Simulated angles, not video. |
 | Console errors | 0 on every page at desktop and phone sizes |
 | Frameworks | None |
 
-The lab numbers come from Lighthouse 13 and headless Chromium in December 2026, on a local server that adds the same headers and compression as the live one.
+The lab numbers come from Lighthouse 13 and headless Chromium in December 2026, on a local server that adds the same headers and compression as the live one. The loading checks also ran in WebKitGTK 2.52 and Firefox 162.
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -267,6 +268,8 @@ Adi_Portfolio/
 ├── .build/
 │   ├── index_template.html    Homepage source
 │   ├── parts.py               Shared head, header, footer, demos and the cache key
+│   ├── wait.js                In every page's head: holds the text until its fonts and its place are there
+│   ├── opening.js             In the homepage's head: how the opening starts, before other scripts run
 │   ├── brand.py               The AS monogram and the icon set
 │   ├── bench.mjs              Draws the bench and its models to SVG
 │   ├── backdrops.mjs          The cutting mat's rulers, the pegboard tools and the hills
@@ -277,7 +280,7 @@ Adi_Portfolio/
 │   ├── bench/                 The rep counter simulation and its results
 │   ├── serve.py               Local server that acts like Netlify
 │   ├── cards.py               Social cards, favicons and banners
-│   └── tests/                 Tests for rules.js, for what the built pages say, and that nothing moves
+│   └── tests/                 Tests for rules.js, for what the built pages say, and for how they load
 └── .github/readme/            Images for this README
 ```
 
@@ -321,7 +324,9 @@ After any CSS, JS or image change, rebuild. Addresses carry a key made from the 
 
 - **The camera path lives in `city.js`.** `WIDE` and `TALL` hold the five stops for wide and upright screens, and `FLY` holds the way down. Change those rather than `show.js`, and keep the last keys in line with the bench in `city-geo.js`.
 - **The still pictures are frames of the show.** If you change the opening view in `city.js` or `lights.js`, render `la-dusk` and its three variants in `assets/img/web/` again, or the fade from still to live will jump.
-- **The text waits for its fonts.** A script in the page head holds it back for a second at most. If a font is late or missing, that page keeps the system's fonts, so nothing moves while somebody reads. A new font needs its name in `head()` in `.build/parts.py` too, and a test tells you if you forget.
+- **The text waits for its fonts.** `.build/wait.js` holds it back for a second at most. If a font is late or missing, that page keeps the system's fonts, so nothing moves while somebody reads. A new font needs its name in there too, and a test tells you if you forget.
+- **The text also waits for its place.** After a link to a section, a reload or going back, nothing shows before the page is complete, so nobody sees the top first. The footer's `id="end"` marks that point, so keep it last. The page notes its place in the tab's storage when somebody leaves, because some browsers find it again only once everything has loaded.
+- **The light show starts last.** Its scripts are `async`, and `show.js` begins once the page is complete and in its place. If a device can't run it, the show gives up once per visit and the reader stays where they were.
 - **Never put `overflow-x: hidden` alone on `body`.** It breaks anchor links and sticky positioning. The stylesheet uses `clip`. Anything that slides in from the side needs its own section clipped too, or phones get a page that wobbles sideways.
 - **The contact form uses Netlify Forms.** Form detection has to be on in the Netlify dashboard, or messages are dropped. Without JavaScript the form still posts and lands on `/thanks`.
 - **Hosting.** Every push to `main` deploys to adityasidham.site on Netlify and to GitHub Pages. Netlify only builds `main`, so pushing another branch gives no preview. Pages ignores `_redirects` and `_headers`, and it is case-sensitive.
