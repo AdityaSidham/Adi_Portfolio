@@ -111,7 +111,8 @@ def radios(name, legend, options, checked=0):
         '<label><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, v, " checked" if i == checked else "", t) for i, (v, t) in enumerate(options)))
 
 
-AGAIN = '<button class="again" type="button" data-do="again">%s%s<span>Play the demo</span></button>' % (icon("play"), icon("pause"))
+# data-wide: the longest words a button will ever say. The style sheet keeps room for them, so the page stays still when the words change.
+AGAIN = '<button class="again" type="button" data-do="again" data-wide="Play the demo">%s%s<span>Play the demo</span></button>' % (icon("play"), icon("pause"))
 PHONE, PHONE_TABS = phone.phone(radios), phone.tabs() + AGAIN
 
 # What a recruiter needs first, in the order they should read it: drawing, page, name, problem, role, status, result, what it measures.
@@ -220,7 +221,7 @@ def shifts():
 
 
 CONTROLS = {
-    "house": """<div class="controls"><div class="row"><button class="btn small" type="button" data-do="match">Light a match</button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label>""" + AGAIN + """</div>
+    "house": """<div class="controls"><div class="row"><button class="btn small" type="button" data-do="match" data-wide="Light a match"><span>Light a match</span></button><label class="check"><input type="checkbox" name="wifi"> Wi-Fi is down</label>""" + AGAIN + """</div>
             <p class="say" role="status">All clear.</p><p class="note">Simulation with made-up sensor values.</p></div>""",
     "hand": '<div class="controls">%s</div>' % radios("fingers", "Raised fingers", [(str(i), str(i)) for i in range(6)], 2) .replace("</fieldset>", "</fieldset>" + AGAIN),
     "arm": """<div class="controls two"><label class="slide">Tilt forward <input type="range" name="pitch" min="-45" max="45" value="0"></label><label class="slide">Tilt sideways <input type="range" name="roll" min="-45" max="45" value="0"></label><button class="btn small quiet" type="button" data-do="grip">Close grip</button>""" + AGAIN + """

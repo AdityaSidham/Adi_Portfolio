@@ -252,7 +252,7 @@ each('house', (el, $) => {
   const tell = a => { say.textContent = a.wifi ? 'Buzzer on. Text sent. Wi-Fi alert sent.' : 'Buzzer on. Text sent. No Wi-Fi alert, but the text got through.'; };
   const strike = () => {
     lit = !lit; cancelAnimationFrame(raf);
-    btn.textContent = lit ? 'Put it out' : 'Light a match';
+    btn.firstElementChild.textContent = lit ? 'Put it out' : 'Light a match';
     if (!lit) { paint(0); say.textContent = 'All clear.'; return; }
     say.textContent = `Smoke is rising. The alarm trips at ${TRIP}.`;
     let t0 = 0;
@@ -329,7 +329,7 @@ each('arm', (el, $) => {
     const to = (ms, p, r) => { const p0 = +pitch.value, r0 = +roll.value; return tween(ms, x => { const e = ease(x); pitch.value = p0 + (p - p0) * e; roll.value = r0 + (r - r0) * e; go(); }, ok); };
     await wait(700, ok); await to(900, 10, -30); await to(650, 45, -30); if (!ok()) return; hold(true); await wait(450, ok);
     await to(650, 4, -30); await to(1100, 4, 30); await to(650, 45, 30); if (!ok()) return; hold(false); await wait(500, ok);
-    await to(900, 0, 0); if (ok()) tell('Your turn. Tilt forward to lower the claw onto the box.');
+    await to(900, 0, 0); if (ok()) tell('Your turn. Tilt forward to lower the claw.');
   }, .6, el, () => { const at = [...clawAt({ roll: -30, pitch: 45 }).slice(0, 2), REST]; Object.assign(box, { at, held: false, off: [0, 0, 0], v: 0, fell: 0 }); want.grip = 0; grip.textContent = 'Close grip'; pitch.value = roll.value = 0; go(); });
 });
 

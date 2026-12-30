@@ -202,12 +202,12 @@ Measured, not estimated.
 | Homepage HTML, CSS and JS | 126 KB compressed, light show included |
 | Whole first view | 276 KB on desktop and 212 KB on a phone, with the light show, fonts and images |
 | Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.3 s, three runs each. The test machine has no graphics card, so these runs measured the still version. |
-| Layout shift | 0.001 or less in Lighthouse. Scrolling the whole light show: 0 on a phone, 0.0013 on desktop. |
+| Layout shift | 0.001 or less in Lighthouse. Scrolling the whole light show: 0 on a phone, 0.0013 on desktop. Scrolling the whole homepage while the demos play: 0.0008 or less on a phone, 0.0022 or less on desktop. No demo changes the height of the page by itself, from 320 to 1440 px wide. |
 | 3D models, textures and video | None. The city is generated in the browser. |
 | Third-party requests | 0 when a page loads. The FitForm demo comes from my own GitHub Pages once you press play, and the security policy blocks everything else. |
 | Accessibility | 0 axe-core violations on any page, light or dark |
 | FitForm demo | The real app, about 7 MB, and only after you press play. It stops by itself when you scroll away. |
-| Tests | 17: the rules behind the demos, and what the built pages and this README say about FitForm, all passing |
+| Tests | 18: the rules behind the demos, what the built pages and this README say about FitForm, and room for every word a demo button can say, all passing |
 | Rep rule simulation | [`.build/bench/reps.mjs`](.build/bench/reps.mjs): 2,000 simulated curls and half curls. Simulated angles, not video. |
 | Console errors | 0 on every page at desktop and phone sizes |
 | Frameworks | None |

@@ -1,7 +1,7 @@
-// What the built pages say about FitForm, and that they agree with the security policy. Build first, then: node --test .build/tests/*.mjs
+// What the built pages say about FitForm, that they agree with the security policy, and that a demo can't move the page. Build first, then: node --test .build/tests/*.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const file = name => new URL(`../../${name}`, import.meta.url), read = name => readFileSync(file(name), 'utf8');
 const APP = 'https://adityasidham.github.io/FitformAPP/', { origin } = new URL(APP), home = read('index.html'), page = read('fitform.html');
@@ -37,4 +37,14 @@ test('the old camera demo and its model are gone', () => {
 test('every photo is as big as its page says', () => {
   const size = name => { const b = readFileSync(file(name)); for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; };
   for (const html of [home, page]) for (const [, src, w, h] of html.matchAll(/<img [^>]*?src="(assets\/img\/case\/[^"?]+\.jpg)[^>]*? width="(\d+)" height="(\d+)"/g)) assert.deepEqual(size(src), [+w, +h], src);
+});
+test('a demo can change its words without moving the page', () => {
+  const js = read('assets/js/demos.js'), css = read('assets/css/style.css'), quoted = re => js.match(re).flatMap(s => [...s.matchAll(/'([^']+)'/g)].map(m => m[1])), seen = new Set();
+  const says = { again: quoted(/\bword\([^)]*\)/g), match: quoted(/\blit \? .*?;/g) };
+  for (const name of readdirSync(file('.')).filter(n => n.endsWith('.html'))) for (const [, tag, kind, inside] of read(name).matchAll(/(<button\b[^>]*data-do="(again|match)"[^>]*>)([\s\S]*?)<\/button>/g)) {
+    const room = /data-wide="([^"]+)"/.exec(tag)?.[1] ?? ''; seen.add(kind);
+    for (const label of [words(inside).trim(), ...says[kind]]) assert.ok(room.length >= label.length, `${name}: the ${kind} button keeps room for "${room}", not for "${label}"`);
+  }
+  assert.deepEqual([...seen].sort(), ['again', 'match']);
+  assert.match(css, /\[data-wide\]::after \{[^}]*attr\(data-wide\)/); assert.doesNotMatch(css, /\.say[^{}]*\{[^}]*min-height: 0/); // the room is really kept, on phones too
 });
