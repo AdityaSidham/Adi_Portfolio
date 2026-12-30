@@ -1,10 +1,10 @@
-// What the built pages say about FitForm, that they agree with the security policy, and that a demo can't move the page. Build first, then: node --test .build/tests/*.mjs
+// What the built pages say about FitForm, that they agree with the security policy, and that nothing moves by itself, not while a page loads and not while a demo plays. Build first, then: node --test .build/tests/*.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const file = name => new URL(`../../${name}`, import.meta.url), read = name => readFileSync(file(name), 'utf8');
-const APP = 'https://adityasidham.github.io/FitformAPP/', { origin } = new URL(APP), home = read('index.html'), page = read('fitform.html');
+const APP = 'https://adityasidham.github.io/FitformAPP/', { origin } = new URL(APP), home = read('index.html'), page = read('fitform.html'), pages = readdirSync(file('.')).filter(n => n.endsWith('.html'));
 const words = html => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 test('both pages can play the demo and open the app', () => {
@@ -41,10 +41,38 @@ test('every photo is as big as its page says', () => {
 test('a demo can change its words without moving the page', () => {
   const js = read('assets/js/demos.js'), css = read('assets/css/style.css'), quoted = re => js.match(re).flatMap(s => [...s.matchAll(/'([^']+)'/g)].map(m => m[1])), seen = new Set();
   const says = { again: quoted(/\bword\([^)]*\)/g), match: quoted(/\blit \? .*?;/g) };
-  for (const name of readdirSync(file('.')).filter(n => n.endsWith('.html'))) for (const [, tag, kind, inside] of read(name).matchAll(/(<button\b[^>]*data-do="(again|match)"[^>]*>)([\s\S]*?)<\/button>/g)) {
+  for (const name of pages) for (const [, tag, kind, inside] of read(name).matchAll(/(<button\b[^>]*data-do="(again|match)"[^>]*>)([\s\S]*?)<\/button>/g)) {
     const room = /data-wide="([^"]+)"/.exec(tag)?.[1] ?? ''; seen.add(kind);
     for (const label of [words(inside).trim(), ...says[kind]]) assert.ok(room.length >= label.length, `${name}: the ${kind} button keeps room for "${room}", not for "${label}"`);
   }
   assert.deepEqual([...seen].sort(), ['again', 'match']);
   assert.match(css, /\[data-wide\]::after \{[^}]*attr\(data-wide\)/); assert.doesNotMatch(css, /\.say[^{}]*\{[^}]*min-height: 0/); // the room is really kept, on phones too
+});
+test('the text waits for its fonts, and never changes after it shows', async () => {
+  const css = read('assets/css/style.css'), families = [...css.matchAll(/@font-face \{ font-family: "([^"]+)"/g)].map(m => m[1]).sort(), plain = /\.plain \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  // the page's own script, with pretend fonts and a pretend clock
+  const visit = (code, fonts) => {
+    const on = new Set(), asked = []; let clock = null;
+    const document = { documentElement: { classList: { add: c => on.add(c), remove: c => on.delete(c) } }, fonts: fonts && { load: x => { asked.push(/"([^"]+)"/.exec(x)[1]); return fonts; } } };
+    new Function('document', 'setTimeout', 'clearTimeout', code)(document, (then, ms) => { clock = { then, ms }; return 1; }, () => { clock = null; });
+    return { asked, limit: clock?.ms, timeUp: () => clock?.then(), sees: () => on.has('wait') ? 'no text yet' : on.has('plain') ? 'system fonts' : 'own fonts' };
+  };
+  for (const name of pages) {
+    const html = read(name), code = /<script>([\s\S]*?)<\/script>/.exec(html.slice(html.indexOf('rel="stylesheet"'), html.indexOf('</head>')))?.[1] ?? '', settle = () => new Promise(r => setTimeout(r));
+    let come; const quick = visit(code, new Promise(r => { come = r; })); assert.deepEqual(quick.asked.sort(), families, `${name} asks for every font`); assert.equal(quick.sees(), 'no text yet', name); assert.ok(quick.limit <= 1000, name);
+    come(); await settle(); assert.equal(quick.sees(), 'own fonts', name); quick.timeUp(); assert.equal(quick.sees(), 'own fonts', `${name}: the clock stops`);
+    const slow = visit(code, new Promise(r => { come = r; })); slow.timeUp(); assert.equal(slow.sees(), 'system fonts', name); come(); await settle(); assert.equal(slow.sees(), 'system fonts', `${name}: fonts that come too late change nothing`);
+    const broken = visit(code, Promise.reject(new Error('no connection'))); await settle(); assert.equal(broken.sees(), 'system fonts', `${name}: one missing font and the other can't change the text later`); broken.timeUp(); assert.equal(broken.sees(), 'system fonts', name); assert.equal(visit(code, undefined).sees(), 'own fonts', `${name}: old browsers wait for nothing`);
+  }
+  assert.match(css, /\.wait body \{ visibility: hidden; \}/); for (const part of ['--display:', '--body:']) assert.ok(plain.includes(part), part); for (const f of families) assert.ok(!plain.includes(f), f);
+  // a system font is thin, the headline font isn't: whatever is set in it turns bold
+  const bold = /\.plain :is\(([^{]*)\) \{ font-weight: 800; \}/.exec(css)?.[1].split(', ') ?? [], headlines = [...css.matchAll(/([^{}]+)\{[^{}]*var\(--display\)[^{}]*\}/g)].flatMap(m => m[1].trim().split(', ')); assert.ok(headlines.length > 5); assert.deepEqual(headlines.filter(x => !bold.includes(x)), []);
+});
+test('the light switch has its place before its script arrives', () => {
+  const css = read('assets/css/style.css'); assert.match(css, /\.js \.lights\[hidden\] \{ display: inline-grid !important; visibility: hidden; \}/); assert.match(css, /\n\.lights \{[^}]*flex: none;/);
+});
+test('the scheduling demo opens with the words its script writes', () => {
+  const html = read('scheduling-portal.html'), js = read('assets/js/demos.js'), who = JSON.parse(/data-demo="shifts">\s*<script type="application\/json">(.*?)<\/script>/.exec(html)[1]), first = /name="who" value="(\w+)" checked/.exec(html)[1];
+  const span = new Function(`${/const at = h => .*?, span = s => .*?(?=, shift = )/.exec(js)[0]}; return span;`)(); // the script's own words
+  assert.equal(/data-out="free">([^<]*)</.exec(html)[1], who[first].map(span).join(', '));
 });

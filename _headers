@@ -3,7 +3,7 @@
 # The one frame is my own FitForm app, from my GitHub Pages. It loads when somebody presses play, and it may ask for the camera.
 # wasm-unsafe-eval is for the SQL demo, which is WebAssembly.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Le+y4Og6hUKYiiEgOqi/q9ekymdzDgUniYuEtvVEaWQ=' 'sha256-P0lkgTc6CVSFrO02UmaV6uM/3qbP++GSaCICudjTLcU=' 'sha256-sjeNxRJI4MQFxyXMEMt65/r0cPN+hXgiiALir//vcoM=' 'sha256-vswjaQyvfbfXh7uDeAq/bX6oLUjAJLHiZa8otvWuwV8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src https://adityasidham.github.io; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-0xCir1D5moVwjcmchyAK1vWT2c8DAuAYDOGmnvJOaA0=' 'sha256-NnVVAK/kRDiS6BGyWZFvBCqxLDTUOEK/X++hvNZ9VsY=' 'sha256-P0lkgTc6CVSFrO02UmaV6uM/3qbP++GSaCICudjTLcU=' 'sha256-bV4qVxUMOgP28S1mrpaM25erDSTpS3SDqpXUkxX3AU4=' 'sha256-vswjaQyvfbfXh7uDeAq/bX6oLUjAJLHiZa8otvWuwV8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src https://adityasidham.github.io; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

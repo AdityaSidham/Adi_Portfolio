@@ -11,7 +11,12 @@ const LAST = scenes.length + 1; // stop 0 is the opening, then one per project, 
 let landed = false;
 if (bench) { const watch = new IntersectionObserver(e => { if (e[0].isIntersecting && (landed || !root.classList.contains('live'))) { watch.disconnect(); showOff(); } }, { threshold: [.3, .6] }); watch.observe(bench); }
 
-const quit = () => { root.classList.remove('live', 'lit'); };
+// No show on this device: back to the still picture and the cards. That makes the page thousands of pixels shorter, so whatever somebody is already reading stays where it is on their screen.
+const quit = () => {
+  const y = h => h.getBoundingClientRect().top, read = scrollY > 0 && $$('main :is(h1, h2, h3)').filter(h => h.offsetParent && y(h) < innerHeight * .6).pop(), was = read && y(read);
+  root.classList.remove('live', 'lit');
+  if (read) scrollBy(0, y(read) - was);
+};
 /* ---------- where each stop is on the page, and how far along the visitor is ---------- */
 let stops = [], running = false;
 function lay() {

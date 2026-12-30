@@ -48,7 +48,8 @@ def inline_hashes(html):
 
 def head(home=True, root=""):
     """Icons, the light or dark setting before first paint, fonts and the stylesheet. home: the header starts clear, over the dusk photo.
-    root: "/" on pages that can be served from any path, like the 404."""
+    root: "/" on pages that can be served from any path, like the 404.
+    The last script holds the text back until both fonts are there, a second at most. If one is late or missing, the page keeps the system's fonts, so nothing moves later."""
     s = """  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -56,7 +57,8 @@ def head(home=True, root=""):
   <script>(function(d){var l;try{l=localStorage.lights}catch(e){}l=l||(matchMedia('(prefers-color-scheme: dark)').matches?'off':'on');d.dataset.lights=l;d.classList.add('js'HOME);LIVEif(l==='off')document.querySelector('meta[name=theme-color]').content='#1D1A38'})(document.documentElement)</script>
   <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=%s">""" % V
+  <link rel="stylesheet" href="assets/css/style.css?v=%s">
+  <script>(function(c,f){if(!f||!f.load)return;var t=setTimeout(function(){c.add('plain');c.remove('wait')},1000);c.add('wait');Promise.all(['1em "Special Gothic Expanded One"','1em "Instrument Sans"'].map(function(x){return f.load(x)})).catch(function(){c.add('plain')}).then(function(){clearTimeout(t);c.remove('wait')})})(document.documentElement.classList,document.fonts)</script>""" % V
     # live: this browser can probably fly the city, so the project scenes get their full height before anything is painted
     s = s.replace("HOME", ",'over'" if home else "").replace("LIVE", "if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection||{}).saveData)d.classList.add('live');" if home else "")
     return s.replace('href="assets/', 'href="%sassets/' % root)
@@ -209,15 +211,16 @@ def shifts():
     days = "".join('<div class="rota-day"><h3>%s</h3>%s</div>' % ({"Mon": "Monday", "Tue": "Tuesday", "Thu": "Thursday"}[d], "".join(
         '<button type="button" data-shift="%s %d %d" aria-pressed="false">%s to %s</button>' % (d, a, b, at(a), at(b)) for x, a, b in SHIFTS if x == d)) for d in ("Mon", "Tue", "Thu"))
     who = {n: [dict(day=d, **{"from": a, "to": b}) for d, a, b in v] for n, v in WHO.items()}
+    free = ", ".join("%s %s to %s" % (d, at(a), at(b)) for d, a, b in next(iter(WHO.values())))  # what the script writes first, so the page doesn't grow when it arrives
     return """<div class="demo demo-rota" data-demo="shifts">
           <script type="application/json">%s</script>
           <div class="rota-top">%s<dl class="read-big"><div><dt>Hours this week</dt><dd data-out="hours">0</dd></div><div><dt>Shifts</dt><dd data-out="count">0</dd></div></dl></div>
-          <p class="rota-free">Available <b data-out="free"></b></p>
+          <p class="rota-free">Available <b data-out="free">%s</b></p>
           <div class="shift-grid" role="group" aria-label="Open shifts">%s</div>
           <p class="say" role="status">Pick a shift.</p>
           <div class="row"><label class="check"><input type="checkbox" name="touching"> Break the rule: treat touching shifts as overlapping</label>%s</div>
           <p class="note">Made-up names and shifts, checked by the rule described below. The real portal is internal.</p>
-        </div>""" % (json.dumps(who, separators=(",", ":")), radios("who", "Scheduling", [(n, n) for n in WHO]), days, AGAIN)
+        </div>""" % (json.dumps(who, separators=(",", ":")), radios("who", "Scheduling", [(n, n) for n in WHO]), free, days, AGAIN)
 
 
 CONTROLS = {
