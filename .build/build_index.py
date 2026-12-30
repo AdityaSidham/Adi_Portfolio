@@ -13,7 +13,7 @@ def main():
     for k, v in {
         "LD": parts.read("ld.json").replace("{{SITE}}", parts.SITE), "HEAD": parts.HEAD, "HEADER": parts.header(), "FOOTER": parts.FOOTER,
         "PICKS": parts.picks(), "MARKS": parts.marks(), "AGAIN": parts.AGAIN, "RATIOS": ratios, "TABLES": tables, "MODELS": models, "CONTACT_LIST": parts.read("contact_list.html"),
-        "PHONE": parts.PHONE, "PHONE_TABS": parts.PHONE_TABS, "DEMO_REPS": parts.REPS, "DEMO_QUERY": parts.query(),
+        "PHONE": parts.PHONE, "PHONE_TABS": parts.PHONE_TABS, "DEMO_APP": parts.APP, "CAMERA": parts.CAMERA, "DEMO_QUERY": parts.query(),
         "TRAYS": parts.TRAYS, "TOOLS": parts.art("tools"), "HILLS": parts.art("hills"), "V": parts.V, "SITE": parts.SITE,
     }.items():
         t = t.replace("{{%s}}" % k, v)

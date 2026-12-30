@@ -47,9 +47,16 @@ def say(title, line):
     return '<div class="say"><h1>%s</h1><p>%s</p><p class="url">adityasidham.site</p></div>' % (title, line)
 
 
-CARDS = [  # file, surface, drawing, width, title, line
+def art(name):
+    """One of the site's drawings, or a photo in the frame the app has on the page."""
+    if not name.endswith(".jpg"):
+        return parts.art(name)
+    return '<img src="file://%s/assets/img/case/%s" style="display:block;box-sizing:border-box;width:100%%;padding:10px;border-radius:24px;background:#08090F;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 26px 50px -18px rgba(0,0,0,.7)">' % (ROOT, name)
+
+
+CARDS = [  # file, surface, drawing or photo, width, title, line
     ("fitandfine", "mat", "phone", 500, "FitandFine", "A solo-built iOS nutrition app that reads food labels."),
-    ("fitform", "mat", "figure", 400, "FitForm", "A camera coach that counts a rep only when you finish it."),
+    ("fitform", "mat", "fitform-app-tall.jpg", 450, "FitForm", "A 3D coach in your browser that checks your reps."),
     ("chatdb", "mat", "terminal", 530, "Chat-DB", "Ask a database a question in plain English."),
     ("scheduling", "mat", "rota", 520, "USC scheduling portal", "Three hours of scheduling a week, down to one."),
     ("safesense", "peg", "tray-house", 540, "SafeSense", "A fire alarm that texts you when nobody is home."),
@@ -65,7 +72,7 @@ if __name__ == "__main__":
           + '<div class="say" style="width:720px;bottom:auto;top:176px"><h1 style="font-size:66px">I build things you can try.</h1><p style="max-width:520px">AI engineer who ships full-stack apps.</p></div></div>', 1200, 630, "assets/img/og/og-home.jpg")
     for f, where, drawing, w, title, line in CARDS:
         back = '<div class="mat"></div>' if where == "mat" else '<div class="sheet"></div>'
-        shoot('<div class="c %s">%s%s%s<div class="pic" style="width:%dpx">%s</div></div>' % (where if where == "peg" else "", back, NAME, say(title, line).replace("<h1>", '<h1 style="font-size:%dpx">' % (44 if len(title) > 14 else 60)), w, parts.art(drawing)), 1200, 630, "assets/img/og/og-%s.jpg" % f)
+        shoot('<div class="c %s">%s%s%s<div class="pic" style="width:%dpx">%s</div></div>' % (where if where == "peg" else "", back, NAME, say(title, line).replace("<h1>", '<h1 style="font-size:%dpx">' % (44 if len(title) > 14 else 60)), w, art(drawing)), 1200, 630, "assets/img/og/og-%s.jpg" % f)
 
     shoot('<div class="c">' + dusk("-84px", "linear-gradient(97deg,rgba(20,10,44,.86),rgba(20,10,44,.5) 45%,transparent 72%)") + '<div style="position:absolute;left:16px;top:66px;white-space:nowrap">' + NAME + '</div><div style="position:absolute;left:88px;top:200px"><h1 style="font-size:88px;line-height:1.1">I build things<br>you can try.</h1><p style="font-size:31px;margin-top:26px">AI engineer who ships full-stack apps</p></div></div>', 1600, 600, ".github/readme/banner.jpg")
     if "--site" in sys.argv:

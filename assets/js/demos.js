@@ -101,7 +101,7 @@ each('phone', (el, $, $$) => {
   firstLook(el, async ok => { for (const [ms, act] of [[1700, () => go('log')], [900, () => lift(true)], [800, () => scan()], [3300, () => log()], [1900, () => go('home')]]) { await wait(ms, ok); if (!ok()) return; act(); } }, .55, $('.phone-x'), () => { scans++; lift(false); go('home'); });
 });
 
-/* FitForm: count a rep */
+/* FitForm's 2024 prototype: count a rep with two fixed angles */
 each('reps', (el, $) => {
   const svg = $('svg'), g = $('[data-part=figure]'), handle = $('.handle'), range = $('[type=range]'), slideText = $('.slide').firstChild, say = $('.say');
   const out = n => $(`[data-out="${n}"]`), k = kit(SCALE.figure);
@@ -119,7 +119,7 @@ each('reps', (el, $) => {
     a = Math.min(e.max, Math.max(e.min, a));
     set = step(set, ex, a); draw(a);
     const armed = e.ready(a);
-    if (set.reps > before) { const r = out('reps'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit'); say.textContent = set.reps === 1 ? '1 rep. That was the full range.' : `${set.reps} reps.`; best = null; }
+    if (set.reps > before) { const r = out('reps'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit'); say.textContent = ex === 'squat' && a > 105 ? `It counted at ${Math.round(a)}°, long before the bottom.` : set.reps === 1 ? '1 rep. That was the full range.' : `${set.reps} reps.`; best = null; }
     else if (wasArmed && !armed) best = Math.max(best || 0, Math.abs(a - e.start));
     else if (armed && best > 45) { say.textContent = "That was a half rep. It doesn't count."; best = null; }
     else if (armed) best = null;
@@ -150,33 +150,37 @@ each('reps', (el, $) => {
   handle.addEventListener('pointermove', e => { if (handle.hasPointerCapture(e.pointerId)) range.value = move(angleFrom(e)); });
   ['pointerup', 'pointercancel'].forEach(t => handle.addEventListener(t, () => handle.classList.remove('is-held')));
   pick((el.querySelector('[name=exercise]:checked') || { value: 'curl' }).value);
-  // the camera opens in this panel and drives the same move()
-  const btn = $('[data-do=cam]'), stage = $('.stage'), tell = t => { const p = $('.cam-say'); if (p.textContent !== t) p.textContent = t; };
-  let turn = 0, stop = null, away = 0;
-  const cam = on => { stage.classList.toggle('is-cam', on); btn.setAttribute('aria-pressed', on); btn.lastElementChild.textContent = on ? 'Stop the camera' : 'Use your camera'; range.disabled = on; };
-  const end = () => { turn++; stop?.(); stop = null; tell(''); cam(false); say.textContent = JOB[ex][1]; };
-  const begin = async () => {
-    const id = ++turn, live = () => id === turn;
-    el.dispatchEvent(new Event('pointerdown')); pick(ex); cam(true); say.textContent = 'Stand back so the camera can see you.';
-    let got = {};
-    try {
-      if (!navigator.mediaDevices?.getUserMedia || !window.DecompressionStream) throw new DOMException('', 'NotFoundError');
-      got = await import('./pose-demo.js');
-      const halt = await got.start({ video: $('video'), canvas: $('canvas'), tell: t => live() && tell(t), exercise: () => ex, onAngle: a => { if (live()) range.value = move(a); }, live });
-      if (live()) stop = halt;
-    } catch (e) {
-      if (!live()) return;
-      cam(false); tell(''); turn++;
-      say.textContent = e.name === 'NotAllowedError' ? 'Camera access is off. Allow it in your browser\'s site settings, or drag the figure instead.' : got.NoModel && e instanceof got.NoModel ? "The pose model didn't load. Try again." : "This browser can't use a camera here. Dragging works the same way.";
-    }
-  };
-  const isOn = () => stage.classList.contains('is-cam');
-  btn.addEventListener('click', () => (isOn() ? end() : begin()));
-  document.querySelectorAll('[data-cam]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); btn.focus({ preventScroll: true }); if (!isOn()) begin(); }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden && isOn()) end(); }); addEventListener('pagehide', () => isOn() && end());
-  new IntersectionObserver(es => { clearTimeout(away); if (!es.at(-1).isIntersecting) away = setTimeout(() => { const r = el.getBoundingClientRect(); if (isOn() && (r.bottom < 0 || r.top > innerHeight)) end(); }, 5000); }).observe(el);
   // one full curl, then a half one, to show the difference
-  firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450, ok); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } }, .6, el, () => { if (isOn()) end(); $('[name=exercise][value=curl]').checked = true; pick('curl'); });
+  firstLook(el, async ok => { if (ex !== 'curl') return; for (const low of [24, 78]) { await wait(450, ok); await tween(low < 30 ? 1900 : 1500, t => { const a = CURL_REST - (CURL_REST - low) * ease(1 - Math.abs(2 * t - 1)); range.value = move(a); }, ok); } }, .6, el, () => { $('[name=exercise][value=curl]').checked = true; pick('curl'); });
+});
+
+/* FitForm: the app itself, in a frame. The button is a link, so where there's no room for the app, and without this script, it opens the app instead. */
+each('app', (el, $) => {
+  const screen = $('.app-screen'), play = $('.app-play'), word = $('.app-go b'), stop = $('[data-do=stop]'), say = $('[role=status]'), roomy = matchMedia('(min-width: 761px) and (min-height: 480px)');
+  let frame = null, seen = false, away = 0;
+  const end = (why, mine) => {
+    if (!frame) return;
+    clearTimeout(away); frame.remove(); frame = null; el.classList.remove('is-on'); stop.hidden = true; play.inert = false; word.textContent = 'Play the demo'; say.textContent = why;
+    if (mine) play.focus({ preventScroll: true });
+  };
+  // nobody should have to listen to the coach while they read on
+  const left = () => { clearTimeout(away); if (frame && !seen) away = setTimeout(end, 5000, 'It stopped when you scrolled away. Press play to watch it again.'); };
+  const begin = () => {
+    if (!frame) {
+      const mine = frame = Object.assign(document.createElement('iframe'), { src: play.href, title: 'The FitForm demo', allow: 'camera; autoplay; fullscreen; screen-wake-lock' });
+      let loads = 0;
+      mine.addEventListener('load', () => {
+        if (mine !== frame) return;
+        if (loads++) return end('That link leaves the app, and other sites can\'t open here. Press play to watch it again.'); // the browser would show an empty frame
+        el.classList.add('is-on'); say.textContent = 'The demo starts by itself, and stops when you scroll away.';
+      });
+      screen.append(mine); stop.hidden = false; play.inert = true; word.textContent = 'Loading'; say.textContent = 'Loading the app.';
+    }
+    el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'nearest' }); frame.focus({ preventScroll: true }); left();
+  };
+  stop.addEventListener('click', () => end('Stopped. Press play to watch it again.', true));
+  document.querySelectorAll('[data-play]').forEach(a => a.addEventListener('click', e => { if (roomy.matches && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); begin(); } }));
+  new IntersectionObserver(es => { seen = es.at(-1).intersectionRatio >= .25; left(); }, { threshold: [0, .25] }).observe(screen);
 });
 
 /* Chat-DB: ask a question, watch the query get written, then the answer */

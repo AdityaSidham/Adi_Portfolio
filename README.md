@@ -31,7 +31,7 @@
 
 ## About
 
-I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finish an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a camera that counts a rep only when you finish it, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
+I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finish an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a webcam coach that checks your reps, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
 
 This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the city and its light show. No framework, no build step to view it, nothing to install.
 
@@ -70,9 +70,9 @@ Each card opens the full case study, where you can try the project. The first fo
     <td width="50%" valign="top">
       <a href="https://adityasidham.site/fitform"><img src="assets/img/og/og-fitform.jpg" alt="FitForm case study"></a>
       <h3>FitForm</h3>
-      <sub><b>Computer vision, 2024, one of four, published patent application</b></sub>
-      <p>A camera that counts a rep only after the joint moves through its full range. It tracks 33 body landmarks at 25 frames per second on a laptop CPU, with 30% fewer false rep counts across 120 clips we annotated ourselves. I'm a co-applicant on Indian patent application 202421099595. The case study has a demo you can run with your own camera.</p>
-      <p><a href="https://github.com/AdityaSidham/FitformAPP">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/fitform">Case study</a></p>
+      <sub><b>Computer vision, 2023 to 2026, live, published patent application</b></sub>
+      <p>A 3D coach in your browser. Stand in front of your webcam and a 3D athlete does what you do. It counts only full reps, shows you the right way when your form slips and talks you through it. On videos it had never seen, it counted 83% of squat sets right within one rep (15 of 18). I rebuilt it on my own in 2026 with AI coding tools. The 2024 prototype was a team of four, and I'm a co-applicant on Indian patent application 202421099595, published January 17, 2025.</p>
+      <p><a href="https://adityasidham.github.io/FitformAPP/">Try it</a> &nbsp;|&nbsp; <a href="https://github.com/AdityaSidham/FitformAPP">Code</a> &nbsp;|&nbsp; <a href="https://adityasidham.site/fitform">Case study</a></p>
     </td>
   </tr>
   <tr>
@@ -156,7 +156,7 @@ flowchart LR
     <td width="50%" valign="top"><img src=".github/readme/screen-work.jpg" alt="FitandFine on a green cutting mat"><br><b>FitandFine.</b> The phone runs the app's four screens with sample data. Scan the apple, log it, or ask the coach.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src=".github/readme/screen-fitform.jpg" alt="The FitForm rep counter with a wooden figure"><br><b>FitForm.</b> Drag the forearm and a rep counts only after the full range. Or press Try it with your camera, and the same rules count yours.</td>
+    <td width="50%" valign="top"><img src=".github/readme/screen-fitform.jpg" alt="The FitForm app running inside the homepage. Rep four of a squat set: the athlete's knees are red, a blue body beside him shows the right way, and the words say knees caving in"><br><b>FitForm.</b> Press play and the real app runs inside the page. A 3D athlete does seven squats and the coach corrects them.</td>
     <td width="50%" valign="top"><img src=".github/readme/screen-hardware.jpg" alt="Three hardware projects on a pegboard"><br><b>Hardware.</b> Light a match in SafeSense, raise fingers to light the LEDs, or steer the robotic arm to move a box.</td>
   </tr>
   <tr>
@@ -204,10 +204,10 @@ Measured, not estimated.
 | Lighthouse, homepage | 100 for performance, accessibility, best practices and SEO, on phone and desktop. LCP 0.9 to 1.7 s and 0.2 to 0.3 s, three runs each. The test machine has no graphics card, so these runs measured the still version. |
 | Layout shift | 0.001 or less in Lighthouse. Scrolling the whole light show: 0 on a phone, 0.0013 on desktop. |
 | 3D models, textures and video | None. The city is generated in the browser. |
-| Third-party requests | 0. The security policy blocks them. |
+| Third-party requests | 0 when a page loads. The FitForm demo comes from my own GitHub Pages once you press play, and the security policy blocks everything else. |
 | Accessibility | 0 axe-core violations on any page, light or dark |
-| Camera demo | About 10 MB, downloaded once from this site, only after you press the button. Video stays on your device. |
-| Tests | 10 unit tests for the rep rules, label tiers, alert logic and shift overlaps, all passing |
+| FitForm demo | The real app, about 7 MB, and only after you press play. It stops by itself when you scroll away. |
+| Tests | 17: the rules behind the demos, and what the built pages and this README say about FitForm, all passing |
 | Rep rule simulation | [`.build/bench/reps.mjs`](.build/bench/reps.mjs): 2,000 simulated curls and half curls. Simulated angles, not video. |
 | Console errors | 0 on every page at desktop and phone sizes |
 | Frameworks | None |
@@ -229,7 +229,6 @@ The lab numbers come from Lighthouse 13 and headless Chromium in December 2026, 
 ![Python](https://img.shields.io/badge/Python-page%20builds-1C2046?style=flat-square&logo=python&logoColor=FFD43B)
 ![Node.js](https://img.shields.io/badge/Node.js-drawings%20and%20tests-1C2046?style=flat-square&logo=nodedotjs&logoColor=5FA04E)
 ![Headless Chrome](https://img.shields.io/badge/Headless%20Chrome-testing-1C2046?style=flat-square&logo=googlechrome&logoColor=4285F4)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-camera%20demo-1C2046?style=flat-square&logo=google&logoColor=white)
 
 **Hosting**&nbsp;&nbsp;
 ![Netlify](https://img.shields.io/badge/Netlify-adityasidham.site-1C2046?style=flat-square&logo=netlify&logoColor=00C7B7)
@@ -259,10 +258,9 @@ Adi_Portfolio/
 │   ├── js/demos.js            Every working model, with play, pause and replay
 │   ├── js/rules.js            Rep rules, label tiers, alert logic and shift overlaps, tested in Node
 │   ├── js/sql-demo.js         The editable SQL box, loaded only when someone runs a query
-│   ├── js/pose-demo.js        The camera demo, loaded only when someone starts it
 │   ├── js/main.js             Light and dark mode, menu, current section, contact form
 │   ├── data/store.json        Sample store for the SQL box, from the Chat-DB repo, without emails
-│   ├── vendor/                MediaPipe and sql.js, served from this site
+│   ├── vendor/                sql.js, served from this site
 │   ├── img/case/              Photos and screenshots for the case studies
 │   ├── img/og/                Social cards for every page
 │   └── img/web/               Photos, logos and the dusk still
@@ -279,7 +277,7 @@ Adi_Portfolio/
 │   ├── bench/                 The rep counter simulation and its results
 │   ├── serve.py               Local server that acts like Netlify
 │   ├── cards.py               Social cards, favicons and banners
-│   └── tests/                 Unit tests for rules.js
+│   └── tests/                 Tests for rules.js, and for what the built pages say about FitForm
 └── .github/readme/            Images for this README
 ```
 
@@ -309,10 +307,10 @@ python3 .build/build_index.py      # index.html
 python3 .build/build_projects.py   # case studies, 404, thanks, _headers and sitemap
 python3 .build/cards.py            # social cards, favicons and banners
 node .build/bench/reps.mjs         # the rep counter simulation
-node --test .build/tests/*.mjs     # rules shared by the demos
+node --test .build/tests/*.mjs     # the rules behind the demos, and the built pages
 ```
 
-After any CSS, JS or image change, rebuild. Addresses carry a key made from the file's contents, so browsers fetch what changed and keep the rest for a year. Changing the inline script in the page head also changes its hash in `_headers`, which the build handles. Numbers on the site come from [`assets/resume/Aditya_Sidham_Resume.pdf`](assets/resume/Aditya_Sidham_Resume.pdf), and each case study says where its numbers came from. FitForm is a published patent application, so the copy never says "patented".
+After any CSS, JS or image change, rebuild. Addresses carry a key made from the file's contents, so browsers fetch what changed and keep the rest for a year. Changing the inline script in the page head also changes its hash in `_headers`, which the build handles. Numbers on the site come from [`assets/resume/Aditya_Sidham_Resume.pdf`](assets/resume/Aditya_Sidham_Resume.pdf), and FitForm's from its [public test results](https://github.com/AdityaSidham/FitformAPP/blob/master/web/eval/README.md). Each case study says where its numbers came from. FitForm is a published patent application, so the copy never says "patented".
 
 </details>
 
@@ -334,7 +332,7 @@ After any CSS, JS or image change, rebuild. Addresses carry a key made from the 
 ## Credits
 
 - Everything on the site is drawn in code: the city in WebGL2, the bench and its models in SVG. Every photo of me and every product screenshot is real.
-- Pose tracking in the camera demo: [MediaPipe](https://ai.google.dev/edge/mediapipe), under the Apache 2.0 license, served from this site.
+- The FitForm demo is [the app itself](https://adityasidham.github.io/FitformAPP/), shown in a frame. What it's built with is in [its own README](https://github.com/AdityaSidham/FitformAPP).
 - The SQL box: [sql.js](https://github.com/sql-js/sql.js), under the MIT license, served from this site.
 - Type: [Special Gothic Expanded One](https://fonts.google.com/specimen/Special+Gothic+Expanded+One) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), self-hosted.
 - Training data from my own [Strava](https://www.strava.com/athletes/186930143) log.

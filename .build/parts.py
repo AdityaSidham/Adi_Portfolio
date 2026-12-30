@@ -118,8 +118,8 @@ PHONE, PHONE_TABS = phone.phone(radios), phone.tabs() + AGAIN
 PICKS = [
     ("phone", "fitandfine", "FitandFine", "Logging meals by hand is slow, and a fixed calorie target goes stale. This iPhone app reads the label for you and moves the target with your weight.",
      "Solo: design, iOS, backend and AI", "In development. No public build yet.", "Under 500 ms", "from barcode scan to food card, in my own testing"),
-    ("figure", "fitform", "FitForm", "Rep counters count half reps as full ones. This one watches your joints through a webcam and counts a rep only when you finish it.",
-     "One of four on a student team, patent co-applicant", "Working prototype. Patent application published in India, January 2025.", "30% fewer", "false rep counts across 120 clips we annotated"),
+    ("figure", "fitform", "FitForm", "A rep counter tells you how many, not how well. This turns your webcam into a 3D coach that counts only full reps, shows you what to fix and talks you through it.",
+     "Rebuilt on my own in 2026 with AI coding tools. The 2024 prototype was a team of four.", "Live and free to use. Patent application published in India, January 2025.", "83%", "of squat sets counted right within one rep, on videos it had never seen (15 of 18)"),
     ("terminal", "chatdb", "Chat-DB", "Plenty of people know what they want to ask a database but not how to write the query. This writes it and shows it beside the answer.",
      "Led a team of four at USC", "Finished graduate project, May 2025", "138 of 150", "labeled questions answered correctly in our tests"),
     ("rota", "scheduling-portal", "USC scheduling portal", "Scheduling 40+ student associates took three hours a week and still double-booked people. This checks every shift as it's picked.",
@@ -143,17 +143,29 @@ def picks():
           <p class="pick-go"><a href="%s" aria-label="Read the case study: %s">%sRead the case study</a>%s</p></div></li>""" % (href, href, name, art(model), why, role, status, n, what, href, name, icon("book"), TRY.get(href, ""))
         for model, href, name, why, role, status, n, what in PICKS)
 
-REPS = """<div class="demo demo-reps" data-demo="reps" id="fitform-demo">
-          <div class="stage"><div class="cam"><div class="cam-in"><video playsinline muted aria-label="Your camera"></video><canvas aria-hidden="true"></canvas><p class="cam-say" role="status"></p></div></div>%s</div>
+# FitForm is live, so its demo is the app itself. It starts as a picture: nothing is asked of the app's address until somebody presses play.
+# The button is a link, so on a phone, and without JavaScript, it opens the app. CAMERA opens it to train with your own camera.
+FITFORM = "https://adityasidham.github.io/FitformAPP/"
+APP = """<div class="app" data-demo="app" id="fitform-demo">
+          <div class="app-screen">
+            <picture><source media="(max-width: 760px)" srcset="assets/img/case/fitform-app-tall.avif" type="image/avif"><source media="(max-width: 760px)" srcset="assets/img/case/fitform-app-tall.jpg"><source srcset="assets/img/case/fitform-app.avif" type="image/avif"><img src="assets/img/case/fitform-app.jpg" width="1600" height="900" loading="lazy" alt="A 3D athlete at the bottom of a squat with red legs, because his knees cave in. Next to him, a blue body does the same squat the right way."></picture>
+            <a class="app-play" href="%s?demo" data-play><span class="app-go">%s<b>Play the demo</b></span><small>The real app. No camera needed.</small></a>
+          </div>
+          <div class="app-bar"><p role="status">Nothing loads until you press play. Then it's about 7 MB from FitForm's own site.</p><button class="btn small quiet" type="button" data-do="stop" hidden>%s<span>Stop</span></button></div>
+        </div>""" % (FITFORM, icon("play"), icon("stop"))
+CAMERA = '<a class="try-cam" href="%s">%s<span><b>Train with your camera</b><small>Opens FitForm. Your video stays on your device.</small></span></a>' % (FITFORM, icon("camera"))
+
+# The 2024 prototype's rules on a wooden figure. It stands in the FitForm case study, where the story starts.
+REPS = """<div class="demo demo-reps" data-demo="reps">
+          <div class="stage">%s</div>
           <div class="reps-side">
             %s
             <dl class="read-big"><div><dt>Reps</dt><dd data-out="reps">0</dd></div><div><dt data-out="joint">Elbow</dt><dd data-out="angle">172°</dd></div></dl>
             <label class="slide">Move the arm <input type="range" min="20" max="175" value="172"></label>
-            <p class="say" role="status">Drag the wrist or use the slider.</p>
-            <button class="btn" type="button" data-do="cam" aria-pressed="false">%s<span>Use your camera</span></button>%s
+            <p class="say" role="status">Drag the wrist or use the slider.</p>%s
           </div>
-          <p class="note">It uses the same thresholds as the original Python code. The camera demo downloads about 10 MB once. Your video stays on your device.</p>
-        </div>""" % (art("figure-demo"), radios("exercise", "Exercise", [("curl", "Curl"), ("press", "Press"), ("squat", "Squat")]), icon("camera"), AGAIN)
+          <p class="note">These are the angles from the original Python code.</p>
+        </div>""" % (art("figure-demo"), radios("exercise", "Exercise", [("curl", "Curl"), ("press", "Press"), ("squat", "Squat")]), AGAIN.replace("Play the demo", "Show me a curl"))
 
 QUERIES = [
     ("What is the total revenue generated per product category?",

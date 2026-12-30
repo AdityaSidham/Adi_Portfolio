@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Case-study content, one dict per page, in the order the pages link to each other.
 flow: the system diagram, left to right. A list inside it is a fork: the branches run side by side.
-story: one decision, one failure and one result, for the four projects that lead the homepage.
+story: one decision, one failure and one result, for the four projects that lead the homepage. "REPS" and "SQLBOX" put a demo between the paragraphs, and a list there is a row of photos.
 Numbers that only exist on the resume carry a note that says where they came from. Counts nobody has published
 live in metrics.json as null, and the page says so instead of guessing."""
 import json, pathlib
@@ -9,6 +9,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 M = json.loads((HERE / "metrics.json").read_text())
 SIM = json.loads((HERE / "bench/reps.json").read_text())
 REPO = "https://github.com/AdityaSidham/Adi_Portfolio/blob/main/.build/bench/reps.mjs"
+FITFORM = "https://github.com/AdityaSidham/FitformAPP"
+APP = "https://adityasidham.github.io/FitformAPP/"
 n = lambda v: format(v, ",")
 
 
@@ -32,10 +34,11 @@ def label_result():
 
 
 def clip_result():
+    """What the 2024 team measured. The raw counts aren't published, so the page says that too."""
     m = M["fitform_clips"]
     if m["baseline_false_counts"] is None:
-        return "30% fewer", "%d webcam clips our team annotated by hand. The baseline and the raw false counts aren't published yet, so the simulation above is the part you can check." % m["clips"]
-    return "%d down to %d" % (m["baseline_false_counts"], m["fitform_false_counts"]), "%d clips our team annotated by hand, %s true reps, against %s." % (m["clips"], m["true_reps"], m["baseline"])
+        return "Our own test at the time came to 30%% fewer false counts, on %d webcam clips we annotated by hand. The baseline and the raw counts aren't published, so I can't show you more than that number." % m["clips"]
+    return "In our own test at the time, false counts went from %d to %d, on %d webcam clips we annotated by hand with %s true reps, against %s." % (m["baseline_false_counts"], m["fitform_false_counts"], m["clips"], m["true_reps"], m["baseline"])
 
 
 LABEL_SVG = '<svg viewBox="0 0 120 92" aria-hidden="true"><rect x="1" y="1" width="118" height="90" fill="#FFF" stroke="#1C2046" stroke-width="2"/><g fill="#1C2046" font-weight="700"><text x="7" y="16" font-size="11.500">Nutrition Facts</text><path d="M7 21h106v4H7zM7 47h106v2H7z"/><text x="7" y="42" font-size="12">Calories</text><text x="113" y="42" font-size="15" text-anchor="end">230</text><g font-size="8.500"><text x="7" y="60">Total fat 8 g</text><text x="7" y="72">Total carb 37 g</text><text x="7" y="84">Protein 3 g</text></g></g></svg>'
@@ -92,46 +95,69 @@ PAGES = [
                  "Next on the list: meal planning, estimating food from a photo, an Apple Watch companion and faster logging from the Home Screen."],
     ),
     dict(
-        file="fitform.html", model="figure", og="fitform", demo="reps", name="FitForm",
+        file="fitform.html", model="figure", og="fitform", demo="app", name="FitForm",
         title="FitForm",
-        desc="FitForm counts exercise reps from a webcam with MediaPipe and OpenCV, and counts a rep only after the full range of motion. Its patent application was published in 2025.",
-        h1="FitForm: a camera that checks your reps",
-        lede="It watches 33 points on your body and counts a rep only after the joint moves through its full range, so half reps don't count.",
-        facts=[("Role", "One of four on a student team, patent co-applicant"), ("When", "2024"), ("Status", "Working prototype. Indian patent application 202421099595, published January 17, 2025"),
-               ("Built with", "Python, MediaPipe, OpenCV, Pandas")],
-        code="https://github.com/AdityaSidham/FitformAPP",
-        try_text="Pick an exercise, then drag the wrist or use the slider. Half a curl doesn't count. Turn on your camera and the same rules count your own reps.",
+        desc="FitForm turns your webcam into a 3D coach. It counts only full reps, shows you the right way when your form slips and talks you through it. Free to use.",
+        h1="FitForm: a 3D coach that checks your reps",
+        lede="Stand in front of your webcam and a 3D athlete does what you do. It counts a rep only when you finish it, shows you the right way when your form slips, and talks you through it. Everything runs in your browser.",
+        facts=[("Role", "Rebuilt on my own in 2026 with AI coding tools. The 2024 prototype was a team of four."), ("When", "Started in 2023, rebuilt in 2026"),
+               ("Status", "Live and free to use. Indian patent application 202421099595, published January 17, 2025, with me as a <span class=\"nb\">co-applicant</span>."),
+               ("Built with", "TypeScript, three.js, MediaPipe, ONNX Runtime, JAX, Kokoro")],
+        code=FITFORM,
+        try_text="This is the real app, not a video. Press play and watch a set of seven squats. The second stops too high, and in the fourth and fifth the knees cave in. See what the coach does about it.",
         why_title="The problem",
-        why=["A rep counter tells you how much you moved, not whether the movement counted. If it counts every bounce, a set of half squats looks the same as a set of full ones.",
-             "FitForm tracks 33 body landmarks from an ordinary webcam, turns the right three into a joint angle, and runs a small state machine for each exercise. The count goes up only after a full cycle."],
-        flow=[("Webcam frame", "An ordinary laptop camera.", "<b>25</b> frames a second"),
-              ("Pose landmarks", "MediaPipe finds 33 points on the body.", "<code>shoulder 11<br>elbow 13<br>wrist 15</code>"),
-              ("Joint angle", "Shoulder, elbow and wrist for a curl. Hip, knee and ankle for a squat.", "Elbow <b>24°</b>"),
-              ("Stage", "For a curl: down above 160°, up below 30°.", "down to <b>up</b>"),
-              ("Rep count", "Goes up only after a full down and up.", "<b>1</b> rep")],
-        flow_caption="One frame at the top of a curl.",
-        decisions=[("A state machine for each exercise", "Each exercise has its own joint and its own two thresholds. The stage flips between down and up, and a rep counts only on a full cycle."),
-                   ("Feedback on the video", "OpenCV draws the skeleton, the stage, the angle and the counters over the video, so you can fix your form in the middle of a set."),
-                   ("Steady on a laptop", "Confidence filtering and smoothing across frames kept it at 25 frames per second on a laptop CPU, including fast and partly hidden movements."),
-                   ("A log after the workout", "Counts for each exercise are collected with Pandas, so you can look back at a session.")],
+        why=["A rep counter tells you how many, not how well. If it counts every bounce, a set of half squats looks the same as a set of full ones. And an app that only says \"bad rep\" leaves you guessing what to change.",
+             "FitForm shows you. When a rep goes wrong, the joint to fix turns red, a blue body does the same rep the right way, and a voice names the one thing to change. While you rest, that rep plays again in slow motion next to the right one."],
+        flow=[("Camera", "An ordinary webcam. Its picture stays on your device.", "<b>30</b> pictures a second"),
+              ("Body", "MediaPipe finds 33 points in 3D. A second model finds your hands.", "<code>hip 24<br>knee 26<br>ankle 28</code>"),
+              ("Sure of you?", "Nothing starts until it has been 70% sure for a full second.", "<b>100%</b> sure"),
+              ("Rep network", "I trained it in JAX. It says how far down you are, 15 times a second.", "<b>58%</b> of the way"),
+              [("3D athlete", "Does what you do. The joint to fix turns red.", "Knee <b>127°</b>, needs 100°"),
+               ("Blue body", "Your own pose, put right.", "Knee <b>93°</b>"),
+               ("Coach", "One of 814 recorded lines.", "\"Too high. Go lower.\"")]],
+        flow_caption="The numbers are from one squat that stopped too high. FitForm's own 3D lifter stood in front of the camera, so nobody had to be filmed.",
+        decisions=[("Nothing leaves your device", "The body tracker, the rep network and the voice all run in your browser. There's no server and no sign-up, and a test watches a whole workout to make sure nothing is sent anywhere."),
+                   ("Sure before it starts", "A body tracker always gives an answer, even in an empty room. So nothing moves until it has been sure of a person for a full second. After that, each joint follows only as fast as it can be trusted."),
+                   ("\"Can't tell\" is an answer", "Every rep gets three lights, for depth, form and control. White is good and red is a mistake. When the camera can't see enough to judge one, that light stays dark instead of guessing."),
+                   ("No waiting for speech", "A cue that comes one rep late is no use. So every line was recorded ahead of time with Kokoro, an open voice model, and the numbers the coach says come straight from your set.")],
         story=dict(
-            decision=("The decision: two thresholds, not one", [
-                "The simple way to count a curl is one line: every time the elbow closes past 90°, add a rep. It counts half reps, and when an arm wobbles near the line it counts the same rep twice. FitForm uses two lines far apart. Open past 160° to arm, close past 30° to count.",
-                table("Simulated: %s sets with %s full curls and %s half curls" % (n(SIM["sets"]), n(SIM["full"]), n(SIM["half"])), ["Counter", "Counted", "False counts", "Real reps missed"],
-                      [["One line at 90°", n(SIM["one"]["counted"]), n(SIM["one"]["extra"]), n(SIM["one"]["missed"])], ["Two lines, 160° and 30°", n(SIM["two"]["counted"]), n(SIM["two"]["extra"]), n(SIM["two"]["missed"])]], num=(1, 2, 3)),
-                'This is a simulation with made-up angles and camera jitter, not our video test. <a href="%s">The script is public</a>, so you can change the numbers and run it again. It also shows the price: the strict rule misses %s real curls, from arms that stop a few degrees short of 30°.' % (REPO, SIM["two"]["missed"])]),
-            failure=("Where it fails: a shallow squat still counts", [
-                "The squat rule arms with straight legs, above 150°, and counts as soon as the knee passes 130° on the way down. A full squat is nearer 90°. So a squat that stops at 129° counts, and it counts before you stand back up.",
-                "You can see it in the demo above: choose Squat and move the slider to 129°. The curl rule catches half reps and the squat rule doesn't, because its second line is too close to the first. A line near 100°, counted on the way up, would fix it. The price would be some honest squats that stop a little high."]),
-            result=("The result: 30% fewer false counts", [
-                table("FitForm results", ["What", "Result", "How we know"], [["False rep counts", *clip_result()], ["Speed", "25 frames a second", "Measured on a laptop CPU."], ["Patent", "Application published", "Indian application 202421099595, January 17, 2025. Published, not granted."]])])),
-        photos_title="Screenshots",
-        photos=[("fitform-curl.jpg", 638, 508, "Bicep curls with a skeleton over the body and rep counters for each arm", "Curls, with both arms tracked"),
-                ("fitform-press.jpg", 640, 505, "A shoulder press at the top of the rep with the stage readouts", "A shoulder press at the top of the rep"),
-                ("fitform-squat.jpg", 640, 505, "A squat at full depth with the squat counter", "A squat at full depth")],
-        photos_note="Screenshots from the original Python app, raw angle readouts and all.",
-        learned=["Detecting a body was the easy part. The useful part was turning landmarks into feedback someone can act on in the middle of a movement.",
-                 "Thresholds are a design decision. Too strict and honest reps go uncounted. Too loose and the counter stops meaning anything."],
+            start=("Where it started: two fixed angles", [
+                "In November 2023, four of us started FitForm as students: a Python app that drew a skeleton over the webcam picture and counted reps. By 2024 it ran at 25 frames a second on a laptop CPU. Each exercise had two fixed angles. For a curl, you open the elbow past 160°, then close it past 30°. The wooden figure here still counts with that original rule.",
+                "REPS",
+                'Two lines beat one. In a simulation of %s sets, a single line at 90° counted %s reps that weren\'t there. The two lines counted none, and missed %s real ones from arms that stopped a few degrees short. <a href="%s">The script is public</a>, so you can change the numbers and run it again.' % (n(SIM["sets"]), n(SIM["one"]["extra"]), n(SIM["two"]["missed"]), REPO),
+                "But a fixed line can sit in the wrong place. Choose Squat and move the slider to 129°. It counts, and a full squat is nearer 90°.",
+                [("fitform-curl.jpg", 638, 508, "Somebody holds two dumbbells overhead. A skeleton is drawn over the body, with rep counters in the corners and raw angles next to the joints", "The first app: a skeleton, counters and raw angles"),
+                 ("fitform-press.jpg", 640, 505, "A shoulder press at the top of the rep with the stage readouts", "A shoulder press at the top of the rep"),
+                 ("fitform-squat.jpg", 640, 505, "A squat with a skeleton drawn over the body. The angle next to the knee reads 129.7 degrees", "A squat. The knee reads 129.7°, just enough to count")],
+                clip_result(),
+                "The work became Indian patent application 202421099595, with me as a co-applicant. It's published, not granted."]),
+            decision=("The decision: a network, not fixed angles", [
+                "The first version of the rebuild also used fixed angles. On real workout videos it got fewer than half of the squat sets right. People move differently, cameras stand in odd places, and reps get shorter as you tire.",
+                "So I trained a small network that looks at the whole body and says how far into a rep you are. A rep counts when you've gone all the way and come back, and \"all the way\" is measured against your own last few reps.",
+                table("Sets counted right within one rep, on the 130 videos I tuned it on", ["Exercise", "Fixed angles", "Rep network"], [["Squat", "47%", "67%"], ["Jumping jack", "60%", "80%"], ["Push-up", "50%", "67%"], ["Sit-up", "28%", "28%"]], num=(1, 2)),
+                "The network isn't the only change between the two columns. The tracking got steadier too. And sit-ups didn't move at all, which is the next section.",
+                'It has about 32,000 weights. I trained it in JAX on workout videos from the RepCount dataset and on sets drawn by the app\'s own figure, and it runs in plain TypeScript. <a href="%s/tree/master/web/eval/model">The training code is public</a>.' % FITFORM]),
+            failure=("Where it fails: people lying down", [
+                "On videos it had never seen, it counted 44% of push-up sets and 40% of sit-up sets right. In several of them the body tracker loses somebody lying down, and then there's nothing left to count.",
+                "A bigger tracker didn't help. In an earlier test on 43 clips of all kinds of exercises, the 31 MB model got 40% right and the 9 MB one I use got 49%. I think it takes a tracker trained on people on the floor, and I haven't built one.",
+                "So for now FitForm only counts push-ups and sit-ups. It doesn't correct them, and it says so before you start."]),
+            result=("The result: 83% of squat sets counted right", [
+                'I tested it on 151 videos it had never seen: real workouts from the internet, with labelled counts, from <a href="https://arxiv.org/abs/2204.01018">RepCount</a>. This version ran on them once, on December 28, 2026, and I didn\'t change its counting afterwards. A set is right when the count is within one rep.',
+                table("On the 151 new videos, unless it says otherwise", ["What", "Result", "How I measured it"], [
+                    ["Squat", "83%", "15 of 18 sets"], ["Jumping jack", "69%", "18 of 26 sets"], ["Push-up", "44%", "7 of 16 sets"], ["Sit-up", "40%", "8 of 20 sets"],
+                    ["Any movement, without being told which", "60%", "90 of 151 sets. PoseRAC, a published method trained for this dataset, reports 56% on the same videos, but its misses are smaller on average."],
+                    ["Wrong corrections", '<span class="nb">6 in 1,475</span>', "Squats and jumping jacks, here and on the 130 tuning videos. Every correction was checked by eye, and those six weren't reps at all."],
+                    ["From the decision to the voice", "42 ms", "The median, in Chromium on Linux without a screen."]]),
+                'Only squats reached my goal, which was 75%%. With 16 to 26 sets for each exercise, one set moves a number by 4 to 6 points. An earlier version, before the network, had run on these videos once and got 53%% on any movement. <a href="%s/blob/master/web/eval/README.md">All the results are public</a>, misses included.' % FITFORM])),
+        photos_title="Screens",
+        photos=[("fitform-replay.jpg", 1200, 750, "The rest screen. The last squat plays from the side, next to a blue body doing the best one. Two lines in the air show the way the bar went", "While you rest: your last rep next to your best one in blue, with the path of the bar."),
+                ("fitform-sees.jpg", 1200, 750, "A set of squats with a panel open. It shows the camera picture with a point on every joint, how sure the app is, and a line that dips once for every rep", 'What it sees: every point it found, how sure it is, and the line the rep network draws. <a href="%s?demo&amp;see">Open the demo with this panel</a>.' % APP),
+                ("fitform-lab.jpg", 1200, 750, "The squat lab. An athlete squats from the side, with the load on his back, hips and knees on the left and sliders for depth, knees, stance and weight on the right", "The squat lab: change one thing and see the load move between knees, hips and lower back. It's an estimate, not medical advice."),
+                ("fitform-results.jpg", 1200, 750, "The results of a workout: 17 reps, the advice to push the knees out, and three lights for every rep", "After the workout: every rep with its three lights. Pick one and watch it again.")],
+        photos_note="Pictures from the running app. In the second one, FitForm's own 3D lifter stands in front of the camera.",
+        photos_class="pairs",
+        learned=["Test on videos you've never tuned on. While I was tuning, squats and push-ups both stood at 67%. On new videos, squats came to 83% and push-ups to 44%. Without that last test I'd have trusted the wrong number twice.",
+                 "Knowing when not to speak matters as much as being right. A coach who corrects you for nothing is worse than a quiet one. So FitForm waits until it's sure, and when it can't tell, it says so."],
     ),
     dict(
         file="chatdb.html", model="terminal", og="chatdb", demo="query", name="Chat-DB",
