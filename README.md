@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://adityasidham.site"><img src=".github/readme/banner.jpg" alt="Aditya Sidham. I build things you can try. AI engineer who ships full-stack apps." width="100%"></a>
+<a href="https://adityasidham.site"><img src=".github/readme/banner.jpg" alt="Aditya Sidham, AI engineer and app developer. I build full-stack apps." width="100%"></a>
 
 <br>
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Render the social cards, app icons and LinkedIn banners from the site's own drawings.
+"""Render the social cards, app icons and the LinkedIn and GitHub banners from the site's own drawings.
 Run from the repo root: python3 .build/cards.py
-It needs Chrome or Chromium (set CHROME to its path if it isn't found) and Pillow. The LinkedIn banners go to review/, which isn't committed."""
+It needs Chrome or Chromium (set CHROME to its path if it isn't found) and Pillow. The LinkedIn and GitHub banners go to review/, which isn't committed."""
 import os, pathlib, shutil, subprocess, sys, tempfile
 from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
@@ -37,10 +37,18 @@ def shoot(html, w, h, out, quality=88):
 
 
 NAME = '<div class="brand">%s<span>Aditya Sidham</span></div>' % brand.mark()
+TITLE, LINE = "AI engineer and<br>app developer.", "I build full-stack apps"  # the same words as on the homepage
+FLAT = TITLE.replace("<br>", " ")
 
 
 def dusk(top, shade, still="la-dusk-lit"):
     return '<img src="file://%s/assets/img/web/%s.jpg" style="position:absolute;width:100%%;top:%s"><div style="position:absolute;inset:0;background:%s"></div>' % (ROOT, still, top, shade)
+
+
+def banner(out, more=""):
+    """The wide banner. With more to say, the words start higher."""
+    shoot('<div class="c">' + dusk("-84px", "linear-gradient(97deg,rgba(20,10,44,.86),rgba(20,10,44,.5) 45%,transparent 72%)") + '<div style="position:absolute;left:16px;top:%dpx;white-space:nowrap">%s</div><div style="position:absolute;left:88px;top:%dpx"><h1 style="font-size:88px;line-height:1.1">%s</h1><p style="font-size:31px;margin-top:26px">%s</p></div></div>'
+          % (36 if more else 66, NAME, 170 if more else 200, TITLE, LINE + more), 1600, 600, out)
 
 
 def say(title, line):
@@ -69,17 +77,19 @@ if __name__ == "__main__":
     for size, out, radius in [(32, "assets/img/favicon-32.png", 14), (180, "assets/img/apple-touch-icon.png", 0)]:
         shoot('<div style="width:%dpx;height:%dpx;line-height:0">%s</div>' % (size, size, brand.tile(size, radius)), size, size, out)
     shoot('<div class="c">' + dusk("-60px", "linear-gradient(100deg,rgba(20,10,44,.82),rgba(20,10,44,.3) 52%,transparent 74%)") + NAME
-          + '<div class="say" style="width:720px;bottom:auto;top:176px"><h1 style="font-size:66px">I build things you can try.</h1><p style="max-width:520px">AI engineer who ships full-stack apps.</p></div></div>', 1200, 630, "assets/img/og/og-home.jpg")
+          + '<div class="say" style="width:720px;bottom:auto;top:176px"><h1 style="font-size:66px">%s</h1><p style="max-width:520px">%s.</p></div></div>' % (FLAT, LINE), 1200, 630, "assets/img/og/og-home.jpg")
     for f, where, drawing, w, title, line in CARDS:
         back = '<div class="mat"></div>' if where == "mat" else '<div class="sheet"></div>'
         shoot('<div class="c %s">%s%s%s<div class="pic" style="width:%dpx">%s</div></div>' % (where if where == "peg" else "", back, NAME, say(title, line).replace("<h1>", '<h1 style="font-size:%dpx">' % (44 if len(title) > 14 else 60)), w, art(drawing)), 1200, 630, "assets/img/og/og-%s.jpg" % f)
 
-    shoot('<div class="c">' + dusk("-84px", "linear-gradient(97deg,rgba(20,10,44,.86),rgba(20,10,44,.5) 45%,transparent 72%)") + '<div style="position:absolute;left:16px;top:66px;white-space:nowrap">' + NAME + '</div><div style="position:absolute;left:88px;top:200px"><h1 style="font-size:88px;line-height:1.1">I build things<br>you can try.</h1><p style="font-size:31px;margin-top:26px">AI engineer who ships full-stack apps</p></div></div>', 1600, 600, ".github/readme/banner.jpg")
+    banner(".github/readme/banner.jpg")
     if "--site" in sys.argv:
         sys.exit()
-    # for the profile, not the site. LinkedIn's photo covers the lower left, so the words stay clear of it.
-    words = '<div style="position:absolute;right:84px;top:%s;width:%s;text-align:left"><h1 style="font-size:46px">I build things you can try.</h1><p style="font-size:24px;margin-top:12px">AI engineer who ships full-stack apps</p><p style="font-size:22px;font-weight:600;margin-top:12px">adityasidham.site</p></div>'
-    shoot('<div class="c">' + dusk("-215px", "linear-gradient(rgba(20,10,44,.62),rgba(20,10,44,.2) 58%,transparent)", "la-dusk") + '<div style="position:absolute;left:440px;top:44px;white-space:nowrap"><h1 style="font-size:50px">I build things you can try.</h1><p style="font-size:25px;margin-top:12px">AI engineer who ships full-stack apps. <b>adityasidham.site</b></p></div></div>', 1584, 396, "review/brand/linkedin-dusk-1584x396.png")
+    # for the profiles, not the site. The GitHub one is assets/banner.jpg in the AdityaSidham/AdityaSidham repository.
+    banner("review/brand/github-1600x600.jpg", '.<br>M.S. in Applied Data Science, USC, December 2026.<br><b style="display:block;margin-top:20px;font-size:27px;font-weight:600;color:#FFDC91">adityasidham.site</b>')
+    # LinkedIn's photo covers the lower left, so the words stay clear of it.
+    words = '<div style="position:absolute;right:84px;top:%s;width:%s;text-align:left"><h1 style="font-size:46px">' + FLAT + '</h1><p style="font-size:24px;margin-top:12px">' + LINE + '</p><p style="font-size:22px;font-weight:600;margin-top:12px">adityasidham.site</p></div>'
+    shoot('<div class="c">' + dusk("-215px", "linear-gradient(rgba(20,10,44,.62),rgba(20,10,44,.2) 58%,transparent)", "la-dusk") + '<div style="position:absolute;left:440px;top:44px;white-space:nowrap"><h1 style="font-size:50px">' + FLAT + '</h1><p style="font-size:25px;margin-top:12px">' + LINE + '. <b>adityasidham.site</b></p></div></div>', 1584, 396, "review/brand/linkedin-dusk-1584x396.png")
     models = "".join('<div style="position:absolute;left:%dpx;bottom:%dpx;width:%dpx">%s</div>' % (x, y, w, parts.art(n)) for n, x, y, w in [("terminal", 400, 130, 250), ("figure", 610, 150, 150), ("phone", 730, 60, 190)])
     shoot('<div class="c"><div class="mat"></div>' + models + words % ("112px", "560px") + "</div>", 1584, 396, "review/brand/linkedin-mat-1584x396.png")
     logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" width="852" height="408"><path fill="%s" fill-rule="evenodd" d="%s"/></svg>'
