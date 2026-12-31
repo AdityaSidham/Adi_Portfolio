@@ -109,7 +109,7 @@ def bench():
 
 
 def radios(name, legend, options, checked=0):
-    return '<fieldset class="seg"><legend>%s</legend>%s</fieldset>' % (legend, "".join(
+    return '<fieldset class="seg%s"><legend>%s</legend>%s</fieldset>' % (" six" if len(options) == 6 else "", legend, "".join(
         '<label><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, v, " checked" if i == checked else "", t) for i, (v, t) in enumerate(options)))
 
 

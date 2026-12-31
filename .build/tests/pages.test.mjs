@@ -49,6 +49,13 @@ test('a demo can change its words without moving the page', () => {
   assert.match(css, /\[data-wide\]::after \{[^}]*attr\(data-wide\)/); assert.doesNotMatch(css, /\.say[^{}]*\{[^}]*min-height: 0/); // the room is really kept, on phones too
   const km = /\.run-km b \{([^}]*)\}/.exec(css)[1]; assert.ok(/display: inline-block/.test(km) && /min-width: ([\d.]+)em/.exec(km)?.[1] >= 2.98, 'the km counter keeps room for its widest number: 10.0 is 2.97em wide');
 });
+test('a row of choices never leaves one over on a phone', () => {
+  const css = read('assets/css/style.css'), rows = pages.flatMap(name => [...read(name).matchAll(/<fieldset class="(seg[^"]*)">([\s\S]*?)<\/fieldset>/g)].map(([, kind, inside]) => [name, kind, inside.match(/<input\b/g).length]));
+  for (const [name, kind, n] of rows) assert.ok(n <= 3 || (n === 6 && kind === 'seg six'), `${name}: ${n} choices in a "${kind}" row don't break evenly`);
+  assert.deepEqual(rows.filter(([, , n]) => n === 6).map(([name]) => name).sort(), ['face-and-hand.html', 'index.html']); // raised fingers, 0 to 5
+  const share = +/@media \(max-width: 480px\) \{\s*\.six label \{ flex-basis: (\d+)%/.exec(css)?.[1]; assert.ok(share > 25 && share <= 33, 'three of the six share a line on a phone');
+});
+
 test('the text waits for its fonts, and never changes after it shows', async () => {
   const css = read('assets/css/style.css'), families = [...css.matchAll(/@font-face \{ font-family: "([^"]+)"/g)].map(m => m[1]).sort(), plain = /\.plain \{([^}]*)\}/.exec(css)?.[1] ?? '';
   // the page's own script, with pretend fonts and a pretend clock

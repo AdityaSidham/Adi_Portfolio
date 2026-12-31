@@ -207,7 +207,7 @@ Measured, not estimated.
 | Third-party requests | 0 when a page loads. The FitForm demo comes from my own GitHub Pages once you press play, and the security policy blocks everything else. |
 | Accessibility | 0 axe-core violations on any page, light or dark |
 | FitForm demo | The real app, about 7 MB, and only after you press play. It stops by itself when you scroll away. |
-| Tests | 21: the rules behind the demos, what the built pages and this README say about FitForm, that nothing moves while a page loads, and room for every word a demo button can say, all passing |
+| Tests | 22: the rules behind the demos, what the built pages and this README say about FitForm, that nothing moves while a page loads, room for every word a demo button can say, and button rows that break evenly on a phone, all passing |
 | Rep rule simulation | [`.build/bench/reps.mjs`](.build/bench/reps.mjs): 2,000 simulated curls and half curls. Simulated angles, not video. |
 | Console errors | 0 on every page at desktop and phone sizes |
 | Frameworks | None |
