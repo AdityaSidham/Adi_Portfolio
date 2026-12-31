@@ -31,7 +31,7 @@
 
 ## About
 
-I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finish an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a webcam coach that checks your reps, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
+I'm Aditya Sidham, an AI engineer who ships full-stack apps. I finished an M.S. in Applied Data Science at USC in December 2026 and I'm looking for full-time roles. I put a model inside an app, then measure whether it works: a nutrition app that reads food labels, a webcam coach that checks your reps, a database you can ask in plain English, and a scheduling portal for 40+ student associates at USC.
 
 This repository is my portfolio. I wrote it from scratch in plain HTML, CSS and JavaScript, with WebGL2 for the city and its light show. No framework, no build step to view it, nothing to install.
 
@@ -86,7 +86,7 @@ Each card opens the full case study, where you can try the project. The first fo
     <td width="50%" valign="top">
       <a href="https://adityasidham.site/scheduling-portal"><img src="assets/img/og/og-scheduling.jpg" alt="USC scheduling portal case study"></a>
       <h3>USC scheduling portal</h3>
-      <sub><b>Internal tool, 2025 to now</b></sub>
+      <sub><b>Internal tool, 2025 to Dec 2026</b></sub>
       <p>Checks each shift for 40+ student associates against availability and existing bookings as it's picked. Weekly scheduling went from 3 hours to 1, and double bookings from 8 a week to 2. The demo runs the same overlap rule on made-up shifts.</p>
       <p><a href="https://adityasidham.site/scheduling-portal">Case study</a></p>
     </td>
