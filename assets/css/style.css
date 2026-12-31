@@ -206,10 +206,11 @@ a { color: var(--lcd); text-underline-offset: .18em; text-decoration-thickness: 
 .seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 4px 12px; margin-left: -1.5px; border: 1.5px solid var(--edge); background: var(--surface); font-weight: 500; font-size: 1rem; line-height: 1.2; text-align: center; }
 .seg label:first-of-type span { border-radius: 4px 0 0 4px; margin-left: 0; } .seg label:last-of-type span { border-radius: 0 4px 4px 0; }
 .seg input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--wall); }
-.seg input:focus-visible + span { outline: 3px solid var(--lcd); outline-offset: 2px; z-index: 1; }
-/* Six choices on a phone: two rows of three, never five and a leftover */
+.seg input:focus-visible + span { outline: 3px solid var(--lcd); outline-offset: 2px; } .seg label:has(:focus-visible) { z-index: 1; }
+/* Six choices never leave one over: in the narrow cards of a small laptop the buttons give way a little, and on a phone they stand in two rows of three */
+.trays .six span { min-width: 36px; padding-inline: 6px; }
 @media (max-width: 480px) {
-  .six label { flex-basis: 30%; } .six label:nth-of-type(n + 4) { margin-top: -1.5px; } .six label:nth-of-type(4) span { margin-left: 0; } .six label:has(:focus-visible) { z-index: 1; }
+  .six label { flex-basis: 30%; } .six label:nth-of-type(n + 4) { margin-top: -1.5px; } .six label:nth-of-type(4) span { margin-left: 0; }
   .six label:nth-of-type(1) span { border-radius: 4px 0 0; } .six label:nth-of-type(3) span { border-radius: 0 4px 0 0; } .six label:nth-of-type(4) span { border-radius: 0 0 0 4px; } .six label:nth-of-type(6) span { border-radius: 0 0 4px; }
 }
 .slide { display: block; font-weight: 600; font-size: 1rem; }
